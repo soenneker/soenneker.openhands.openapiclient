@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.Activate;
 using Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.Deactivate;
 using Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.Materialize;
+using Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.OrgDefault;
 using Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.Rename;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -36,6 +37,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.Materialize.MaterializeRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The orgDefault property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.OrgDefault.OrgDefaultRequestBuilder OrgDefault
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.OrgDefault.OrgDefaultRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The rename property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.Rename.RenameRequestBuilder Rename
         {
@@ -58,7 +64,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item
         {
         }
         /// <summary>
-        /// Delete a profile (idempotent).``scope=org`` clears every org member&apos;s pointer to it; ``scope=personal``removes it from the acting member&apos;s collection and clears only their ownpointer. A missing name resolves 200, matching the ts-client``AgentProfilesClient`` contract and the local agent-server``delete_profile`` (canvas&apos;s delete mutation has no 404 branch).
+        /// Delete a profile (idempotent).``scope=org`` clears every org member&apos;s pointer to it and, when it was theorganization default, the default too; ``scope=personal``removes it from the acting member&apos;s collection and clears only their ownpointer. A missing name resolves 200, matching the ts-client``AgentProfilesClient`` contract and the local agent-server``delete_profile`` (canvas&apos;s delete mutation has no 404 branch).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileMutationResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -108,7 +114,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileDetailResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileDetailResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create or update an agent profile under ``name`` (path name is authoritative).Server-managed id/revision: overwrite keeps the namesake&apos;s id and bumpsrevision; create mints a fresh id (``save_profile_preserving_identity``).Returns 422 on invalid payloads (secret-safe detail) and, for ``scope=org``,on a profile that breaks the org-scope constraints (ACP kind, MCP serverreferences, secrets that are not org-shared). 409 when creating a newprofile would exceed ``MAX_AGENT_PROFILES`` (per collection) or when theother side already owns ``name`` (the org collection for a personal save; amember&apos;s personal collection for an org save).
+        /// Create or update an agent profile under ``name`` (path name is authoritative).Server-managed id/revision: overwrite keeps the namesake&apos;s id and bumpsrevision; create mints a fresh id (``save_profile_preserving_identity``).Returns 422 on invalid payloads (secret-safe detail) and, for ``scope=org``,on a profile that breaks the org-scope constraints (ACP kind, MCP serverreferences, secrets that are not org-shared). 409 when creating a newprofile would exceed ``MAX_AGENT_PROFILES`` (per collection) or when theother side already owns ``name`` (the org collection for a personal save; amember&apos;s personal collection for an org save). 422 when ``sandbox.spec_id``names a sandbox spec this deployment does not offer.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileMutationResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -135,7 +141,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileMutationResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileMutationResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a profile (idempotent).``scope=org`` clears every org member&apos;s pointer to it; ``scope=personal``removes it from the acting member&apos;s collection and clears only their ownpointer. A missing name resolves 200, matching the ts-client``AgentProfilesClient`` contract and the local agent-server``delete_profile`` (canvas&apos;s delete mutation has no 404 branch).
+        /// Delete a profile (idempotent).``scope=org`` clears every org member&apos;s pointer to it and, when it was theorganization default, the default too; ``scope=personal``removes it from the acting member&apos;s collection and clears only their ownpointer. A missing name resolves 200, matching the ts-client``AgentProfilesClient`` contract and the local agent-server``delete_profile`` (canvas&apos;s delete mutation has no 404 branch).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -173,7 +179,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item
             return requestInfo;
         }
         /// <summary>
-        /// Create or update an agent profile under ``name`` (path name is authoritative).Server-managed id/revision: overwrite keeps the namesake&apos;s id and bumpsrevision; create mints a fresh id (``save_profile_preserving_identity``).Returns 422 on invalid payloads (secret-safe detail) and, for ``scope=org``,on a profile that breaks the org-scope constraints (ACP kind, MCP serverreferences, secrets that are not org-shared). 409 when creating a newprofile would exceed ``MAX_AGENT_PROFILES`` (per collection) or when theother side already owns ``name`` (the org collection for a personal save; amember&apos;s personal collection for an org save).
+        /// Create or update an agent profile under ``name`` (path name is authoritative).Server-managed id/revision: overwrite keeps the namesake&apos;s id and bumpsrevision; create mints a fresh id (``save_profile_preserving_identity``).Returns 422 on invalid payloads (secret-safe detail) and, for ``scope=org``,on a profile that breaks the org-scope constraints (ACP kind, MCP serverreferences, secrets that are not org-shared). 409 when creating a newprofile would exceed ``MAX_AGENT_PROFILES`` (per collection) or when theother side already owns ``name`` (the org collection for a personal save; amember&apos;s personal collection for an org save). 422 when ``sandbox.spec_id``names a sandbox spec this deployment does not offer.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -204,7 +210,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item
             return new global::Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.WithNameItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete a profile (idempotent).``scope=org`` clears every org member&apos;s pointer to it; ``scope=personal``removes it from the acting member&apos;s collection and clears only their ownpointer. A missing name resolves 200, matching the ts-client``AgentProfilesClient`` contract and the local agent-server``delete_profile`` (canvas&apos;s delete mutation has no 404 branch).
+        /// Delete a profile (idempotent).``scope=org`` clears every org member&apos;s pointer to it and, when it was theorganization default, the default too; ``scope=personal``removes it from the acting member&apos;s collection and clears only their ownpointer. A missing name resolves 200, matching the ts-client``AgentProfilesClient`` contract and the local agent-server``delete_profile`` (canvas&apos;s delete mutation has no 404 branch).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithNameItemRequestBuilderDeleteQueryParameters 
@@ -235,7 +241,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item
 #endif
         }
         /// <summary>
-        /// Create or update an agent profile under ``name`` (path name is authoritative).Server-managed id/revision: overwrite keeps the namesake&apos;s id and bumpsrevision; create mints a fresh id (``save_profile_preserving_identity``).Returns 422 on invalid payloads (secret-safe detail) and, for ``scope=org``,on a profile that breaks the org-scope constraints (ACP kind, MCP serverreferences, secrets that are not org-shared). 409 when creating a newprofile would exceed ``MAX_AGENT_PROFILES`` (per collection) or when theother side already owns ``name`` (the org collection for a personal save; amember&apos;s personal collection for an org save).
+        /// Create or update an agent profile under ``name`` (path name is authoritative).Server-managed id/revision: overwrite keeps the namesake&apos;s id and bumpsrevision; create mints a fresh id (``save_profile_preserving_identity``).Returns 422 on invalid payloads (secret-safe detail) and, for ``scope=org``,on a profile that breaks the org-scope constraints (ACP kind, MCP serverreferences, secrets that are not org-shared). 409 when creating a newprofile would exceed ``MAX_AGENT_PROFILES`` (per collection) or when theother side already owns ``name`` (the org collection for a personal save; amember&apos;s personal collection for an org save). 422 when ``sandbox.spec_id``names a sandbox spec this deployment does not offer.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithNameItemRequestBuilderPostQueryParameters 

@@ -30,6 +30,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("conversation_expiration") is { } nullNodeConversationExpiration && nullNodeConversationExpiration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversationExpiration = null;
             if (parseNode.GetChildNode("conversation_settings_diff") is null) { _explicitNullValueConversationSettingsDiff = default!; _explicitNullProperties?.Remove("conversation_settings_diff"); }
             else if (parseNode.GetChildNode("conversation_settings_diff") is { } nullNodeConversationSettingsDiff && nullNodeConversationSettingsDiff.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversationSettingsDiff = null;
+            if (parseNode.GetChildNode("default_sandbox_spec_name") is null) { _explicitNullValueDefaultSandboxSpecName = default!; _explicitNullProperties?.Remove("default_sandbox_spec_name"); }
+            else if (parseNode.GetChildNode("default_sandbox_spec_name") is { } nullNodeDefaultSandboxSpecName && nullNodeDefaultSandboxSpecName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultSandboxSpecName = null;
             if (parseNode.GetChildNode("enable_conversation_usage_detail") is null) { _explicitNullValueEnableConversationUsageDetail = default!; _explicitNullProperties?.Remove("enable_conversation_usage_detail"); }
             else if (parseNode.GetChildNode("enable_conversation_usage_detail") is { } nullNodeEnableConversationUsageDetail && nullNodeEnableConversationUsageDetail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableConversationUsageDetail = null;
             if (parseNode.GetChildNode("enable_proactive_conversation_starters") is null) { _explicitNullValueEnableProactiveConversationStarters = default!; _explicitNullProperties?.Remove("enable_proactive_conversation_starters"); }
@@ -103,6 +105,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public global::Soenneker.OpenHands.OpenApiClient.Models.OrgUpdateConversationSettingsDiffProperty ConversationSettingsDiff { get => _explicitNullValueConversationSettingsDiff; set { _explicitNullValueConversationSettingsDiff = value; AdditionalData?.Remove("conversation_settings_diff"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conversation_settings_diff"); else _explicitNullProperties?.Remove("conversation_settings_diff"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.OrgUpdateConversationSettingsDiffProperty _explicitNullValueConversationSettingsDiff = default!;
+#endif
+        /// <summary>The default_sandbox_spec_name property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DefaultSandboxSpecName { get => _explicitNullValueDefaultSandboxSpecName; set { _explicitNullValueDefaultSandboxSpecName = value; AdditionalData?.Remove("default_sandbox_spec_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_sandbox_spec_name"); else _explicitNullProperties?.Remove("default_sandbox_spec_name"); } }
+        private string? _explicitNullValueDefaultSandboxSpecName = default!;
+#nullable restore
+#else
+        public string DefaultSandboxSpecName { get => _explicitNullValueDefaultSandboxSpecName; set { _explicitNullValueDefaultSandboxSpecName = value; AdditionalData?.Remove("default_sandbox_spec_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_sandbox_spec_name"); else _explicitNullProperties?.Remove("default_sandbox_spec_name"); } }
+        private string _explicitNullValueDefaultSandboxSpecName = default!;
 #endif
         /// <summary>The enable_conversation_usage_detail property</summary>
         public bool? EnableConversationUsageDetail { get => _explicitNullValueEnableConversationUsageDetail; set { _explicitNullValueEnableConversationUsageDetail = value; AdditionalData?.Remove("enable_conversation_usage_detail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_conversation_usage_detail"); else _explicitNullProperties?.Remove("enable_conversation_usage_detail"); } }
@@ -205,7 +217,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "agent_settings_diff", n => { AgentSettingsDiff = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OrgUpdateAgentSettingsDiffProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.OrgUpdateAgentSettingsDiffProperty.CreateFromDiscriminatorValue); } },
                 { "billing_margin", n => { BillingMargin = n.GetDoubleValue(); } },
@@ -213,6 +225,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "contact_name", n => { ContactName = n.GetStringValue(); } },
                 { "conversation_expiration", n => { ConversationExpiration = n.GetIntValue(); } },
                 { "conversation_settings_diff", n => { ConversationSettingsDiff = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OrgUpdateConversationSettingsDiffProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.OrgUpdateConversationSettingsDiffProperty.CreateFromDiscriminatorValue); } },
+                { "default_sandbox_spec_name", n => { DefaultSandboxSpecName = n.GetStringValue(); } },
                 { "enable_conversation_usage_detail", n => { EnableConversationUsageDetail = n.GetBoolValue(); } },
                 { "enable_proactive_conversation_starters", n => { EnableProactiveConversationStarters = n.GetBoolValue(); } },
                 { "enable_shared_conversation_discovery", n => { EnableSharedConversationDiscovery = n.GetBoolValue(); } },
@@ -240,6 +253,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteStringValue("contact_name", ContactName);
             writer.WriteIntValue("conversation_expiration", ConversationExpiration);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OrgUpdateConversationSettingsDiffProperty>("conversation_settings_diff", ConversationSettingsDiff);
+            writer.WriteStringValue("default_sandbox_spec_name", DefaultSandboxSpecName);
             writer.WriteBoolValue("enable_conversation_usage_detail", EnableConversationUsageDetail);
             writer.WriteBoolValue("enable_proactive_conversation_starters", EnableProactiveConversationStarters);
             writer.WriteBoolValue("enable_shared_conversation_discovery", EnableSharedConversationDiscovery);

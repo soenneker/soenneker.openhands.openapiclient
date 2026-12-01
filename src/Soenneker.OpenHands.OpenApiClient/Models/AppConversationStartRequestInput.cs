@@ -62,6 +62,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("require_all") is { } nullNodeRequireAll && nullNodeRequireAll.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequireAll = null;
             if (parseNode.GetChildNode("sandbox_id") is null) { _explicitNullValueSandboxId = default!; _explicitNullProperties?.Remove("sandbox_id"); }
             else if (parseNode.GetChildNode("sandbox_id") is { } nullNodeSandboxId && nullNodeSandboxId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxId = null;
+            if (parseNode.GetChildNode("sandbox_spec_id") is null) { _explicitNullValueSandboxSpecId = default!; _explicitNullProperties?.Remove("sandbox_spec_id"); }
+            else if (parseNode.GetChildNode("sandbox_spec_id") is { } nullNodeSandboxSpecId && nullNodeSandboxSpecId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxSpecId = null;
             if (parseNode.GetChildNode("secrets") is null) { _explicitNullValueSecrets = default!; _explicitNullProperties?.Remove("secrets"); }
             else if (parseNode.GetChildNode("secrets") is { } nullNodeSecrets && nullNodeSecrets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Secrets = null;
             if (parseNode.GetChildNode("selected_branch") is null) { _explicitNullValueSelectedBranch = default!; _explicitNullProperties?.Remove("selected_branch"); }
@@ -248,6 +250,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string SandboxId { get => _explicitNullValueSandboxId; set { _explicitNullValueSandboxId = value; AdditionalData?.Remove("sandbox_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_id"); else _explicitNullProperties?.Remove("sandbox_id"); } }
         private string _explicitNullValueSandboxId = default!;
 #endif
+        /// <summary>Sandbox spec for this conversation only. Omit to use the default. Cannot be combined with sandbox_id or parent_conversation_id.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SandboxSpecId { get => _explicitNullValueSandboxSpecId; set { _explicitNullValueSandboxSpecId = value; AdditionalData?.Remove("sandbox_spec_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_spec_id"); else _explicitNullProperties?.Remove("sandbox_spec_id"); } }
+        private string? _explicitNullValueSandboxSpecId = default!;
+#nullable restore
+#else
+        public string SandboxSpecId { get => _explicitNullValueSandboxSpecId; set { _explicitNullValueSandboxSpecId = value; AdditionalData?.Remove("sandbox_spec_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_spec_id"); else _explicitNullProperties?.Remove("sandbox_spec_id"); } }
+        private string _explicitNullValueSandboxSpecId = default!;
+#endif
         /// <summary>Secrets to pass to the conversation. These are merged with any existing secrets (from database or git providers), with API-provided secrets taking precedence (overriding any existing secret with the same name). Keys are secret names (e.g., &quot;MY_API_KEY&quot;), values are the secret values. Warning: Providing a secret that already exists will silently override it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -357,7 +369,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(31)
+            return new Dictionary<string, Action<IParseNode>>(32)
             {
                 { "additional_repositories", n => { AdditionalRepositories = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.AdditionalRepositoryRequest>(global::Soenneker.OpenHands.OpenApiClient.Models.AdditionalRepositoryRequest.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "agent_profile_id", n => { AgentProfileId = n.GetStringValue(); } },
@@ -381,6 +393,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "public", n => { Public = n.GetBoolValue(); } },
                 { "require_all", n => { RequireAll = n.GetBoolValue(); } },
                 { "sandbox_id", n => { SandboxId = n.GetStringValue(); } },
+                { "sandbox_spec_id", n => { SandboxSpecId = n.GetStringValue(); } },
                 { "secrets", n => { Secrets = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputSecretsProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputSecretsProperty.CreateFromDiscriminatorValue); } },
                 { "selected_branch", n => { SelectedBranch = n.GetStringValue(); } },
                 { "selected_repository", n => { SelectedRepository = n.GetStringValue(); } },
@@ -421,6 +434,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("public", Public);
             writer.WriteBoolValue("require_all", RequireAll);
             writer.WriteStringValue("sandbox_id", SandboxId);
+            writer.WriteStringValue("sandbox_spec_id", SandboxSpecId);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputSecretsProperty>("secrets", Secrets);
             writer.WriteStringValue("selected_branch", SelectedBranch);
             writer.WriteStringValue("selected_repository", SelectedRepository);

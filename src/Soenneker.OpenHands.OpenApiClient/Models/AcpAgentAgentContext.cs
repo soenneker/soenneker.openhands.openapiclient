@@ -34,6 +34,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("marketplace_path") is { } nullNodeMarketplacePath && nullNodeMarketplacePath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MarketplacePath = null;
             if (parseNode.GetChildNode("memory_context") is null) { _explicitNullValueMemoryContext = default!; _explicitNullProperties?.Remove("memory_context"); }
             else if (parseNode.GetChildNode("memory_context") is { } nullNodeMemoryContext && nullNodeMemoryContext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemoryContext = null;
+            if (parseNode.GetChildNode("project_context") is null) { _explicitNullValueProjectContext = default!; _explicitNullProperties?.Remove("project_context"); }
+            else if (parseNode.GetChildNode("project_context") is { } nullNodeProjectContext && nullNodeProjectContext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectContext = null;
             if (parseNode.GetChildNode("registered_marketplaces") is null) { _explicitNullValueRegisteredMarketplaces = default!; _explicitNullProperties?.Remove("registered_marketplaces"); }
             else if (parseNode.GetChildNode("registered_marketplaces") is { } nullNodeRegisteredMarketplaces && nullNodeRegisteredMarketplaces.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegisteredMarketplaces = null;
             if (parseNode.GetChildNode("secrets") is null) { _explicitNullValueSecrets = default!; _explicitNullProperties?.Remove("secrets"); }
@@ -99,6 +101,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputMemoryContext MemoryContext { get => _explicitNullValueMemoryContext; set { _explicitNullValueMemoryContext = value; AdditionalData?.Remove("memory_context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("memory_context"); else _explicitNullProperties?.Remove("memory_context"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputMemoryContext _explicitNullValueMemoryContext = default!;
+#endif
+        /// <summary>The project this conversation belongs to (its name, goal, coordinator and memory index), rendered by the host into the &lt;PROJECT&gt; prompt block. Set by the launch, not by the user.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputProjectContext? ProjectContext { get => _explicitNullValueProjectContext; set { _explicitNullValueProjectContext = value; AdditionalData?.Remove("project_context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_context"); else _explicitNullProperties?.Remove("project_context"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputProjectContext? _explicitNullValueProjectContext = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputProjectContext ProjectContext { get => _explicitNullValueProjectContext; set { _explicitNullValueProjectContext = value; AdditionalData?.Remove("project_context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_context"); else _explicitNullProperties?.Remove("project_context"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputProjectContext _explicitNullValueProjectContext = default!;
 #endif
         /// <summary>Marketplace registrations for plugin resolution. Registrations with auto_load=True or a list of plugin names are resolved by LocalConversation at startup.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -179,7 +191,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "current_datetime", n => { CurrentDatetime = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputCurrentDatetime>(global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputCurrentDatetime.CreateFromDiscriminatorValue); } },
                 { "disabled_skills", n => { DisabledSkills = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -189,6 +201,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "load_user_skills", n => { LoadUserSkills = n.GetBoolValue(); } },
                 { "marketplace_path", n => { MarketplacePath = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputMarketplacePath>(global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputMarketplacePath.CreateFromDiscriminatorValue); } },
                 { "memory_context", n => { MemoryContext = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputMemoryContext>(global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputMemoryContext.CreateFromDiscriminatorValue); } },
+                { "project_context", n => { ProjectContext = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputProjectContext>(global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputProjectContext.CreateFromDiscriminatorValue); } },
                 { "registered_marketplaces", n => { RegisteredMarketplaces = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsSdkMarketplaceRegistrationMarketplaceRegistration>(global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsSdkMarketplaceRegistrationMarketplaceRegistration.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "secrets", n => { Secrets = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputSecretsAnyOf1>(global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputSecretsAnyOf1.CreateFromDiscriminatorValue); } },
                 { "skills", n => { Skills = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.SkillInput>(global::Soenneker.OpenHands.OpenApiClient.Models.SkillInput.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -211,6 +224,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("load_user_skills", LoadUserSkills);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputMarketplacePath>("marketplace_path", MarketplacePath);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputMemoryContext>("memory_context", MemoryContext);
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputProjectContext>("project_context", ProjectContext);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsSdkMarketplaceRegistrationMarketplaceRegistration>("registered_marketplaces", RegisteredMarketplaces);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentContextInputSecretsAnyOf1>("secrets", Secrets);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.SkillInput>("skills", Skills);

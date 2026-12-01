@@ -61,7 +61,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>Conversation runtime scope; None uses the host workspace.</summary>
         public Guid? RuntimeConversationId { get => _explicitNullValueRuntimeConversationId; set { _explicitNullValueRuntimeConversationId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runtime_conversation_id"); else _explicitNullProperties?.Remove("runtime_conversation_id"); } }
         private Guid? _explicitNullValueRuntimeConversationId = default!;
-        /// <summary>The working directory for agent operations and tool execution.</summary>
+        /// <summary>The working directory for agent operations and tool execution. Accepts both string paths and Path objects. Path objects are automatically converted to strings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WorkingDir { get => _explicitNullValueWorkingDir; set { _explicitNullValueWorkingDir = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("working_dir"); else _explicitNullProperties?.Remove("working_dir"); } }

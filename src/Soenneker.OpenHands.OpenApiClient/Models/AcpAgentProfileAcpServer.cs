@@ -19,6 +19,10 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         #pragma warning disable CS1591
         GeminiCli,
         #pragma warning restore CS1591
+        [EnumMember(Value = "antigravity")]
+        #pragma warning disable CS1591
+        Antigravity,
+        #pragma warning restore CS1591
         [EnumMember(Value = "kimi-code")]
         #pragma warning disable CS1591
         KimiCode,

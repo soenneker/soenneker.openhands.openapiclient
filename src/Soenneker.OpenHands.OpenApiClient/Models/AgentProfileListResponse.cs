@@ -19,6 +19,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("active_agent_profile_id") is null) { _explicitNullValueActiveAgentProfileId = default!; _explicitNullProperties?.Remove("active_agent_profile_id"); }
             else if (parseNode.GetChildNode("active_agent_profile_id") is { } nullNodeActiveAgentProfileId && nullNodeActiveAgentProfileId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActiveAgentProfileId = null;
+            if (parseNode.GetChildNode("org_default_agent_profile_id") is null) { _explicitNullValueOrgDefaultAgentProfileId = default!; _explicitNullProperties?.Remove("org_default_agent_profile_id"); }
+            else if (parseNode.GetChildNode("org_default_agent_profile_id") is { } nullNodeOrgDefaultAgentProfileId && nullNodeOrgDefaultAgentProfileId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrgDefaultAgentProfileId = null;
             if (parseNode.GetChildNode("profiles") is null) { _explicitNullValueProfiles = default!; _explicitNullProperties?.Remove("profiles"); }
             else if (parseNode.GetChildNode("profiles") is { } nullNodeProfiles && nullNodeProfiles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Profiles = null;
         }
@@ -35,6 +37,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The org_default_agent_profile_id property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OrgDefaultAgentProfileId { get => _explicitNullValueOrgDefaultAgentProfileId; set { _explicitNullValueOrgDefaultAgentProfileId = value; AdditionalData?.Remove("org_default_agent_profile_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("org_default_agent_profile_id"); else _explicitNullProperties?.Remove("org_default_agent_profile_id"); } }
+        private string? _explicitNullValueOrgDefaultAgentProfileId = default!;
+#nullable restore
+#else
+        public string OrgDefaultAgentProfileId { get => _explicitNullValueOrgDefaultAgentProfileId; set { _explicitNullValueOrgDefaultAgentProfileId = value; AdditionalData?.Remove("org_default_agent_profile_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("org_default_agent_profile_id"); else _explicitNullProperties?.Remove("org_default_agent_profile_id"); } }
+        private string _explicitNullValueOrgDefaultAgentProfileId = default!;
+#endif
         /// <summary>The profiles property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,6 +83,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "active_agent_profile_id", n => { ActiveAgentProfileId = n.GetStringValue(); } },
+                { "org_default_agent_profile_id", n => { OrgDefaultAgentProfileId = n.GetStringValue(); } },
                 { "profiles", n => { Profiles = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileInfo>(global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileInfo.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -82,6 +95,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("active_agent_profile_id", ActiveAgentProfileId);
+            writer.WriteStringValue("org_default_agent_profile_id", OrgDefaultAgentProfileId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileInfo>("profiles", Profiles);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

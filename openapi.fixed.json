@@ -3,7 +3,7 @@
   "info": {
     "title": "OpenHands",
     "description": "OpenHands: Code Less, Make More",
-    "version": "1.99.0"
+    "version": "1.101.1"
   },
   "paths": {
     "/api/v1/conversation/{conversationId}/events/search": {
@@ -16067,6 +16067,134 @@
         ]
       }
     },
+    "/api/admin/warm-runtimes/{name}/access": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get Warm Runtime Access",
+        "operationId": "GetWarmRuntimeAccessApiAdminWarmRuntimesNameAccessGet",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarmRuntimeAccessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Update Warm Runtime Access",
+        "operationId": "UpdateWarmRuntimeAccessApiAdminWarmRuntimesNameAccessPut",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarmRuntimeAccessUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarmRuntimeAccessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/organizations/{orgId}/profiles": {
       "get": {
         "tags": [
@@ -17147,7 +17275,7 @@
           "Agent Profiles"
         ],
         "summary": "List Agent Profiles",
-        "description": "List agent profiles and the effective active pointer for this member.\n\nReturns the member\u0027s personal profiles followed by the org\u0027s shared ones,\neach summary tagged with its \u0060\u0060scope\u0060\u0060. No implicit writes: an org with no\nprofiles yet just returns an empty list. Profile creation is always an\nexplicit \u0060\u0060save_agent_profile\u0060\u0060 call.",
+        "description": "List agent profiles and the effective active pointer for this member.\n\nReturns the member\u0027s personal profiles followed by the org\u0027s shared ones,\neach summary tagged with its \u0060\u0060scope\u0060\u0060. When no org-wide active profile is\navailable, the member\u0027s personal collection gets a seeded \u0060\u0060default\u0060\u0060\nprofile, but a missing pointer stays missing so conversation launches keep\nusing composed org and member settings until the member activates a profile.",
         "operationId": "ListAgentProfilesApiAgentProfilesGet",
         "parameters": [
           {
@@ -17267,7 +17395,7 @@
           "Agent Profiles"
         ],
         "summary": "Save Agent Profile",
-        "description": "Create or update an agent profile under \u0060\u0060name\u0060\u0060 (path name is authoritative).\n\nServer-managed id/revision: overwrite keeps the namesake\u0027s id and bumps\nrevision; create mints a fresh id (\u0060\u0060save_profile_preserving_identity\u0060\u0060).\nReturns 422 on invalid payloads (secret-safe detail) and, for \u0060\u0060scope=org\u0060\u0060,\non a profile that breaks the org-scope constraints (ACP kind, MCP server\nreferences, secrets that are not org-shared). 409 when creating a new\nprofile would exceed \u0060\u0060MAX_AGENT_PROFILES\u0060\u0060 (per collection) or when the\nother side already owns \u0060\u0060name\u0060\u0060 (the org collection for a personal save; a\nmember\u0027s personal collection for an org save).",
+        "description": "Create or update an agent profile under \u0060\u0060name\u0060\u0060 (path name is authoritative).\n\nServer-managed id/revision: overwrite keeps the namesake\u0027s id and bumps\nrevision; create mints a fresh id (\u0060\u0060save_profile_preserving_identity\u0060\u0060).\nReturns 422 on invalid payloads (secret-safe detail) and, for \u0060\u0060scope=org\u0060\u0060,\non a profile that breaks the org-scope constraints (ACP kind, MCP server\nreferences, secrets that are not org-shared). 409 when creating a new\nprofile would exceed \u0060\u0060MAX_AGENT_PROFILES\u0060\u0060 (per collection) or when the\nother side already owns \u0060\u0060name\u0060\u0060 (the org collection for a personal save; a\nmember\u0027s personal collection for an org save). 422 when \u0060\u0060sandbox.spec_id\u0060\u0060\nnames a sandbox spec this deployment does not offer.",
         "operationId": "SaveAgentProfileApiAgentProfilesNamePost",
         "parameters": [
           {
@@ -17345,7 +17473,7 @@
           "Agent Profiles"
         ],
         "summary": "Delete Agent Profile",
-        "description": "Delete a profile (idempotent).\n\n\u0060\u0060scope=org\u0060\u0060 clears every org member\u0027s pointer to it; \u0060\u0060scope=personal\u0060\u0060\nremoves it from the acting member\u0027s collection and clears only their own\npointer. A missing name resolves 200, matching the ts-client\n\u0060\u0060AgentProfilesClient\u0060\u0060 contract and the local agent-server\n\u0060\u0060delete_profile\u0060\u0060 (canvas\u0027s delete mutation has no 404 branch).",
+        "description": "Delete a profile (idempotent).\n\n\u0060\u0060scope=org\u0060\u0060 clears every org member\u0027s pointer to it and, when it was the\norganization default, the default too; \u0060\u0060scope=personal\u0060\u0060\nremoves it from the acting member\u0027s collection and clears only their own\npointer. A missing name resolves 200, matching the ts-client\n\u0060\u0060AgentProfilesClient\u0060\u0060 contract and the local agent-server\n\u0060\u0060delete_profile\u0060\u0060 (canvas\u0027s delete mutation has no 404 branch).",
         "operationId": "DeleteAgentProfileApiAgentProfilesNameDelete",
         "parameters": [
           {
@@ -17569,6 +17697,128 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DeactivateAgentProfileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/agent-profiles/{name}/org-default": {
+      "post": {
+        "tags": [
+          "Agent Profiles"
+        ],
+        "summary": "Set Org Default Agent Profile",
+        "description": "Make an organization profile the default for members without their own.\n\nPointer only (\u0060\u0060org.agent_profiles.active\u0060\u0060): the profile is resolved at\nconversation-start like any other. Admin-only (\u0060\u0060EDIT_ORG_SETTINGS\u0060\u0060). 404\nunless \u0060\u0060profile_id\u0060\u0060 is an organization profile; a personal profile can\nnever be the default. Legacy organization ACP profiles return 422, matching\nthe OpenHands-only organization editor.",
+        "operationId": "SetOrgDefaultAgentProfileApiAgentProfilesProfileIdOrgDefaultPost",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Profile Id",
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgDefaultAgentProfileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Agent Profiles"
+        ],
+        "summary": "Clear Org Default Agent Profile",
+        "description": "Clear the organization default when it is \u0060\u0060profile_id\u0060\u0060.\n\nMembers without their own selection then launch without a profile.\nIdempotent when no default is set; 409 when the default is a different\nprofile, so a stale page cannot clear a choice made elsewhere.",
+        "operationId": "ClearOrgDefaultAgentProfileApiAgentProfilesProfileIdOrgDefaultDelete",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Profile Id",
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgDefaultAgentProfileResponse"
                 }
               }
             }
@@ -20608,6 +20858,25 @@
         },
         "description": "Response model for successful invitation acceptance."
       },
+      "AccessOrg": {
+        "title": "AccessOrg",
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        }
+      },
       "Action": {
         "x-client-original-discriminator": {
           "propertyName": "kind",
@@ -20623,6 +20892,7 @@
             "openhands__tools__apply_patch__definition__ApplyPatchAction-Output__1": "#/components/schemas/ApplyPatchAction",
             "openhands__tools__ask_oracle__definition__AskOracleAction-Output__1": "#/components/schemas/AskOracleAction",
             "openhands__tools__ask_user__definition__AskUserAction-Output__1": "#/components/schemas/AskUserAction",
+            "openhands__tools__ask_user__definition__AskUserForConversationAction-Output__1": "#/components/schemas/AskUserForConversationAction",
             "openhands__tools__browser_use__definition__BrowserAction-Output__1": "#/components/schemas/BrowserAction",
             "openhands__tools__browser_use__definition__BrowserClickAction-Output__1": "#/components/schemas/BrowserClickAction",
             "openhands__tools__browser_use__definition__BrowserCloseTabAction-Output__1": "#/components/schemas/BrowserCloseTabAction",
@@ -20651,6 +20921,15 @@
             "openhands__tools__grep__definition__GrepAction-Output__1": "#/components/schemas/GrepAction",
             "openhands__tools__message_edit__definition__EditMessageAction-Output__1": "#/components/schemas/EditMessageAction",
             "openhands__tools__planning_file_editor__definition__PlanningFileEditorAction-Output__1": "#/components/schemas/PlanningFileEditorAction",
+            "openhands__tools__project__definition__ListArtifactsAction-Output__1": "#/components/schemas/ListArtifactsAction",
+            "openhands__tools__project__definition__ListWorkersAction-Output__1": "#/components/schemas/ListWorkersAction",
+            "openhands__tools__project__definition__MessageWorkerAction-Output__1": "#/components/schemas/MessageWorkerAction",
+            "openhands__tools__project__definition__ReadArtifactAction-Output__1": "#/components/schemas/ReadArtifactAction",
+            "openhands__tools__project__definition__ReadProjectMemoryAction-Output__1": "#/components/schemas/ReadProjectMemoryAction",
+            "openhands__tools__project__definition__ReadWorkerAction-Output__1": "#/components/schemas/ReadWorkerAction",
+            "openhands__tools__project__definition__ResolveConversationAction-Output__1": "#/components/schemas/ResolveConversationAction",
+            "openhands__tools__project__definition__UpdateProjectMemoryAction-Output__1": "#/components/schemas/UpdateProjectMemoryAction",
+            "openhands__tools__project__definition__WriteArtifactAction-Output__1": "#/components/schemas/WriteArtifactAction",
             "openhands__tools__reaction__definition__ReactAction-Output__1": "#/components/schemas/ReactAction",
             "openhands__tools__reaction__definition__UnreactAction-Output__1": "#/components/schemas/UnreactAction",
             "openhands__tools__task__definition__TaskAction-Output__1": "#/components/schemas/TaskAction",
@@ -20675,6 +20954,7 @@
             "ApplyPatchAction": "#/components/schemas/ActionApplyPatchAction",
             "AskOracleAction": "#/components/schemas/ActionAskOracleAction",
             "AskUserAction": "#/components/schemas/ActionAskUserAction",
+            "AskUserForConversationAction": "#/components/schemas/ActionAskUserForConversationAction",
             "BrowserAction": "#/components/schemas/ActionBrowserAction",
             "BrowserClickAction": "#/components/schemas/ActionBrowserClickAction",
             "BrowserCloseTabAction": "#/components/schemas/ActionBrowserCloseTabAction",
@@ -20703,6 +20983,15 @@
             "GrepAction": "#/components/schemas/ActionGrepAction",
             "EditMessageAction": "#/components/schemas/ActionEditMessageAction",
             "PlanningFileEditorAction": "#/components/schemas/ActionPlanningFileEditorAction",
+            "ListArtifactsAction": "#/components/schemas/ActionListArtifactsAction",
+            "ListWorkersAction": "#/components/schemas/ActionListWorkersAction",
+            "MessageWorkerAction": "#/components/schemas/ActionMessageWorkerAction",
+            "ReadArtifactAction": "#/components/schemas/ActionReadArtifactAction",
+            "ReadProjectMemoryAction": "#/components/schemas/ActionReadProjectMemoryAction",
+            "ReadWorkerAction": "#/components/schemas/ActionReadWorkerAction",
+            "ResolveConversationAction": "#/components/schemas/ActionResolveConversationAction",
+            "UpdateProjectMemoryAction": "#/components/schemas/ActionUpdateProjectMemoryAction",
+            "WriteArtifactAction": "#/components/schemas/ActionWriteArtifactAction",
             "ReactAction": "#/components/schemas/ActionReactAction",
             "UnreactAction": "#/components/schemas/ActionUnreactAction",
             "TaskAction": "#/components/schemas/ActionTaskAction",
@@ -20747,6 +21036,9 @@
             },
             {
               "$ref": "#/components/schemas/AskUserAction"
+            },
+            {
+              "$ref": "#/components/schemas/AskUserForConversationAction"
             },
             {
               "$ref": "#/components/schemas/BrowserAction"
@@ -20833,6 +21125,33 @@
               "$ref": "#/components/schemas/PlanningFileEditorAction"
             },
             {
+              "$ref": "#/components/schemas/ListArtifactsAction"
+            },
+            {
+              "$ref": "#/components/schemas/ListWorkersAction"
+            },
+            {
+              "$ref": "#/components/schemas/MessageWorkerAction"
+            },
+            {
+              "$ref": "#/components/schemas/ReadArtifactAction"
+            },
+            {
+              "$ref": "#/components/schemas/ReadProjectMemoryAction"
+            },
+            {
+              "$ref": "#/components/schemas/ReadWorkerAction"
+            },
+            {
+              "$ref": "#/components/schemas/ResolveConversationAction"
+            },
+            {
+              "$ref": "#/components/schemas/UpdateProjectMemoryAction"
+            },
+            {
+              "$ref": "#/components/schemas/WriteArtifactAction"
+            },
+            {
               "$ref": "#/components/schemas/ReactAction"
             },
             {
@@ -20871,6 +21190,7 @@
               "openhands__tools__apply_patch__definition__ApplyPatchAction-Output__1": "#/components/schemas/ApplyPatchAction",
               "openhands__tools__ask_oracle__definition__AskOracleAction-Output__1": "#/components/schemas/AskOracleAction",
               "openhands__tools__ask_user__definition__AskUserAction-Output__1": "#/components/schemas/AskUserAction",
+              "openhands__tools__ask_user__definition__AskUserForConversationAction-Output__1": "#/components/schemas/AskUserForConversationAction",
               "openhands__tools__browser_use__definition__BrowserAction-Output__1": "#/components/schemas/BrowserAction",
               "openhands__tools__browser_use__definition__BrowserClickAction-Output__1": "#/components/schemas/BrowserClickAction",
               "openhands__tools__browser_use__definition__BrowserCloseTabAction-Output__1": "#/components/schemas/BrowserCloseTabAction",
@@ -20899,6 +21219,15 @@
               "openhands__tools__grep__definition__GrepAction-Output__1": "#/components/schemas/GrepAction",
               "openhands__tools__message_edit__definition__EditMessageAction-Output__1": "#/components/schemas/EditMessageAction",
               "openhands__tools__planning_file_editor__definition__PlanningFileEditorAction-Output__1": "#/components/schemas/PlanningFileEditorAction",
+              "openhands__tools__project__definition__ListArtifactsAction-Output__1": "#/components/schemas/ListArtifactsAction",
+              "openhands__tools__project__definition__ListWorkersAction-Output__1": "#/components/schemas/ListWorkersAction",
+              "openhands__tools__project__definition__MessageWorkerAction-Output__1": "#/components/schemas/MessageWorkerAction",
+              "openhands__tools__project__definition__ReadArtifactAction-Output__1": "#/components/schemas/ReadArtifactAction",
+              "openhands__tools__project__definition__ReadProjectMemoryAction-Output__1": "#/components/schemas/ReadProjectMemoryAction",
+              "openhands__tools__project__definition__ReadWorkerAction-Output__1": "#/components/schemas/ReadWorkerAction",
+              "openhands__tools__project__definition__ResolveConversationAction-Output__1": "#/components/schemas/ResolveConversationAction",
+              "openhands__tools__project__definition__UpdateProjectMemoryAction-Output__1": "#/components/schemas/UpdateProjectMemoryAction",
+              "openhands__tools__project__definition__WriteArtifactAction-Output__1": "#/components/schemas/WriteArtifactAction",
               "openhands__tools__reaction__definition__ReactAction-Output__1": "#/components/schemas/ReactAction",
               "openhands__tools__reaction__definition__UnreactAction-Output__1": "#/components/schemas/UnreactAction",
               "openhands__tools__task__definition__TaskAction-Output__1": "#/components/schemas/TaskAction",
@@ -20923,6 +21252,7 @@
               "ApplyPatchAction": "#/components/schemas/ApplyPatchAction",
               "AskOracleAction": "#/components/schemas/AskOracleAction",
               "AskUserAction": "#/components/schemas/AskUserAction",
+              "AskUserForConversationAction": "#/components/schemas/AskUserForConversationAction",
               "BrowserAction": "#/components/schemas/BrowserAction",
               "BrowserClickAction": "#/components/schemas/BrowserClickAction",
               "BrowserCloseTabAction": "#/components/schemas/BrowserCloseTabAction",
@@ -20951,6 +21281,15 @@
               "GrepAction": "#/components/schemas/GrepAction",
               "EditMessageAction": "#/components/schemas/EditMessageAction",
               "PlanningFileEditorAction": "#/components/schemas/PlanningFileEditorAction",
+              "ListArtifactsAction": "#/components/schemas/ListArtifactsAction",
+              "ListWorkersAction": "#/components/schemas/ListWorkersAction",
+              "MessageWorkerAction": "#/components/schemas/MessageWorkerAction",
+              "ReadArtifactAction": "#/components/schemas/ReadArtifactAction",
+              "ReadProjectMemoryAction": "#/components/schemas/ReadProjectMemoryAction",
+              "ReadWorkerAction": "#/components/schemas/ReadWorkerAction",
+              "ResolveConversationAction": "#/components/schemas/ResolveConversationAction",
+              "UpdateProjectMemoryAction": "#/components/schemas/UpdateProjectMemoryAction",
+              "WriteArtifactAction": "#/components/schemas/WriteArtifactAction",
               "ReactAction": "#/components/schemas/ReactAction",
               "UnreactAction": "#/components/schemas/UnreactAction",
               "TaskAction": "#/components/schemas/TaskAction",
@@ -21486,6 +21825,9 @@
               "prominence": "major"
             }
           },
+          "project_context": {
+            "$ref": "#/components/schemas/AgentContextInputProjectContext"
+          },
           "disabled_skills": {
             "title": "Disabled Skills",
             "type": "array",
@@ -21757,6 +22099,13 @@
           },
           "active_agent_profile_id": {
             "title": "Active Agent Profile Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "org_default_agent_profile_id": {
+            "title": "Org Default Agent Profile Id",
             "type": [
               "null",
               "string"
@@ -22236,6 +22585,15 @@
               "string"
             ]
           },
+          "sandbox_spec_id": {
+            "title": "Sandbox Spec Id",
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Sandbox spec for this conversation only. Omit to use the default. Cannot be combined with sandbox_id or parent_conversation_id."
+          },
           "conversation_id": {
             "title": "Conversation Id",
             "type": [
@@ -22455,6 +22813,15 @@
               "null",
               "string"
             ]
+          },
+          "sandbox_spec_id": {
+            "title": "Sandbox Spec Id",
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Sandbox spec for this conversation only. Omit to use the default. Cannot be combined with sandbox_id or parent_conversation_id."
           },
           "conversation_id": {
             "title": "Conversation Id",
@@ -26871,6 +27238,13 @@
               "type": "string"
             }
           },
+          "active_agent_profile_sandbox_spec_id": {
+            "title": "Active Agent Profile Sandbox Spec Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "org_user_managed_mcp_server_names": {
             "title": "Org User Managed Mcp Server Names",
             "type": [
@@ -29994,6 +30368,15 @@
             "openhands__tools__grep__definition__GrepObservation-Output__1": "#/components/schemas/GrepObservation",
             "openhands__tools__message_edit__definition__EditMessageObservation-Output__1": "#/components/schemas/EditMessageObservation",
             "openhands__tools__planning_file_editor__definition__PlanningFileEditorObservation-Output__1": "#/components/schemas/PlanningFileEditorObservation",
+            "openhands__tools__project__definition__ListArtifactsObservation-Output__1": "#/components/schemas/ListArtifactsObservation",
+            "openhands__tools__project__definition__ListWorkersObservation-Output__1": "#/components/schemas/ListWorkersObservation",
+            "openhands__tools__project__definition__MessageWorkerObservation-Output__1": "#/components/schemas/MessageWorkerObservation",
+            "openhands__tools__project__definition__ReadArtifactObservation-Output__1": "#/components/schemas/ReadArtifactObservation",
+            "openhands__tools__project__definition__ReadProjectMemoryObservation-Output__1": "#/components/schemas/ReadProjectMemoryObservation",
+            "openhands__tools__project__definition__ReadWorkerObservation-Output__1": "#/components/schemas/ReadWorkerObservation",
+            "openhands__tools__project__definition__ResolveConversationObservation-Output__1": "#/components/schemas/ResolveConversationObservation",
+            "openhands__tools__project__definition__UpdateProjectMemoryObservation-Output__1": "#/components/schemas/UpdateProjectMemoryObservation",
+            "openhands__tools__project__definition__WriteArtifactObservation-Output__1": "#/components/schemas/WriteArtifactObservation",
             "openhands__tools__reaction__definition__ReactionObservation-Output__1": "#/components/schemas/ReactionObservation",
             "openhands__tools__task__definition__TaskObservation-Output__1": "#/components/schemas/TaskObservation",
             "openhands__tools__task_tracker__definition__TaskTrackerObservation-Output__1": "#/components/schemas/TaskTrackerObservation",
@@ -30031,6 +30414,15 @@
             "GrepObservation": "#/components/schemas/ObservationGrepObservation",
             "EditMessageObservation": "#/components/schemas/ObservationEditMessageObservation",
             "PlanningFileEditorObservation": "#/components/schemas/ObservationPlanningFileEditorObservation",
+            "ListArtifactsObservation": "#/components/schemas/ObservationListArtifactsObservation",
+            "ListWorkersObservation": "#/components/schemas/ObservationListWorkersObservation",
+            "MessageWorkerObservation": "#/components/schemas/ObservationMessageWorkerObservation",
+            "ReadArtifactObservation": "#/components/schemas/ObservationReadArtifactObservation",
+            "ReadProjectMemoryObservation": "#/components/schemas/ObservationReadProjectMemoryObservation",
+            "ReadWorkerObservation": "#/components/schemas/ObservationReadWorkerObservation",
+            "ResolveConversationObservation": "#/components/schemas/ObservationResolveConversationObservation",
+            "UpdateProjectMemoryObservation": "#/components/schemas/ObservationUpdateProjectMemoryObservation",
+            "WriteArtifactObservation": "#/components/schemas/ObservationWriteArtifactObservation",
             "ReactionObservation": "#/components/schemas/ObservationReactionObservation",
             "TaskObservation": "#/components/schemas/ObservationTaskObservation",
             "TaskTrackerObservation": "#/components/schemas/ObservationTaskTrackerObservation",
@@ -30118,6 +30510,33 @@
               "$ref": "#/components/schemas/PlanningFileEditorObservation"
             },
             {
+              "$ref": "#/components/schemas/ListArtifactsObservation"
+            },
+            {
+              "$ref": "#/components/schemas/ListWorkersObservation"
+            },
+            {
+              "$ref": "#/components/schemas/MessageWorkerObservation"
+            },
+            {
+              "$ref": "#/components/schemas/ReadArtifactObservation"
+            },
+            {
+              "$ref": "#/components/schemas/ReadProjectMemoryObservation"
+            },
+            {
+              "$ref": "#/components/schemas/ReadWorkerObservation"
+            },
+            {
+              "$ref": "#/components/schemas/ResolveConversationObservation"
+            },
+            {
+              "$ref": "#/components/schemas/UpdateProjectMemoryObservation"
+            },
+            {
+              "$ref": "#/components/schemas/WriteArtifactObservation"
+            },
+            {
               "$ref": "#/components/schemas/ReactionObservation"
             },
             {
@@ -30167,6 +30586,15 @@
               "openhands__tools__grep__definition__GrepObservation-Output__1": "#/components/schemas/GrepObservation",
               "openhands__tools__message_edit__definition__EditMessageObservation-Output__1": "#/components/schemas/EditMessageObservation",
               "openhands__tools__planning_file_editor__definition__PlanningFileEditorObservation-Output__1": "#/components/schemas/PlanningFileEditorObservation",
+              "openhands__tools__project__definition__ListArtifactsObservation-Output__1": "#/components/schemas/ListArtifactsObservation",
+              "openhands__tools__project__definition__ListWorkersObservation-Output__1": "#/components/schemas/ListWorkersObservation",
+              "openhands__tools__project__definition__MessageWorkerObservation-Output__1": "#/components/schemas/MessageWorkerObservation",
+              "openhands__tools__project__definition__ReadArtifactObservation-Output__1": "#/components/schemas/ReadArtifactObservation",
+              "openhands__tools__project__definition__ReadProjectMemoryObservation-Output__1": "#/components/schemas/ReadProjectMemoryObservation",
+              "openhands__tools__project__definition__ReadWorkerObservation-Output__1": "#/components/schemas/ReadWorkerObservation",
+              "openhands__tools__project__definition__ResolveConversationObservation-Output__1": "#/components/schemas/ResolveConversationObservation",
+              "openhands__tools__project__definition__UpdateProjectMemoryObservation-Output__1": "#/components/schemas/UpdateProjectMemoryObservation",
+              "openhands__tools__project__definition__WriteArtifactObservation-Output__1": "#/components/schemas/WriteArtifactObservation",
               "openhands__tools__reaction__definition__ReactionObservation-Output__1": "#/components/schemas/ReactionObservation",
               "openhands__tools__task__definition__TaskObservation-Output__1": "#/components/schemas/TaskObservation",
               "openhands__tools__task_tracker__definition__TaskTrackerObservation-Output__1": "#/components/schemas/TaskTrackerObservation",
@@ -30204,6 +30632,15 @@
               "GrepObservation": "#/components/schemas/GrepObservation",
               "EditMessageObservation": "#/components/schemas/EditMessageObservation",
               "PlanningFileEditorObservation": "#/components/schemas/PlanningFileEditorObservation",
+              "ListArtifactsObservation": "#/components/schemas/ListArtifactsObservation",
+              "ListWorkersObservation": "#/components/schemas/ListWorkersObservation",
+              "MessageWorkerObservation": "#/components/schemas/MessageWorkerObservation",
+              "ReadArtifactObservation": "#/components/schemas/ReadArtifactObservation",
+              "ReadProjectMemoryObservation": "#/components/schemas/ReadProjectMemoryObservation",
+              "ReadWorkerObservation": "#/components/schemas/ReadWorkerObservation",
+              "ResolveConversationObservation": "#/components/schemas/ResolveConversationObservation",
+              "UpdateProjectMemoryObservation": "#/components/schemas/UpdateProjectMemoryObservation",
+              "WriteArtifactObservation": "#/components/schemas/WriteArtifactObservation",
               "ReactionObservation": "#/components/schemas/ReactionObservation",
               "TaskObservation": "#/components/schemas/TaskObservation",
               "TaskTrackerObservation": "#/components/schemas/TaskTrackerObservation",
@@ -31405,6 +31842,27 @@
         },
         "description": "Request model for creating a new organization."
       },
+      "OrgDefaultAgentProfileResponse": {
+        "title": "OrgDefaultAgentProfileResponse",
+        "required": [
+          "org_default_agent_profile_id",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "org_default_agent_profile_id": {
+            "title": "Org Default Agent Profile Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        }
+      },
       "OrgDefaultsSettingsResponse": {
         "title": "OrgDefaultsSettingsResponse",
         "type": "object",
@@ -32027,6 +32485,13 @@
             "type": "boolean",
             "default": true
           },
+          "default_sandbox_spec_name": {
+            "title": "Default Sandbox Spec Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "sandbox_base_container_image": {
             "title": "Sandbox Base Container Image",
             "type": [
@@ -32269,6 +32734,13 @@
             "type": [
               "null",
               "boolean"
+            ]
+          },
+          "default_sandbox_spec_name": {
+            "title": "Default Sandbox Spec Name",
+            "type": [
+              "null",
+              "string"
             ]
           },
           "sandbox_base_container_image": {
@@ -32704,6 +33176,79 @@
           }
         },
         "description": "Secret-free critic/refinement policy for a profile.\n\nThe non-credential subset of\n:class:\u0060~openhands.sdk.settings.model.VerificationSettings\u0060: \u0060\u0060critic_api_key\u0060\u0060\nis omitted so the profile holds no secret. The critic reuses the resolved\nLLM profile\u0027s key (the existing \u0060\u0060critic_api_key=None\u0060\u0060 behavior)."
+      },
+      "ProjectConversationSummary": {
+        "title": "ProjectConversationSummary",
+        "required": [
+          "conversation_id",
+          "execution_status",
+          "attention"
+        ],
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "execution_status": {
+            "title": "Execution Status",
+            "type": "string"
+          },
+          "attention": {
+            "title": "Attention",
+            "type": "string"
+          },
+          "resolved": {
+            "title": "Resolved",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "turn": {
+            "title": "Turn",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ask": {
+            "title": "Ask",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "automation_id": {
+            "title": "Automation Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "parent_conversation_id": {
+            "title": "Parent Conversation Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "One conversation of the project, as the conversations endpoint reports it."
       },
       "Provider": {
         "title": "Provider",
@@ -33665,6 +34210,13 @@
               "type": "string"
             }
           },
+          "active_agent_profile_sandbox_spec_id": {
+            "title": "Active Agent Profile Sandbox Spec Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "org_user_managed_mcp_server_names": {
             "title": "Org User Managed Mcp Server Names",
             "type": [
@@ -33869,6 +34421,14 @@
           "sandbox_spec_id": {
             "title": "Sandbox Spec Id",
             "type": "string"
+          },
+          "sandbox_image": {
+            "title": "Sandbox Image",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Image the sandbox was launched with, when its spec ID does not name the image. None otherwise."
           },
           "status": {
             "$ref": "#/components/schemas/SandboxStatus"
@@ -35688,6 +36248,15 @@
             "openhands__tools__grep__definition__GrepTool-Output__1": "#/components/schemas/GrepTool",
             "openhands__tools__message_edit__definition__EditMessageTool-Output__1": "#/components/schemas/EditMessageTool",
             "openhands__tools__planning_file_editor__definition__PlanningFileEditorTool-Output__1": "#/components/schemas/PlanningFileEditorTool",
+            "openhands__tools__project__definition__ListArtifactsTool-Output__1": "#/components/schemas/ListArtifactsTool",
+            "openhands__tools__project__definition__ListWorkersTool-Output__1": "#/components/schemas/ListWorkersTool",
+            "openhands__tools__project__definition__MessageWorkerTool-Output__1": "#/components/schemas/MessageWorkerTool",
+            "openhands__tools__project__definition__ReadArtifactTool-Output__1": "#/components/schemas/ReadArtifactTool",
+            "openhands__tools__project__definition__ReadProjectMemoryTool-Output__1": "#/components/schemas/ReadProjectMemoryTool",
+            "openhands__tools__project__definition__ReadWorkerTool-Output__1": "#/components/schemas/ReadWorkerTool",
+            "openhands__tools__project__definition__ResolveConversationTool-Output__1": "#/components/schemas/ResolveConversationTool",
+            "openhands__tools__project__definition__UpdateProjectMemoryTool-Output__1": "#/components/schemas/UpdateProjectMemoryTool",
+            "openhands__tools__project__definition__WriteArtifactTool-Output__1": "#/components/schemas/WriteArtifactTool",
             "openhands__tools__reaction__definition__ReactTool-Output__1": "#/components/schemas/ReactTool",
             "openhands__tools__reaction__definition__UnreactTool-Output__1": "#/components/schemas/UnreactTool",
             "openhands__tools__task__definition__TaskTool-Output__1": "#/components/schemas/TaskTool",
@@ -35741,6 +36310,15 @@
             "GrepTool": "#/components/schemas/ToolDefinitionGrepTool",
             "EditMessageTool": "#/components/schemas/ToolDefinitionEditMessageTool",
             "PlanningFileEditorTool": "#/components/schemas/ToolDefinitionPlanningFileEditorTool",
+            "ListArtifactsTool": "#/components/schemas/ToolDefinitionListArtifactsTool",
+            "ListWorkersTool": "#/components/schemas/ToolDefinitionListWorkersTool",
+            "MessageWorkerTool": "#/components/schemas/ToolDefinitionMessageWorkerTool",
+            "ReadArtifactTool": "#/components/schemas/ToolDefinitionReadArtifactTool",
+            "ReadProjectMemoryTool": "#/components/schemas/ToolDefinitionReadProjectMemoryTool",
+            "ReadWorkerTool": "#/components/schemas/ToolDefinitionReadWorkerTool",
+            "ResolveConversationTool": "#/components/schemas/ToolDefinitionResolveConversationTool",
+            "UpdateProjectMemoryTool": "#/components/schemas/ToolDefinitionUpdateProjectMemoryTool",
+            "WriteArtifactTool": "#/components/schemas/ToolDefinitionWriteArtifactTool",
             "ReactTool": "#/components/schemas/ToolDefinitionReactTool",
             "UnreactTool": "#/components/schemas/ToolDefinitionUnreactTool",
             "TaskTool": "#/components/schemas/ToolDefinitionTaskTool",
@@ -35870,6 +36448,33 @@
               "$ref": "#/components/schemas/PlanningFileEditorTool"
             },
             {
+              "$ref": "#/components/schemas/ListArtifactsTool"
+            },
+            {
+              "$ref": "#/components/schemas/ListWorkersTool"
+            },
+            {
+              "$ref": "#/components/schemas/MessageWorkerTool"
+            },
+            {
+              "$ref": "#/components/schemas/ReadArtifactTool"
+            },
+            {
+              "$ref": "#/components/schemas/ReadProjectMemoryTool"
+            },
+            {
+              "$ref": "#/components/schemas/ReadWorkerTool"
+            },
+            {
+              "$ref": "#/components/schemas/ResolveConversationTool"
+            },
+            {
+              "$ref": "#/components/schemas/UpdateProjectMemoryTool"
+            },
+            {
+              "$ref": "#/components/schemas/WriteArtifactTool"
+            },
+            {
               "$ref": "#/components/schemas/ReactTool"
             },
             {
@@ -35941,6 +36546,15 @@
               "openhands__tools__grep__definition__GrepTool-Output__1": "#/components/schemas/GrepTool",
               "openhands__tools__message_edit__definition__EditMessageTool-Output__1": "#/components/schemas/EditMessageTool",
               "openhands__tools__planning_file_editor__definition__PlanningFileEditorTool-Output__1": "#/components/schemas/PlanningFileEditorTool",
+              "openhands__tools__project__definition__ListArtifactsTool-Output__1": "#/components/schemas/ListArtifactsTool",
+              "openhands__tools__project__definition__ListWorkersTool-Output__1": "#/components/schemas/ListWorkersTool",
+              "openhands__tools__project__definition__MessageWorkerTool-Output__1": "#/components/schemas/MessageWorkerTool",
+              "openhands__tools__project__definition__ReadArtifactTool-Output__1": "#/components/schemas/ReadArtifactTool",
+              "openhands__tools__project__definition__ReadProjectMemoryTool-Output__1": "#/components/schemas/ReadProjectMemoryTool",
+              "openhands__tools__project__definition__ReadWorkerTool-Output__1": "#/components/schemas/ReadWorkerTool",
+              "openhands__tools__project__definition__ResolveConversationTool-Output__1": "#/components/schemas/ResolveConversationTool",
+              "openhands__tools__project__definition__UpdateProjectMemoryTool-Output__1": "#/components/schemas/UpdateProjectMemoryTool",
+              "openhands__tools__project__definition__WriteArtifactTool-Output__1": "#/components/schemas/WriteArtifactTool",
               "openhands__tools__reaction__definition__ReactTool-Output__1": "#/components/schemas/ReactTool",
               "openhands__tools__reaction__definition__UnreactTool-Output__1": "#/components/schemas/UnreactTool",
               "openhands__tools__task__definition__TaskTool-Output__1": "#/components/schemas/TaskTool",
@@ -35994,6 +36608,15 @@
               "GrepTool": "#/components/schemas/GrepTool",
               "EditMessageTool": "#/components/schemas/EditMessageTool",
               "PlanningFileEditorTool": "#/components/schemas/PlanningFileEditorTool",
+              "ListArtifactsTool": "#/components/schemas/ListArtifactsTool",
+              "ListWorkersTool": "#/components/schemas/ListWorkersTool",
+              "MessageWorkerTool": "#/components/schemas/MessageWorkerTool",
+              "ReadArtifactTool": "#/components/schemas/ReadArtifactTool",
+              "ReadProjectMemoryTool": "#/components/schemas/ReadProjectMemoryTool",
+              "ReadWorkerTool": "#/components/schemas/ReadWorkerTool",
+              "ResolveConversationTool": "#/components/schemas/ResolveConversationTool",
+              "UpdateProjectMemoryTool": "#/components/schemas/UpdateProjectMemoryTool",
+              "WriteArtifactTool": "#/components/schemas/WriteArtifactTool",
               "ReactTool": "#/components/schemas/ReactTool",
               "UnreactTool": "#/components/schemas/UnreactTool",
               "TaskTool": "#/components/schemas/TaskTool",
@@ -36828,6 +37451,50 @@
           }
         }
       },
+      "WarmRuntimeAccessResponse": {
+        "title": "WarmRuntimeAccessResponse",
+        "required": [
+          "is_private",
+          "orgs"
+        ],
+        "type": "object",
+        "properties": {
+          "is_private": {
+            "title": "Is Private",
+            "type": "boolean"
+          },
+          "orgs": {
+            "title": "Orgs",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccessOrg"
+            }
+          }
+        }
+      },
+      "WarmRuntimeAccessUpdate": {
+        "title": "WarmRuntimeAccessUpdate",
+        "required": [
+          "is_private"
+        ],
+        "type": "object",
+        "properties": {
+          "is_private": {
+            "title": "Is Private",
+            "type": "boolean"
+          },
+          "org_ids": {
+            "title": "Org Ids",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Orgs that may use the runtime. Ignored when it is not private."
+          }
+        },
+        "additionalProperties": false
+      },
       "WarmRuntimeFields": {
         "title": "WarmRuntimeFields",
         "required": [
@@ -37037,6 +37704,11 @@
               "null",
               "string"
             ]
+          },
+          "is_private": {
+            "title": "Is Private",
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -37271,6 +37943,11 @@
             "title": "Enable Automations",
             "type": "boolean",
             "default": true
+          },
+          "enable_sandbox_selector": {
+            "title": "Enable Sandbox Selector",
+            "type": "boolean",
+            "default": false
           },
           "enable_agent_canvas_banner": {
             "title": "Enable Agent Canvas Banner",
@@ -38087,6 +38764,9 @@
           "memory_context": {
             "$ref": "#/components/schemas/AgentContextInputMemoryContext"
           },
+          "project_context": {
+            "$ref": "#/components/schemas/AgentContextInputProjectContext"
+          },
           "disabled_skills": {
             "title": "Disabled Skills",
             "type": "array",
@@ -38361,6 +39041,9 @@
               "prominence": "major"
             }
           },
+          "project_context": {
+            "$ref": "#/components/schemas/AgentContextInputProjectContext"
+          },
           "disabled_skills": {
             "title": "Disabled Skills",
             "type": "array",
@@ -38579,6 +39262,19 @@
           }
         ],
         "description": "Resolved memory-index text rendered into the \u003CMEMORY_CONTEXT\u003E prompt block. Populated via model_copy by LocalConversation when load_memory is set; excluded from serialization because it is re-resolved from disk each session and must not bloat persisted conversation state.",
+        "acp_compatible": true
+      },
+      "AgentContextInputProjectContext": {
+        "title": "Project Context",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "The project this conversation belongs to (its name, goal, coordinator and memory index), rendered by the host into the \u003CPROJECT\u003E prompt block. Set by the launch, not by the user.",
         "acp_compatible": true
       },
       "AgentContextInputSecrets": {
@@ -38882,7 +39578,7 @@
               "null",
               "string"
             ],
-            "description": "The conversation sending this message, when an agent rather than the user sends it. The saved message records it as its \u0060sender\u0060 (\u0060conversation:\u003Cid hex\u003E\u0060) and opens with a line telling the receiving agent which conversation sent it, that the user did not, and that it approves nothing on the user\u0027s behalf. On a new conversation\u0027s \u0060initial_message\u0060 it marks the first message the same way. Leave it out for the user\u0027s own messages.",
+            "description": "The conversation sending this message, when an agent rather than the user sends it. The saved message records it as its \u0060sender\u0060 (\u0060conversation:\u003Cid hex\u003E\u0060) and opens with a line telling the receiving agent which conversation sent it, that the user did not, and that it approves nothing on the user\u0027s behalf. On a new conversation\u0027s \u0060initial_message\u0060 it marks the first message the same way. A sender in a project may only message conversations of the same project. Leave it out for the user\u0027s own messages.",
             "format": "uuid"
           }
         },
@@ -42949,6 +43645,14 @@
             "title": "Sandbox Spec Id",
             "type": "string"
           },
+          "sandbox_image": {
+            "title": "Sandbox Image",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Image the sandbox was launched with, when its spec ID does not name the image. None otherwise."
+          },
           "status": {
             "$ref": "#/components/schemas/SandboxStatus"
           },
@@ -43765,7 +44469,21 @@
         "title": "Profiles",
         "type": "object"
       },
+      "ListArtifactsToolMetaProperty": {
+        "title": "Meta",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
       "ListDirectoryToolMetaProperty": {
+        "title": "Meta",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
+      "ListWorkersToolMetaProperty": {
         "title": "Meta",
         "type": [
           "null",
@@ -43926,6 +44644,13 @@
         "title": "Conversation Settings Diff",
         "type": "object"
       },
+      "MessageWorkerToolMetaProperty": {
+        "title": "Meta",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
       "OAuthProviderDetailsInputAttributeMappingProperty": {
         "title": "Attribute Mapping",
         "type": "object",
@@ -44037,6 +44762,13 @@
           "object"
         ]
       },
+      "ReadArtifactToolMetaProperty": {
+        "title": "Meta",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
       "ReadConversationToolMetaProperty": {
         "title": "Meta",
         "type": [
@@ -44045,6 +44777,20 @@
         ]
       },
       "ReadFileToolMetaProperty": {
+        "title": "Meta",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
+      "ReadProjectMemoryToolMetaProperty": {
+        "title": "Meta",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
+      "ReadWorkerToolMetaProperty": {
         "title": "Meta",
         "type": [
           "null",
@@ -44060,6 +44806,13 @@
       },
       "RemoteMcpServerAuthenticationProperty": {
         "title": "Authentication",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
+      "ResolveConversationToolMetaProperty": {
+        "title": "Meta",
         "type": [
           "null",
           "object"
@@ -44349,6 +45102,13 @@
           "object"
         ]
       },
+      "UpdateProjectMemoryToolMetaProperty": {
+        "title": "Meta",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
       "ValidationErrorCtxProperty": {
         "title": "Context",
         "type": "object"
@@ -44396,6 +45156,13 @@
         ]
       },
       "WorkflowToolSetMetaProperty": {
+        "title": "Meta",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
+      "WriteArtifactToolMetaProperty": {
         "title": "Meta",
         "type": [
           "null",
@@ -44480,6 +45247,7 @@
           "claude-code",
           "codex",
           "gemini-cli",
+          "antigravity",
           "kimi-code",
           "pi",
           "opencode",
@@ -44502,6 +45270,10 @@
             {
               "value": "gemini-cli",
               "name": "GeminiCli"
+            },
+            {
+              "value": "antigravity",
+              "name": "Antigravity"
             },
             {
               "value": "kimi-code",
@@ -44547,6 +45319,7 @@
           "claude-code",
           "codex",
           "gemini-cli",
+          "antigravity",
           "kimi-code",
           "pi",
           "opencode",
@@ -44579,6 +45352,10 @@
             {
               "value": "gemini-cli",
               "name": "GeminiCli"
+            },
+            {
+              "value": "antigravity",
+              "name": "Antigravity"
             },
             {
               "value": "kimi-code",
@@ -45093,6 +45870,14 @@
         ],
         "type": "string",
         "x-client-original-const": "AskUserAnswerEvent"
+      },
+      "AskUserForConversationActionKind": {
+        "title": "Kind",
+        "enum": [
+          "AskUserForConversationAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "AskUserForConversationAction"
       },
       "AskUserObservationKind": {
         "title": "Kind",
@@ -46885,6 +47670,30 @@
           ]
         }
       },
+      "ListArtifactsActionKind": {
+        "title": "Kind",
+        "enum": [
+          "ListArtifactsAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "ListArtifactsAction"
+      },
+      "ListArtifactsObservationKind": {
+        "title": "Kind",
+        "enum": [
+          "ListArtifactsObservation"
+        ],
+        "type": "string",
+        "x-client-original-const": "ListArtifactsObservation"
+      },
+      "ListArtifactsToolKind": {
+        "title": "Kind",
+        "enum": [
+          "ListArtifactsTool"
+        ],
+        "type": "string",
+        "x-client-original-const": "ListArtifactsTool"
+      },
       "ListDirectoryActionKind": {
         "title": "Kind",
         "enum": [
@@ -46908,6 +47717,30 @@
         ],
         "type": "string",
         "x-client-original-const": "ListDirectoryTool"
+      },
+      "ListWorkersActionKind": {
+        "title": "Kind",
+        "enum": [
+          "ListWorkersAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "ListWorkersAction"
+      },
+      "ListWorkersObservationKind": {
+        "title": "Kind",
+        "enum": [
+          "ListWorkersObservation"
+        ],
+        "type": "string",
+        "x-client-original-const": "ListWorkersObservation"
+      },
+      "ListWorkersToolKind": {
+        "title": "Kind",
+        "enum": [
+          "ListWorkersTool"
+        ],
+        "type": "string",
+        "x-client-original-const": "ListWorkersTool"
       },
       "LoggingCallbackProcessorOutputKind": {
         "title": "Kind",
@@ -47764,6 +48597,30 @@
             }
           ]
         }
+      },
+      "MessageWorkerActionKind": {
+        "title": "Kind",
+        "enum": [
+          "MessageWorkerAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "MessageWorkerAction"
+      },
+      "MessageWorkerObservationKind": {
+        "title": "Kind",
+        "enum": [
+          "MessageWorkerObservation"
+        ],
+        "type": "string",
+        "x-client-original-const": "MessageWorkerObservation"
+      },
+      "MessageWorkerToolKind": {
+        "title": "Kind",
+        "enum": [
+          "MessageWorkerTool"
+        ],
+        "type": "string",
+        "x-client-original-const": "MessageWorkerTool"
       },
       "NoOpCondenserSettingsCondenserKind": {
         "title": "Condenser Kind",
@@ -48649,6 +49506,30 @@
         "type": "string",
         "x-client-original-const": "ReactionObservation"
       },
+      "ReadArtifactActionKind": {
+        "title": "Kind",
+        "enum": [
+          "ReadArtifactAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "ReadArtifactAction"
+      },
+      "ReadArtifactObservationKind": {
+        "title": "Kind",
+        "enum": [
+          "ReadArtifactObservation"
+        ],
+        "type": "string",
+        "x-client-original-const": "ReadArtifactObservation"
+      },
+      "ReadArtifactToolKind": {
+        "title": "Kind",
+        "enum": [
+          "ReadArtifactTool"
+        ],
+        "type": "string",
+        "x-client-original-const": "ReadArtifactTool"
+      },
       "ReadConversationActionKind": {
         "title": "Kind",
         "enum": [
@@ -48688,6 +49569,54 @@
         ],
         "type": "string",
         "x-client-original-const": "ReadFileTool"
+      },
+      "ReadProjectMemoryActionKind": {
+        "title": "Kind",
+        "enum": [
+          "ReadProjectMemoryAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "ReadProjectMemoryAction"
+      },
+      "ReadProjectMemoryObservationKind": {
+        "title": "Kind",
+        "enum": [
+          "ReadProjectMemoryObservation"
+        ],
+        "type": "string",
+        "x-client-original-const": "ReadProjectMemoryObservation"
+      },
+      "ReadProjectMemoryToolKind": {
+        "title": "Kind",
+        "enum": [
+          "ReadProjectMemoryTool"
+        ],
+        "type": "string",
+        "x-client-original-const": "ReadProjectMemoryTool"
+      },
+      "ReadWorkerActionKind": {
+        "title": "Kind",
+        "enum": [
+          "ReadWorkerAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "ReadWorkerAction"
+      },
+      "ReadWorkerObservationKind": {
+        "title": "Kind",
+        "enum": [
+          "ReadWorkerObservation"
+        ],
+        "type": "string",
+        "x-client-original-const": "ReadWorkerObservation"
+      },
+      "ReadWorkerToolKind": {
+        "title": "Kind",
+        "enum": [
+          "ReadWorkerTool"
+        ],
+        "type": "string",
+        "x-client-original-const": "ReadWorkerTool"
       },
       "RedactedThinkingType": {
         "title": "Type",
@@ -48741,6 +49670,30 @@
             "type": "null"
           }
         ]
+      },
+      "ResolveConversationActionKind": {
+        "title": "Kind",
+        "enum": [
+          "ResolveConversationAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "ResolveConversationAction"
+      },
+      "ResolveConversationObservationKind": {
+        "title": "Kind",
+        "enum": [
+          "ResolveConversationObservation"
+        ],
+        "type": "string",
+        "x-client-original-const": "ResolveConversationObservation"
+      },
+      "ResolveConversationToolKind": {
+        "title": "Kind",
+        "enum": [
+          "ResolveConversationTool"
+        ],
+        "type": "string",
+        "x-client-original-const": "ResolveConversationTool"
       },
       "SaasUserInfoActiveAgentProfileScope": {
         "title": "Active Agent Profile Scope",
@@ -49790,6 +50743,30 @@
         "type": "string",
         "x-client-original-const": "UnreactTool"
       },
+      "UpdateProjectMemoryActionKind": {
+        "title": "Kind",
+        "enum": [
+          "UpdateProjectMemoryAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "UpdateProjectMemoryAction"
+      },
+      "UpdateProjectMemoryObservationKind": {
+        "title": "Kind",
+        "enum": [
+          "UpdateProjectMemoryObservation"
+        ],
+        "type": "string",
+        "x-client-original-const": "UpdateProjectMemoryObservation"
+      },
+      "UpdateProjectMemoryToolKind": {
+        "title": "Kind",
+        "enum": [
+          "UpdateProjectMemoryTool"
+        ],
+        "type": "string",
+        "x-client-original-const": "UpdateProjectMemoryTool"
+      },
       "UserRejectObservationSource": {
         "title": "Source",
         "enum": [
@@ -49999,6 +50976,30 @@
         ],
         "type": "string",
         "x-client-original-const": "WorkflowToolSet"
+      },
+      "WriteArtifactActionKind": {
+        "title": "Kind",
+        "enum": [
+          "WriteArtifactAction"
+        ],
+        "type": "string",
+        "x-client-original-const": "WriteArtifactAction"
+      },
+      "WriteArtifactObservationKind": {
+        "title": "Kind",
+        "enum": [
+          "WriteArtifactObservation"
+        ],
+        "type": "string",
+        "x-client-original-const": "WriteArtifactObservation"
+      },
+      "WriteArtifactToolKind": {
+        "title": "Kind",
+        "enum": [
+          "WriteArtifactTool"
+        ],
+        "type": "string",
+        "x-client-original-const": "WriteArtifactTool"
       },
       "WriteFileActionKind": {
         "title": "Kind",
@@ -51589,6 +52590,63 @@
           }
         ]
       },
+      "ActionAskUserForConversationAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "AskUserForConversationAction",
+            "required": [
+              "question",
+              "options",
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "question": {
+                "title": "Question",
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string",
+                "description": "The question, verb first, in about twelve words."
+              },
+              "options": {
+                "title": "Options",
+                "maxItems": 4,
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AskUserOption"
+                },
+                "description": "Two to four options, each with what happens if it is picked."
+              },
+              "recommended": {
+                "title": "Recommended",
+                "minimum": 0.0,
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "description": "Index, from 0, of the option you recommend."
+              },
+              "for_conversation": {
+                "title": "For Conversation",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "The id of the conversation in your project whose question you pass on to the user. Leave it empty for a question of your own."
+              },
+              "kind": {
+                "$ref": "#/components/schemas/AskUserForConversationActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "A coordinator\u0027s question, which may pass on a member\u0027s question."
+          }
+        ]
+      },
       "ActionBrowserAction": {
         "allOf": [
           {
@@ -52557,6 +53615,276 @@
           }
         ]
       },
+      "ActionListArtifactsAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "ListArtifactsAction",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/ListArtifactsActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "List this project\u0027s artifacts."
+          }
+        ]
+      },
+      "ActionListWorkersAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "ListWorkersAction",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/ListWorkersActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "List the workers of the project this conversation coordinates."
+          }
+        ]
+      },
+      "ActionMessageWorkerAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "MessageWorkerAction",
+            "required": [
+              "conversation_id",
+              "message",
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "conversation_id": {
+                "title": "Conversation Id",
+                "type": "string",
+                "description": "Id of the worker to message, exactly as list_workers or start_child_conversation returned it."
+              },
+              "message": {
+                "title": "Message",
+                "minLength": 1,
+                "type": "string",
+                "description": "Self-contained message for the worker conversation. It cannot see this conversation, so include the context it needs."
+              },
+              "kind": {
+                "$ref": "#/components/schemas/MessageWorkerActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Send a follow-up message to one of this project\u0027s workers."
+          }
+        ]
+      },
+      "ActionReadArtifactAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "ReadArtifactAction",
+            "required": [
+              "name",
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "name": {
+                "title": "Name",
+                "type": "string",
+                "description": "The artifact\u0027s name, as list_artifacts shows it."
+              },
+              "path": {
+                "title": "Path",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Where to put a copy in your workspace, relative to the working directory or absolute inside it. Leave it out to get a small text file\u0027s contents directly; other files are copied to .agent_tmp/artifacts/\u003Cname\u003E."
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ReadArtifactActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Read one of this project\u0027s artifacts."
+          }
+        ]
+      },
+      "ActionReadProjectMemoryAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "ReadProjectMemoryAction",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "name": {
+                "title": "Name",
+                "type": "string",
+                "description": "The file to read: MEMORY.md (the index) or a topic file.",
+                "default": "MEMORY.md"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ReadProjectMemoryActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Read one file of the project\u0027s memory."
+          }
+        ]
+      },
+      "ActionReadWorkerAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "ReadWorkerAction",
+            "required": [
+              "conversation_id",
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "conversation_id": {
+                "title": "Conversation Id",
+                "type": "string",
+                "description": "Id of the worker conversation to read, as list_workers returned it."
+              },
+              "limit": {
+                "title": "Limit",
+                "maximum": 100.0,
+                "minimum": 1.0,
+                "type": "integer",
+                "description": "How many recent messages to read.",
+                "default": 20
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ReadWorkerActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Read the latest messages of one of this project\u0027s workers."
+          }
+        ]
+      },
+      "ActionResolveConversationAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "ResolveConversationAction",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/ResolveConversationActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Mark this conversation resolved: nothing is left in it."
+          }
+        ]
+      },
+      "ActionUpdateProjectMemoryAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "UpdateProjectMemoryAction",
+            "required": [
+              "content",
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "name": {
+                "title": "Name",
+                "type": "string",
+                "description": "The file to write: MEMORY.md or a topic file (a lowercase name of letters, digits and ._- ending in .md).",
+                "default": "MEMORY.md"
+              },
+              "content": {
+                "title": "Content",
+                "type": "string",
+                "description": "The whole new file. Keep what is still true from the old one, and prune out what is no longer true."
+              },
+              "base_revision": {
+                "title": "Base Revision",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "The revision read_project_memory returned for this file; leave it out only to create a file that does not exist yet."
+              },
+              "kind": {
+                "$ref": "#/components/schemas/UpdateProjectMemoryActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Replace one file of the project\u0027s memory."
+          }
+        ]
+      },
+      "ActionWriteArtifactAction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Action"
+          },
+          {
+            "title": "WriteArtifactAction",
+            "required": [
+              "path",
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "path": {
+                "title": "Path",
+                "type": "string",
+                "description": "The file to save, relative to the working directory or absolute inside it."
+              },
+              "name": {
+                "title": "Name",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Name to save it under; the file\u0027s own name when left out. A flat file name of letters, digits, spaces and ._()\u002B-. An artifact of the same name is replaced."
+              },
+              "kind": {
+                "$ref": "#/components/schemas/WriteArtifactActionKind"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Save a file from this conversation\u0027s workspace as a project artifact."
+          }
+        ]
+      },
       "ActionReactAction": {
         "allOf": [
           {
@@ -52999,7 +54327,7 @@
                   "null",
                   "string"
                 ],
-                "description": "Optional explicit ACP session id to resume. When set, takes precedence over the id persisted in \u0060\u0060state.agent_state\u0060\u0060 and is used to call \u0060\u0060session/load\u0060\u0060 on the ACP server. Designed for environments where the per-conversation filesystem (and therefore \u0060\u0060base_state.json\u0060\u0060) does not survive across restarts (e.g. cloud sandbox recycles), but the id has been mirrored into durable storage elsewhere. Falls back to a fresh session if the server cannot load the id. Treated as a secret on the wire \u2014 possession of the id is enough to resume the underlying ACP session, so default serialization redacts it; pass \u0060\u0060expose_secrets=\u0027plaintext\u0027\u0060\u0060 (trusted backend) or \u0060\u0060expose_secrets=\u0027encrypted\u0027\u0060\u0060 plus a cipher (frontend round-trip) when the value must cross a serialization boundary."
+                "description": "Optional explicit ACP session id to resume. When set, takes precedence over the id persisted in \u0060\u0060state.agent_state\u0060\u0060 and is used to call \u0060\u0060session/load\u0060\u0060 on the ACP server. Designed for environments where the per-conversation filesystem (and therefore \u0060\u0060base_state.json\u0060\u0060) does not survive across restarts (e.g. cloud sandbox recycles), but the id has been mirrored into durable storage elsewhere. If the server cannot load the id, startup fails without replacing the session. Treated as a secret on the wire \u2014 possession of the id is enough to resume the underlying ACP session, so default serialization redacts it; pass \u0060\u0060expose_secrets=\u0027plaintext\u0027\u0060\u0060 (trusted backend) or \u0060\u0060expose_secrets=\u0027encrypted\u0027\u0060\u0060 plus a cipher (frontend round-trip) when the value must cross a serialization boundary."
               },
               "acp_file_secrets": {
                 "title": "Acp File Secrets",
@@ -53642,7 +54970,7 @@
               "working_dir": {
                 "title": "Working Dir",
                 "type": "string",
-                "description": "The working directory for agent operations and tool execution."
+                "description": "The working directory for agent operations and tool execution. Accepts both string paths and Path objects. Path objects are automatically converted to strings."
               },
               "host": {
                 "title": "Host",
@@ -56548,7 +57876,7 @@
                   "null",
                   "string"
                 ],
-                "description": "Name of the LLM profile that was activated."
+                "description": "Name of the LLM profile or RouterLLM route that was activated."
               },
               "active_model": {
                 "title": "Active Model",
@@ -56556,7 +57884,7 @@
                   "null",
                   "string"
                 ],
-                "description": "Model configured by the activated profile, when available."
+                "description": "Underlying model configured by the activated target, when available."
               },
               "kind": {
                 "$ref": "#/components/schemas/ClassifyAndSwitchLlmObservationKind"
@@ -57751,6 +59079,418 @@
             },
             "additionalProperties": false,
             "description": "Observation from planning file editor operations.\n\nInherits from FileEditorObservation - same structure, just different type."
+          }
+        ]
+      },
+      "ObservationListArtifactsObservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "title": "ListArtifactsObservation",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+                },
+                "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+              },
+              "is_error": {
+                "title": "Is Error",
+                "type": "boolean",
+                "description": "Whether the observation indicates an error",
+                "default": false
+              },
+              "project_id": {
+                "title": "Project Id",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ListArtifactsObservationKind"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ObservationListWorkersObservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "title": "ListWorkersObservation",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+                },
+                "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+              },
+              "is_error": {
+                "title": "Is Error",
+                "type": "boolean",
+                "description": "Whether the observation indicates an error",
+                "default": false
+              },
+              "project_id": {
+                "title": "Project Id",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "conversations": {
+                "title": "Conversations",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ProjectConversationSummary"
+                }
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ListWorkersObservationKind"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ObservationMessageWorkerObservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "title": "MessageWorkerObservation",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+                },
+                "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+              },
+              "is_error": {
+                "title": "Is Error",
+                "type": "boolean",
+                "description": "Whether the observation indicates an error",
+                "default": false
+              },
+              "conversation_id": {
+                "title": "Conversation Id",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "kind": {
+                "$ref": "#/components/schemas/MessageWorkerObservationKind"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ObservationReadArtifactObservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "title": "ReadArtifactObservation",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+                },
+                "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+              },
+              "is_error": {
+                "title": "Is Error",
+                "type": "boolean",
+                "description": "Whether the observation indicates an error",
+                "default": false
+              },
+              "project_id": {
+                "title": "Project Id",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "name": {
+                "title": "Name",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "path": {
+                "title": "Path",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Where the copy was written, when one was."
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ReadArtifactObservationKind"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ObservationReadProjectMemoryObservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "title": "ReadProjectMemoryObservation",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+                },
+                "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+              },
+              "is_error": {
+                "title": "Is Error",
+                "type": "boolean",
+                "description": "Whether the observation indicates an error",
+                "default": false
+              },
+              "name": {
+                "title": "Name",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "revision": {
+                "title": "Revision",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ReadProjectMemoryObservationKind"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ObservationReadWorkerObservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "title": "ReadWorkerObservation",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+                },
+                "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+              },
+              "is_error": {
+                "title": "Is Error",
+                "type": "boolean",
+                "description": "Whether the observation indicates an error",
+                "default": false
+              },
+              "conversation_id": {
+                "title": "Conversation Id",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ReadWorkerObservationKind"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ObservationResolveConversationObservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "title": "ResolveConversationObservation",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+                },
+                "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+              },
+              "is_error": {
+                "title": "Is Error",
+                "type": "boolean",
+                "description": "Whether the observation indicates an error",
+                "default": false
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ResolveConversationObservationKind"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ObservationUpdateProjectMemoryObservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "title": "UpdateProjectMemoryObservation",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+                },
+                "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+              },
+              "is_error": {
+                "title": "Is Error",
+                "type": "boolean",
+                "description": "Whether the observation indicates an error",
+                "default": false
+              },
+              "name": {
+                "title": "Name",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "revision": {
+                "title": "Revision",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "kind": {
+                "$ref": "#/components/schemas/UpdateProjectMemoryObservationKind"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ObservationWriteArtifactObservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Observation"
+          },
+          {
+            "title": "WriteArtifactObservation",
+            "required": [
+              "kind"
+            ],
+            "type": "object",
+            "properties": {
+              "content": {
+                "title": "Content",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+                },
+                "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+              },
+              "is_error": {
+                "title": "Is Error",
+                "type": "boolean",
+                "description": "Whether the observation indicates an error",
+                "default": false
+              },
+              "project_id": {
+                "title": "Project Id",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "name": {
+                "title": "Name",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "size": {
+                "title": "Size",
+                "type": [
+                  "null",
+                  "integer"
+                ]
+              },
+              "kind": {
+                "$ref": "#/components/schemas/WriteArtifactObservationKind"
+              }
+            },
+            "additionalProperties": false
           }
         ]
       },
@@ -60448,6 +62188,447 @@
           }
         ]
       },
+      "ToolDefinitionListArtifactsTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          {
+            "title": "ListArtifactsTool",
+            "required": [
+              "description",
+              "action_type",
+              "kind",
+              "title"
+            ],
+            "type": "object",
+            "properties": {
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "action_type": {
+                "title": "Action Type",
+                "type": "string"
+              },
+              "observation_type": {
+                "title": "Observation Type",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "annotations": {
+                "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ListArtifactsToolMetaProperty"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ListArtifactsToolKind"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "readOnly": true
+              }
+            },
+            "description": "Tool that lists the caller\u0027s project artifacts."
+          }
+        ]
+      },
+      "ToolDefinitionListWorkersTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          {
+            "title": "ListWorkersTool",
+            "required": [
+              "description",
+              "action_type",
+              "kind",
+              "title"
+            ],
+            "type": "object",
+            "properties": {
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "action_type": {
+                "title": "Action Type",
+                "type": "string"
+              },
+              "observation_type": {
+                "title": "Observation Type",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "annotations": {
+                "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ListWorkersToolMetaProperty"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ListWorkersToolKind"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "readOnly": true
+              }
+            },
+            "description": "Tool that lists the workers of the caller\u0027s project."
+          }
+        ]
+      },
+      "ToolDefinitionMessageWorkerTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          {
+            "title": "MessageWorkerTool",
+            "required": [
+              "description",
+              "action_type",
+              "kind",
+              "title"
+            ],
+            "type": "object",
+            "properties": {
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "action_type": {
+                "title": "Action Type",
+                "type": "string"
+              },
+              "observation_type": {
+                "title": "Observation Type",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "annotations": {
+                "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/MessageWorkerToolMetaProperty"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/MessageWorkerToolKind"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "readOnly": true
+              }
+            },
+            "description": "Tool that sends a follow-up message to a conversation of the caller\u0027s project."
+          }
+        ]
+      },
+      "ToolDefinitionReadArtifactTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          {
+            "title": "ReadArtifactTool",
+            "required": [
+              "description",
+              "action_type",
+              "kind",
+              "title"
+            ],
+            "type": "object",
+            "properties": {
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "action_type": {
+                "title": "Action Type",
+                "type": "string"
+              },
+              "observation_type": {
+                "title": "Observation Type",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "annotations": {
+                "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ReadArtifactToolMetaProperty"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ReadArtifactToolKind"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "readOnly": true
+              }
+            },
+            "description": "Tool that reads one of the caller\u0027s project artifacts."
+          }
+        ]
+      },
+      "ToolDefinitionReadProjectMemoryTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          {
+            "title": "ReadProjectMemoryTool",
+            "required": [
+              "description",
+              "action_type",
+              "kind",
+              "title"
+            ],
+            "type": "object",
+            "properties": {
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "action_type": {
+                "title": "Action Type",
+                "type": "string"
+              },
+              "observation_type": {
+                "title": "Observation Type",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "annotations": {
+                "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ReadProjectMemoryToolMetaProperty"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ReadProjectMemoryToolKind"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "readOnly": true
+              }
+            },
+            "description": "Tool that reads a file of the caller\u0027s project memory."
+          }
+        ]
+      },
+      "ToolDefinitionReadWorkerTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          {
+            "title": "ReadWorkerTool",
+            "required": [
+              "description",
+              "action_type",
+              "kind",
+              "title"
+            ],
+            "type": "object",
+            "properties": {
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "action_type": {
+                "title": "Action Type",
+                "type": "string"
+              },
+              "observation_type": {
+                "title": "Observation Type",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "annotations": {
+                "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ReadWorkerToolMetaProperty"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ReadWorkerToolKind"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "readOnly": true
+              }
+            },
+            "description": "Tool that reads the recent messages of a project\u0027s worker."
+          }
+        ]
+      },
+      "ToolDefinitionResolveConversationTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          {
+            "title": "ResolveConversationTool",
+            "required": [
+              "description",
+              "action_type",
+              "kind",
+              "title"
+            ],
+            "type": "object",
+            "properties": {
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "action_type": {
+                "title": "Action Type",
+                "type": "string"
+              },
+              "observation_type": {
+                "title": "Observation Type",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "annotations": {
+                "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ResolveConversationToolMetaProperty"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/ResolveConversationToolKind"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "readOnly": true
+              }
+            },
+            "description": "Tool that resolves the calling project conversation."
+          }
+        ]
+      },
+      "ToolDefinitionUpdateProjectMemoryTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          {
+            "title": "UpdateProjectMemoryTool",
+            "required": [
+              "description",
+              "action_type",
+              "kind",
+              "title"
+            ],
+            "type": "object",
+            "properties": {
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "action_type": {
+                "title": "Action Type",
+                "type": "string"
+              },
+              "observation_type": {
+                "title": "Observation Type",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "annotations": {
+                "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/UpdateProjectMemoryToolMetaProperty"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/UpdateProjectMemoryToolKind"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "readOnly": true
+              }
+            },
+            "description": "Tool that writes a file of the caller\u0027s project memory."
+          }
+        ]
+      },
+      "ToolDefinitionWriteArtifactTool": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          {
+            "title": "WriteArtifactTool",
+            "required": [
+              "description",
+              "action_type",
+              "kind",
+              "title"
+            ],
+            "type": "object",
+            "properties": {
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "action_type": {
+                "title": "Action Type",
+                "type": "string"
+              },
+              "observation_type": {
+                "title": "Observation Type",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "annotations": {
+                "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/WriteArtifactToolMetaProperty"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/WriteArtifactToolKind"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string",
+                "readOnly": true
+              }
+            },
+            "description": "Tool that copies a workspace file into the caller\u0027s project artifacts."
+          }
+        ]
+      },
       "ToolDefinitionReactTool": {
         "allOf": [
           {
@@ -61546,7 +63727,7 @@
             "null",
             "string"
           ],
-          "description": "Optional explicit ACP session id to resume. When set, takes precedence over the id persisted in \u0060\u0060state.agent_state\u0060\u0060 and is used to call \u0060\u0060session/load\u0060\u0060 on the ACP server. Designed for environments where the per-conversation filesystem (and therefore \u0060\u0060base_state.json\u0060\u0060) does not survive across restarts (e.g. cloud sandbox recycles), but the id has been mirrored into durable storage elsewhere. Falls back to a fresh session if the server cannot load the id. Treated as a secret on the wire \u2014 possession of the id is enough to resume the underlying ACP session, so default serialization redacts it; pass \u0060\u0060expose_secrets=\u0027plaintext\u0027\u0060\u0060 (trusted backend) or \u0060\u0060expose_secrets=\u0027encrypted\u0027\u0060\u0060 plus a cipher (frontend round-trip) when the value must cross a serialization boundary."
+          "description": "Optional explicit ACP session id to resume. When set, takes precedence over the id persisted in \u0060\u0060state.agent_state\u0060\u0060 and is used to call \u0060\u0060session/load\u0060\u0060 on the ACP server. Designed for environments where the per-conversation filesystem (and therefore \u0060\u0060base_state.json\u0060\u0060) does not survive across restarts (e.g. cloud sandbox recycles), but the id has been mirrored into durable storage elsewhere. If the server cannot load the id, startup fails without replacing the session. Treated as a secret on the wire \u2014 possession of the id is enough to resume the underlying ACP session, so default serialization redacts it; pass \u0060\u0060expose_secrets=\u0027plaintext\u0027\u0060\u0060 (trusted backend) or \u0060\u0060expose_secrets=\u0027encrypted\u0027\u0060\u0060 plus a cipher (frontend round-trip) when the value must cross a serialization boundary."
         },
         "acp_file_secrets": {
           "title": "Acp File Secrets",
@@ -62066,6 +64247,9 @@
         },
         "memory_context": {
           "$ref": "#/components/schemas/AgentContextInputMemoryContext"
+        },
+        "project_context": {
+          "$ref": "#/components/schemas/AgentContextInputProjectContext"
         },
         "disabled_skills": {
           "title": "Disabled Skills",
@@ -62610,6 +64794,56 @@
       },
       "additionalProperties": false,
       "description": "The user picked an option of a pending \u0060\u0060ask_user\u0060\u0060 question.\n\nIt is recorded just before the user message that carries the answer to\nthe agent, so clients can show the question\u0027s card as answered. The LLM\nnever sees this event; it reads that message."
+    },
+    "AskUserForConversationAction": {
+      "title": "AskUserForConversationAction",
+      "required": [
+        "question",
+        "options",
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "question": {
+          "title": "Question",
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string",
+          "description": "The question, verb first, in about twelve words."
+        },
+        "options": {
+          "title": "Options",
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AskUserOption"
+          },
+          "description": "Two to four options, each with what happens if it is picked."
+        },
+        "recommended": {
+          "title": "Recommended",
+          "minimum": 0.0,
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Index, from 0, of the option you recommend."
+        },
+        "for_conversation": {
+          "title": "For Conversation",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The id of the conversation in your project whose question you pass on to the user. Leave it empty for a question of your own."
+        },
+        "kind": {
+          "$ref": "#/components/schemas/AskUserForConversationActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A coordinator\u0027s question, which may pass on a member\u0027s question."
     },
     "AskUserObservation": {
       "title": "AskUserObservation",
@@ -63825,7 +66059,7 @@
             "null",
             "string"
           ],
-          "description": "Name of the LLM profile that was activated."
+          "description": "Name of the LLM profile or RouterLLM route that was activated."
         },
         "active_model": {
           "title": "Active Model",
@@ -63833,7 +66067,7 @@
             "null",
             "string"
           ],
-          "description": "Model configured by the activated profile, when available."
+          "description": "Underlying model configured by the activated target, when available."
         },
         "kind": {
           "$ref": "#/components/schemas/ClassifyAndSwitchLlmObservationKind"
@@ -66416,6 +68650,96 @@
       },
       "description": "Provenance snapshot recorded when an agent profile launches a conversation.\n\nStored on \u0060\u0060StoredConversation\u0060\u0060 and projected onto \u0060\u0060ConversationInfo\u0060\u0060 so\nts-client \u0060\u0060deriveSwitchPlan\u0060\u0060 can identify which agent profile is current\nwithout fragile settings-comparison. See #3720."
     },
+    "ListArtifactsAction": {
+      "title": "ListArtifactsAction",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/ListArtifactsActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "List this project\u0027s artifacts."
+    },
+    "ListArtifactsObservation": {
+      "title": "ListArtifactsObservation",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+          },
+          "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+        },
+        "is_error": {
+          "title": "Is Error",
+          "type": "boolean",
+          "description": "Whether the observation indicates an error",
+          "default": false
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ListArtifactsObservationKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ListArtifactsTool": {
+      "title": "ListArtifactsTool",
+      "required": [
+        "description",
+        "action_type",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "observation_type": {
+          "title": "Observation Type",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/ListArtifactsToolMetaProperty"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ListArtifactsToolKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "Tool that lists the caller\u0027s project artifacts."
+    },
     "ListDirectoryAction": {
       "title": "ListDirectoryAction",
       "required": [
@@ -66539,6 +68863,103 @@
         }
       },
       "description": "Tool for listing directory contents with metadata."
+    },
+    "ListWorkersAction": {
+      "title": "ListWorkersAction",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/ListWorkersActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "List the workers of the project this conversation coordinates."
+    },
+    "ListWorkersObservation": {
+      "title": "ListWorkersObservation",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+          },
+          "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+        },
+        "is_error": {
+          "title": "Is Error",
+          "type": "boolean",
+          "description": "Whether the observation indicates an error",
+          "default": false
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "conversations": {
+          "title": "Conversations",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ProjectConversationSummary"
+          }
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ListWorkersObservationKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ListWorkersTool": {
+      "title": "ListWorkersTool",
+      "required": [
+        "description",
+        "action_type",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "observation_type": {
+          "title": "Observation Type",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/ListWorkersToolMetaProperty"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ListWorkersToolKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "Tool that lists the workers of the caller\u0027s project."
     },
     "LocalWorkspaceInput": {
       "title": "LocalWorkspace",
@@ -67337,6 +69758,109 @@
       },
       "additionalProperties": false,
       "description": "Message from either agent or user.\n\nThis is originally the \u0022MessageAction\u0022, but it suppose not to be tool call."
+    },
+    "MessageWorkerAction": {
+      "title": "MessageWorkerAction",
+      "required": [
+        "conversation_id",
+        "message",
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "conversation_id": {
+          "title": "Conversation Id",
+          "type": "string",
+          "description": "Id of the worker to message, exactly as list_workers or start_child_conversation returned it."
+        },
+        "message": {
+          "title": "Message",
+          "minLength": 1,
+          "type": "string",
+          "description": "Self-contained message for the worker conversation. It cannot see this conversation, so include the context it needs."
+        },
+        "kind": {
+          "$ref": "#/components/schemas/MessageWorkerActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Send a follow-up message to one of this project\u0027s workers."
+    },
+    "MessageWorkerObservation": {
+      "title": "MessageWorkerObservation",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+          },
+          "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+        },
+        "is_error": {
+          "title": "Is Error",
+          "type": "boolean",
+          "description": "Whether the observation indicates an error",
+          "default": false
+        },
+        "conversation_id": {
+          "title": "Conversation Id",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "kind": {
+          "$ref": "#/components/schemas/MessageWorkerObservationKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MessageWorkerTool": {
+      "title": "MessageWorkerTool",
+      "required": [
+        "description",
+        "action_type",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "observation_type": {
+          "title": "Observation Type",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/MessageWorkerToolMetaProperty"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/MessageWorkerToolKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "Tool that sends a follow-up message to a conversation of the caller\u0027s project."
     },
     "MetricsSnapshot": {
       "title": "MetricsSnapshot",
@@ -68303,6 +70827,125 @@
       "additionalProperties": false,
       "description": "The result of \u0060\u0060react\u0060\u0060 or \u0060\u0060unreact\u0060\u0060.\n\nOn success it carries the reaction, which the agent records as a\n:class:\u0060ReactionEvent\u0060 after this observation, in the same step."
     },
+    "ReadArtifactAction": {
+      "title": "ReadArtifactAction",
+      "required": [
+        "name",
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string",
+          "description": "The artifact\u0027s name, as list_artifacts shows it."
+        },
+        "path": {
+          "title": "Path",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Where to put a copy in your workspace, relative to the working directory or absolute inside it. Leave it out to get a small text file\u0027s contents directly; other files are copied to .agent_tmp/artifacts/\u003Cname\u003E."
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ReadArtifactActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Read one of this project\u0027s artifacts."
+    },
+    "ReadArtifactObservation": {
+      "title": "ReadArtifactObservation",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+          },
+          "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+        },
+        "is_error": {
+          "title": "Is Error",
+          "type": "boolean",
+          "description": "Whether the observation indicates an error",
+          "default": false
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "name": {
+          "title": "Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "path": {
+          "title": "Path",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Where the copy was written, when one was."
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ReadArtifactObservationKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReadArtifactTool": {
+      "title": "ReadArtifactTool",
+      "required": [
+        "description",
+        "action_type",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "observation_type": {
+          "title": "Observation Type",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/ReadArtifactToolMetaProperty"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ReadArtifactToolKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "Tool that reads one of the caller\u0027s project artifacts."
+    },
     "ReadConversationAction": {
       "title": "ReadConversationAction",
       "required": [
@@ -68510,6 +71153,213 @@
       },
       "description": "Tool for reading file contents with pagination support."
     },
+    "ReadProjectMemoryAction": {
+      "title": "ReadProjectMemoryAction",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string",
+          "description": "The file to read: MEMORY.md (the index) or a topic file.",
+          "default": "MEMORY.md"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ReadProjectMemoryActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Read one file of the project\u0027s memory."
+    },
+    "ReadProjectMemoryObservation": {
+      "title": "ReadProjectMemoryObservation",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+          },
+          "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+        },
+        "is_error": {
+          "title": "Is Error",
+          "type": "boolean",
+          "description": "Whether the observation indicates an error",
+          "default": false
+        },
+        "name": {
+          "title": "Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "revision": {
+          "title": "Revision",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ReadProjectMemoryObservationKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReadProjectMemoryTool": {
+      "title": "ReadProjectMemoryTool",
+      "required": [
+        "description",
+        "action_type",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "observation_type": {
+          "title": "Observation Type",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/ReadProjectMemoryToolMetaProperty"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ReadProjectMemoryToolKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "Tool that reads a file of the caller\u0027s project memory."
+    },
+    "ReadWorkerAction": {
+      "title": "ReadWorkerAction",
+      "required": [
+        "conversation_id",
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "conversation_id": {
+          "title": "Conversation Id",
+          "type": "string",
+          "description": "Id of the worker conversation to read, as list_workers returned it."
+        },
+        "limit": {
+          "title": "Limit",
+          "maximum": 100.0,
+          "minimum": 1.0,
+          "type": "integer",
+          "description": "How many recent messages to read.",
+          "default": 20
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ReadWorkerActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Read the latest messages of one of this project\u0027s workers."
+    },
+    "ReadWorkerObservation": {
+      "title": "ReadWorkerObservation",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+          },
+          "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+        },
+        "is_error": {
+          "title": "Is Error",
+          "type": "boolean",
+          "description": "Whether the observation indicates an error",
+          "default": false
+        },
+        "conversation_id": {
+          "title": "Conversation Id",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ReadWorkerObservationKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReadWorkerTool": {
+      "title": "ReadWorkerTool",
+      "required": [
+        "description",
+        "action_type",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "observation_type": {
+          "title": "Observation Type",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/ReadWorkerToolMetaProperty"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ReadWorkerToolKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "Tool that reads the recent messages of a project\u0027s worker."
+    },
     "ReasoningItemModel": {
       "title": "ReasoningItemModel",
       "type": "object",
@@ -68566,7 +71416,7 @@
         "working_dir": {
           "title": "Working Dir",
           "type": "string",
-          "description": "The working directory for agent operations and tool execution."
+          "description": "The working directory for agent operations and tool execution. Accepts both string paths and Path objects. Path objects are automatically converted to strings."
         },
         "host": {
           "title": "Host",
@@ -68627,6 +71477,89 @@
           "default": false
         }
       }
+    },
+    "ResolveConversationAction": {
+      "title": "ResolveConversationAction",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/ResolveConversationActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Mark this conversation resolved: nothing is left in it."
+    },
+    "ResolveConversationObservation": {
+      "title": "ResolveConversationObservation",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+          },
+          "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+        },
+        "is_error": {
+          "title": "Is Error",
+          "type": "boolean",
+          "description": "Whether the observation indicates an error",
+          "default": false
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ResolveConversationObservationKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResolveConversationTool": {
+      "title": "ResolveConversationTool",
+      "required": [
+        "description",
+        "action_type",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "observation_type": {
+          "title": "Observation Type",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/ResolveConversationToolMetaProperty"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/ResolveConversationToolKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "Tool that resolves the calling project conversation."
     },
     "ResourceRequirements": {
       "title": "ResourceRequirements",
@@ -68984,7 +71917,7 @@
             "null",
             "string"
           ],
-          "description": "The conversation sending this message, when an agent rather than the user sends it. The saved message records it as its \u0060sender\u0060 (\u0060conversation:\u003Cid hex\u003E\u0060) and opens with a line telling the receiving agent which conversation sent it, that the user did not, and that it approves nothing on the user\u0027s behalf. On a new conversation\u0027s \u0060initial_message\u0060 it marks the first message the same way. Leave it out for the user\u0027s own messages.",
+          "description": "The conversation sending this message, when an agent rather than the user sends it. The saved message records it as its \u0060sender\u0060 (\u0060conversation:\u003Cid hex\u003E\u0060) and opens with a line telling the receiving agent which conversation sent it, that the user did not, and that it approves nothing on the user\u0027s behalf. On a new conversation\u0027s \u0060initial_message\u0060 it marks the first message the same way. A sender in a project may only message conversations of the same project. Leave it out for the user\u0027s own messages.",
           "format": "uuid"
         }
       },
@@ -70922,6 +73855,123 @@
       },
       "description": "Tool that takes an emoji reaction off a message."
     },
+    "UpdateProjectMemoryAction": {
+      "title": "UpdateProjectMemoryAction",
+      "required": [
+        "content",
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string",
+          "description": "The file to write: MEMORY.md or a topic file (a lowercase name of letters, digits and ._- ending in .md).",
+          "default": "MEMORY.md"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string",
+          "description": "The whole new file. Keep what is still true from the old one, and prune out what is no longer true."
+        },
+        "base_revision": {
+          "title": "Base Revision",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The revision read_project_memory returned for this file; leave it out only to create a file that does not exist yet."
+        },
+        "kind": {
+          "$ref": "#/components/schemas/UpdateProjectMemoryActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Replace one file of the project\u0027s memory."
+    },
+    "UpdateProjectMemoryObservation": {
+      "title": "UpdateProjectMemoryObservation",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+          },
+          "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+        },
+        "is_error": {
+          "title": "Is Error",
+          "type": "boolean",
+          "description": "Whether the observation indicates an error",
+          "default": false
+        },
+        "name": {
+          "title": "Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "revision": {
+          "title": "Revision",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "kind": {
+          "$ref": "#/components/schemas/UpdateProjectMemoryObservationKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateProjectMemoryTool": {
+      "title": "UpdateProjectMemoryTool",
+      "required": [
+        "description",
+        "action_type",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "observation_type": {
+          "title": "Observation Type",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/UpdateProjectMemoryToolMetaProperty"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/UpdateProjectMemoryToolKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "Tool that writes a file of the caller\u0027s project memory."
+    },
     "UserRejectObservation": {
       "title": "UserRejectObservation",
       "required": [
@@ -71290,6 +74340,124 @@
       },
       "description": "Tool set that creates the dynamic workflow tool."
     },
+    "WriteArtifactAction": {
+      "title": "WriteArtifactAction",
+      "required": [
+        "path",
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string",
+          "description": "The file to save, relative to the working directory or absolute inside it."
+        },
+        "name": {
+          "title": "Name",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Name to save it under; the file\u0027s own name when left out. A flat file name of letters, digits, spaces and ._()\u002B-. An artifact of the same name is replaced."
+        },
+        "kind": {
+          "$ref": "#/components/schemas/WriteArtifactActionKind"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Save a file from this conversation\u0027s workspace as a project artifact."
+    },
+    "WriteArtifactObservation": {
+      "title": "WriteArtifactObservation",
+      "required": [
+        "kind"
+      ],
+      "type": "object",
+      "properties": {
+        "content": {
+          "title": "Content",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
+          },
+          "description": "Content returned from the tool as a list of TextContent/ImageContent objects. When there is an error, it should be written in this field."
+        },
+        "is_error": {
+          "title": "Is Error",
+          "type": "boolean",
+          "description": "Whether the observation indicates an error",
+          "default": false
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "name": {
+          "title": "Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "size": {
+          "title": "Size",
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "kind": {
+          "$ref": "#/components/schemas/WriteArtifactObservationKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "WriteArtifactTool": {
+      "title": "WriteArtifactTool",
+      "required": [
+        "description",
+        "action_type",
+        "kind",
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "observation_type": {
+          "title": "Observation Type",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/ApplyPatchToolAnnotations"
+        },
+        "meta": {
+          "$ref": "#/components/schemas/WriteArtifactToolMetaProperty"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/WriteArtifactToolKind"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "Tool that copies a workspace file into the caller\u0027s project artifacts."
+    },
     "WriteFileAction": {
       "title": "WriteFileAction",
       "required": [
@@ -71629,6 +74797,9 @@
         "memory_context": {
           "$ref": "#/components/schemas/AgentContextInputMemoryContext"
         },
+        "project_context": {
+          "$ref": "#/components/schemas/AgentContextInputProjectContext"
+        },
         "disabled_skills": {
           "title": "Disabled Skills",
           "type": "array",
@@ -71776,6 +74947,19 @@
         }
       ],
       "description": "Relative marketplace JSON path within the public skills repository. Set to None to load all public skills without marketplace filtering.",
+      "acp_compatible": true
+    },
+    "AgentContextOutputProjectContext": {
+      "title": "Project Context",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The project this conversation belongs to (its name, goal, coordinator and memory index), rendered by the host into the \u003CPROJECT\u003E prompt block. Set by the launch, not by the user.",
       "acp_compatible": true
     },
     "AgentContextOutputCurrentDatetime": {
@@ -71967,7 +75151,7 @@
             "null",
             "string"
           ],
-          "description": "The conversation sending this message, when an agent rather than the user sends it. The saved message records it as its \u0060sender\u0060 (\u0060conversation:\u003Cid hex\u003E\u0060) and opens with a line telling the receiving agent which conversation sent it, that the user did not, and that it approves nothing on the user\u0027s behalf. On a new conversation\u0027s \u0060initial_message\u0060 it marks the first message the same way. Leave it out for the user\u0027s own messages.",
+          "description": "The conversation sending this message, when an agent rather than the user sends it. The saved message records it as its \u0060sender\u0060 (\u0060conversation:\u003Cid hex\u003E\u0060) and opens with a line telling the receiving agent which conversation sent it, that the user did not, and that it approves nothing on the user\u0027s behalf. On a new conversation\u0027s \u0060initial_message\u0060 it marks the first message the same way. A sender in a project may only message conversations of the same project. Leave it out for the user\u0027s own messages.",
           "format": "uuid"
         }
       },
@@ -74282,6 +77466,68 @@
         "prominence": "minor"
       }
     },
+    "ListArtifactsObservationContentItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextContent"
+        },
+        {
+          "$ref": "#/components/schemas/ImageContent"
+        }
+      ]
+    },
+    "ListArtifactsToolAnnotations": {
+      "title": "openhands.sdk.tool.tool.ToolAnnotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "A human-readable title for the tool."
+        },
+        "readOnlyHint": {
+          "title": "Readonlyhint",
+          "type": "boolean",
+          "description": "If true, the tool does not modify its environment. Default: false",
+          "default": false
+        },
+        "destructiveHint": {
+          "title": "Destructivehint",
+          "type": "boolean",
+          "description": "If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: true",
+          "default": true
+        },
+        "idempotentHint": {
+          "title": "Idempotenthint",
+          "type": "boolean",
+          "description": "If true, calling the tool repeatedly with the same arguments will have no additional effect on the its environment. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: false",
+          "default": false
+        },
+        "openWorldHint": {
+          "title": "Openworldhint",
+          "type": "boolean",
+          "description": "If true, this tool may interact with an \u0027open world\u0027 of external entities. If false, the tool\u0027s domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true",
+          "default": true
+        }
+      },
+      "description": "Annotations to provide hints about the tool\u0027s behavior.\n\nBased on Model Context Protocol (MCP) spec:\nhttps://github.com/modelcontextprotocol/modelcontextprotocol/blob/caf3424488b10b4a7b1f8cb634244a450a1f4400/schema/2025-06-18/schema.ts#L838",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenhandsSdkToolToolToolAnnotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "ListDirectoryObservationContentItem": {
       "anyOf": [
         {
@@ -74293,6 +77539,68 @@
       ]
     },
     "ListDirectoryToolAnnotations": {
+      "title": "openhands.sdk.tool.tool.ToolAnnotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "A human-readable title for the tool."
+        },
+        "readOnlyHint": {
+          "title": "Readonlyhint",
+          "type": "boolean",
+          "description": "If true, the tool does not modify its environment. Default: false",
+          "default": false
+        },
+        "destructiveHint": {
+          "title": "Destructivehint",
+          "type": "boolean",
+          "description": "If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: true",
+          "default": true
+        },
+        "idempotentHint": {
+          "title": "Idempotenthint",
+          "type": "boolean",
+          "description": "If true, calling the tool repeatedly with the same arguments will have no additional effect on the its environment. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: false",
+          "default": false
+        },
+        "openWorldHint": {
+          "title": "Openworldhint",
+          "type": "boolean",
+          "description": "If true, this tool may interact with an \u0027open world\u0027 of external entities. If false, the tool\u0027s domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true",
+          "default": true
+        }
+      },
+      "description": "Annotations to provide hints about the tool\u0027s behavior.\n\nBased on Model Context Protocol (MCP) spec:\nhttps://github.com/modelcontextprotocol/modelcontextprotocol/blob/caf3424488b10b4a7b1f8cb634244a450a1f4400/schema/2025-06-18/schema.ts#L838",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenhandsSdkToolToolToolAnnotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "ListWorkersObservationContentItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextContent"
+        },
+        {
+          "$ref": "#/components/schemas/ImageContent"
+        }
+      ]
+    },
+    "ListWorkersToolAnnotations": {
       "title": "openhands.sdk.tool.tool.ToolAnnotations",
       "type": [
         "object",
@@ -74510,6 +77818,68 @@
           }
         ],
         "description": "OpenAI Responses reasoning item from model output"
+      }
+    },
+    "MessageWorkerObservationContentItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextContent"
+        },
+        {
+          "$ref": "#/components/schemas/ImageContent"
+        }
+      ]
+    },
+    "MessageWorkerToolAnnotations": {
+      "title": "openhands.sdk.tool.tool.ToolAnnotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "A human-readable title for the tool."
+        },
+        "readOnlyHint": {
+          "title": "Readonlyhint",
+          "type": "boolean",
+          "description": "If true, the tool does not modify its environment. Default: false",
+          "default": false
+        },
+        "destructiveHint": {
+          "title": "Destructivehint",
+          "type": "boolean",
+          "description": "If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: true",
+          "default": true
+        },
+        "idempotentHint": {
+          "title": "Idempotenthint",
+          "type": "boolean",
+          "description": "If true, calling the tool repeatedly with the same arguments will have no additional effect on the its environment. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: false",
+          "default": false
+        },
+        "openWorldHint": {
+          "title": "Openworldhint",
+          "type": "boolean",
+          "description": "If true, this tool may interact with an \u0027open world\u0027 of external entities. If false, the tool\u0027s domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true",
+          "default": true
+        }
+      },
+      "description": "Annotations to provide hints about the tool\u0027s behavior.\n\nBased on Model Context Protocol (MCP) spec:\nhttps://github.com/modelcontextprotocol/modelcontextprotocol/blob/caf3424488b10b4a7b1f8cb634244a450a1f4400/schema/2025-06-18/schema.ts#L838",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenhandsSdkToolToolToolAnnotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "MetricsSnapshotAccumulatedTokenUsage": {
@@ -74951,6 +78321,68 @@
         }
       ]
     },
+    "ReadArtifactObservationContentItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextContent"
+        },
+        {
+          "$ref": "#/components/schemas/ImageContent"
+        }
+      ]
+    },
+    "ReadArtifactToolAnnotations": {
+      "title": "openhands.sdk.tool.tool.ToolAnnotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "A human-readable title for the tool."
+        },
+        "readOnlyHint": {
+          "title": "Readonlyhint",
+          "type": "boolean",
+          "description": "If true, the tool does not modify its environment. Default: false",
+          "default": false
+        },
+        "destructiveHint": {
+          "title": "Destructivehint",
+          "type": "boolean",
+          "description": "If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: true",
+          "default": true
+        },
+        "idempotentHint": {
+          "title": "Idempotenthint",
+          "type": "boolean",
+          "description": "If true, calling the tool repeatedly with the same arguments will have no additional effect on the its environment. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: false",
+          "default": false
+        },
+        "openWorldHint": {
+          "title": "Openworldhint",
+          "type": "boolean",
+          "description": "If true, this tool may interact with an \u0027open world\u0027 of external entities. If false, the tool\u0027s domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true",
+          "default": true
+        }
+      },
+      "description": "Annotations to provide hints about the tool\u0027s behavior.\n\nBased on Model Context Protocol (MCP) spec:\nhttps://github.com/modelcontextprotocol/modelcontextprotocol/blob/caf3424488b10b4a7b1f8cb634244a450a1f4400/schema/2025-06-18/schema.ts#L838",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenhandsSdkToolToolToolAnnotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "ReadConversationToolAnnotations": {
       "title": "openhands.sdk.tool.tool.ToolAnnotations",
       "type": [
@@ -75014,6 +78446,192 @@
       ]
     },
     "ReadFileToolAnnotations": {
+      "title": "openhands.sdk.tool.tool.ToolAnnotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "A human-readable title for the tool."
+        },
+        "readOnlyHint": {
+          "title": "Readonlyhint",
+          "type": "boolean",
+          "description": "If true, the tool does not modify its environment. Default: false",
+          "default": false
+        },
+        "destructiveHint": {
+          "title": "Destructivehint",
+          "type": "boolean",
+          "description": "If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: true",
+          "default": true
+        },
+        "idempotentHint": {
+          "title": "Idempotenthint",
+          "type": "boolean",
+          "description": "If true, calling the tool repeatedly with the same arguments will have no additional effect on the its environment. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: false",
+          "default": false
+        },
+        "openWorldHint": {
+          "title": "Openworldhint",
+          "type": "boolean",
+          "description": "If true, this tool may interact with an \u0027open world\u0027 of external entities. If false, the tool\u0027s domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true",
+          "default": true
+        }
+      },
+      "description": "Annotations to provide hints about the tool\u0027s behavior.\n\nBased on Model Context Protocol (MCP) spec:\nhttps://github.com/modelcontextprotocol/modelcontextprotocol/blob/caf3424488b10b4a7b1f8cb634244a450a1f4400/schema/2025-06-18/schema.ts#L838",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenhandsSdkToolToolToolAnnotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "ReadProjectMemoryObservationContentItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextContent"
+        },
+        {
+          "$ref": "#/components/schemas/ImageContent"
+        }
+      ]
+    },
+    "ReadProjectMemoryToolAnnotations": {
+      "title": "openhands.sdk.tool.tool.ToolAnnotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "A human-readable title for the tool."
+        },
+        "readOnlyHint": {
+          "title": "Readonlyhint",
+          "type": "boolean",
+          "description": "If true, the tool does not modify its environment. Default: false",
+          "default": false
+        },
+        "destructiveHint": {
+          "title": "Destructivehint",
+          "type": "boolean",
+          "description": "If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: true",
+          "default": true
+        },
+        "idempotentHint": {
+          "title": "Idempotenthint",
+          "type": "boolean",
+          "description": "If true, calling the tool repeatedly with the same arguments will have no additional effect on the its environment. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: false",
+          "default": false
+        },
+        "openWorldHint": {
+          "title": "Openworldhint",
+          "type": "boolean",
+          "description": "If true, this tool may interact with an \u0027open world\u0027 of external entities. If false, the tool\u0027s domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true",
+          "default": true
+        }
+      },
+      "description": "Annotations to provide hints about the tool\u0027s behavior.\n\nBased on Model Context Protocol (MCP) spec:\nhttps://github.com/modelcontextprotocol/modelcontextprotocol/blob/caf3424488b10b4a7b1f8cb634244a450a1f4400/schema/2025-06-18/schema.ts#L838",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenhandsSdkToolToolToolAnnotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "ReadWorkerObservationContentItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextContent"
+        },
+        {
+          "$ref": "#/components/schemas/ImageContent"
+        }
+      ]
+    },
+    "ReadWorkerToolAnnotations": {
+      "title": "openhands.sdk.tool.tool.ToolAnnotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "A human-readable title for the tool."
+        },
+        "readOnlyHint": {
+          "title": "Readonlyhint",
+          "type": "boolean",
+          "description": "If true, the tool does not modify its environment. Default: false",
+          "default": false
+        },
+        "destructiveHint": {
+          "title": "Destructivehint",
+          "type": "boolean",
+          "description": "If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: true",
+          "default": true
+        },
+        "idempotentHint": {
+          "title": "Idempotenthint",
+          "type": "boolean",
+          "description": "If true, calling the tool repeatedly with the same arguments will have no additional effect on the its environment. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: false",
+          "default": false
+        },
+        "openWorldHint": {
+          "title": "Openworldhint",
+          "type": "boolean",
+          "description": "If true, this tool may interact with an \u0027open world\u0027 of external entities. If false, the tool\u0027s domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true",
+          "default": true
+        }
+      },
+      "description": "Annotations to provide hints about the tool\u0027s behavior.\n\nBased on Model Context Protocol (MCP) spec:\nhttps://github.com/modelcontextprotocol/modelcontextprotocol/blob/caf3424488b10b4a7b1f8cb634244a450a1f4400/schema/2025-06-18/schema.ts#L838",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenhandsSdkToolToolToolAnnotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "ResolveConversationObservationContentItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextContent"
+        },
+        {
+          "$ref": "#/components/schemas/ImageContent"
+        }
+      ]
+    },
+    "ResolveConversationToolAnnotations": {
       "title": "openhands.sdk.tool.tool.ToolAnnotations",
       "type": [
         "object",
@@ -76342,6 +79960,68 @@
         ]
       }
     },
+    "UpdateProjectMemoryObservationContentItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextContent"
+        },
+        {
+          "$ref": "#/components/schemas/ImageContent"
+        }
+      ]
+    },
+    "UpdateProjectMemoryToolAnnotations": {
+      "title": "openhands.sdk.tool.tool.ToolAnnotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "A human-readable title for the tool."
+        },
+        "readOnlyHint": {
+          "title": "Readonlyhint",
+          "type": "boolean",
+          "description": "If true, the tool does not modify its environment. Default: false",
+          "default": false
+        },
+        "destructiveHint": {
+          "title": "Destructivehint",
+          "type": "boolean",
+          "description": "If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: true",
+          "default": true
+        },
+        "idempotentHint": {
+          "title": "Idempotenthint",
+          "type": "boolean",
+          "description": "If true, calling the tool repeatedly with the same arguments will have no additional effect on the its environment. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: false",
+          "default": false
+        },
+        "openWorldHint": {
+          "title": "Openworldhint",
+          "type": "boolean",
+          "description": "If true, this tool may interact with an \u0027open world\u0027 of external entities. If false, the tool\u0027s domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true",
+          "default": true
+        }
+      },
+      "description": "Annotations to provide hints about the tool\u0027s behavior.\n\nBased on Model Context Protocol (MCP) spec:\nhttps://github.com/modelcontextprotocol/modelcontextprotocol/blob/caf3424488b10b4a7b1f8cb634244a450a1f4400/schema/2025-06-18/schema.ts#L838",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenhandsSdkToolToolToolAnnotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "ValidationErrorLocItem": {
       "anyOf": [
         {
@@ -76529,6 +80209,68 @@
       }
     },
     "WorkflowToolSetAnnotations": {
+      "title": "openhands.sdk.tool.tool.ToolAnnotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "A human-readable title for the tool."
+        },
+        "readOnlyHint": {
+          "title": "Readonlyhint",
+          "type": "boolean",
+          "description": "If true, the tool does not modify its environment. Default: false",
+          "default": false
+        },
+        "destructiveHint": {
+          "title": "Destructivehint",
+          "type": "boolean",
+          "description": "If true, the tool may perform destructive updates to its environment. If false, the tool performs only additive updates. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: true",
+          "default": true
+        },
+        "idempotentHint": {
+          "title": "Idempotenthint",
+          "type": "boolean",
+          "description": "If true, calling the tool repeatedly with the same arguments will have no additional effect on the its environment. (This property is meaningful only when \u0060readOnlyHint == false\u0060) Default: false",
+          "default": false
+        },
+        "openWorldHint": {
+          "title": "Openworldhint",
+          "type": "boolean",
+          "description": "If true, this tool may interact with an \u0027open world\u0027 of external entities. If false, the tool\u0027s domain of interaction is closed. For example, the world of a web search tool is open, whereas that of a memory tool is not. Default: true",
+          "default": true
+        }
+      },
+      "description": "Annotations to provide hints about the tool\u0027s behavior.\n\nBased on Model Context Protocol (MCP) spec:\nhttps://github.com/modelcontextprotocol/modelcontextprotocol/blob/caf3424488b10b4a7b1f8cb634244a450a1f4400/schema/2025-06-18/schema.ts#L838",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenhandsSdkToolToolToolAnnotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "WriteArtifactObservationContentItem": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextContent"
+        },
+        {
+          "$ref": "#/components/schemas/ImageContent"
+        }
+      ]
+    },
+    "WriteArtifactToolAnnotations": {
       "title": "openhands.sdk.tool.tool.ToolAnnotations",
       "type": [
         "object",
@@ -77583,7 +81325,21 @@
       "title": "Profiles",
       "type": "object"
     },
+    "ListArtifactsToolMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
     "ListDirectoryToolMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "ListWorkersToolMeta": {
       "title": "Meta",
       "type": [
         "null",
@@ -77751,6 +81507,13 @@
       "title": "Conversation Settings Diff",
       "type": "object"
     },
+    "MessageWorkerToolMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
     "OAuthProviderDetailsInputAttributeMapping": {
       "title": "Attribute Mapping",
       "type": "object",
@@ -77862,6 +81625,13 @@
         "object"
       ]
     },
+    "ReadArtifactToolMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
     "ReadConversationToolMeta": {
       "title": "Meta",
       "type": [
@@ -77870,6 +81640,20 @@
       ]
     },
     "ReadFileToolMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "ReadProjectMemoryToolMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "ReadWorkerToolMeta": {
       "title": "Meta",
       "type": [
         "null",
@@ -77885,6 +81669,13 @@
     },
     "RemoteMcpServerAuthentication": {
       "title": "Authentication",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "ResolveConversationToolMeta": {
+      "title": "Meta",
       "type": [
         "null",
         "object"
@@ -78174,6 +81965,13 @@
         "object"
       ]
     },
+    "UpdateProjectMemoryToolMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
     "ValidationErrorCtx": {
       "title": "Context",
       "type": "object"
@@ -78221,6 +82019,13 @@
       ]
     },
     "WorkflowToolSetMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "WriteArtifactToolMeta": {
       "title": "Meta",
       "type": [
         "null",
@@ -78959,6 +82764,14 @@
         "sandbox_spec_id": {
           "title": "Sandbox Spec Id",
           "type": "string"
+        },
+        "sandbox_image": {
+          "title": "Sandbox Image",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Image the sandbox was launched with, when its spec ID does not name the image. None otherwise."
         },
         "status": {
           "$ref": "#/components/schemas/SandboxStatus"
@@ -79981,7 +83794,7 @@
             "null",
             "string"
           ],
-          "description": "Optional explicit ACP session id to resume. When set, takes precedence over the id persisted in \u0060\u0060state.agent_state\u0060\u0060 and is used to call \u0060\u0060session/load\u0060\u0060 on the ACP server. Designed for environments where the per-conversation filesystem (and therefore \u0060\u0060base_state.json\u0060\u0060) does not survive across restarts (e.g. cloud sandbox recycles), but the id has been mirrored into durable storage elsewhere. Falls back to a fresh session if the server cannot load the id. Treated as a secret on the wire \u2014 possession of the id is enough to resume the underlying ACP session, so default serialization redacts it; pass \u0060\u0060expose_secrets=\u0027plaintext\u0027\u0060\u0060 (trusted backend) or \u0060\u0060expose_secrets=\u0027encrypted\u0027\u0060\u0060 plus a cipher (frontend round-trip) when the value must cross a serialization boundary."
+          "description": "Optional explicit ACP session id to resume. When set, takes precedence over the id persisted in \u0060\u0060state.agent_state\u0060\u0060 and is used to call \u0060\u0060session/load\u0060\u0060 on the ACP server. Designed for environments where the per-conversation filesystem (and therefore \u0060\u0060base_state.json\u0060\u0060) does not survive across restarts (e.g. cloud sandbox recycles), but the id has been mirrored into durable storage elsewhere. If the server cannot load the id, startup fails without replacing the session. Treated as a secret on the wire \u2014 possession of the id is enough to resume the underlying ACP session, so default serialization redacts it; pass \u0060\u0060expose_secrets=\u0027plaintext\u0027\u0060\u0060 (trusted backend) or \u0060\u0060expose_secrets=\u0027encrypted\u0027\u0060\u0060 plus a cipher (frontend round-trip) when the value must cross a serialization boundary."
         },
         "acp_file_secrets": {
           "title": "Acp File Secrets",
@@ -80371,7 +84184,7 @@
         "working_dir": {
           "title": "Working Dir",
           "type": "string",
-          "description": "The working directory for agent operations and tool execution."
+          "description": "The working directory for agent operations and tool execution. Accepts both string paths and Path objects. Path objects are automatically converted to strings."
         },
         "host": {
           "title": "Host",

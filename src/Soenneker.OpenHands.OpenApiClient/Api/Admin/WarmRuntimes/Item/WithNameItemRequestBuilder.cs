@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.Access;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +18,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithNameItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The access property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.Access.AccessRequestBuilder Access
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.Access.AccessRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.WithNameItemRequestBuilder"/> and sets the default values.
         /// </summary>
