@@ -35,6 +35,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_billing") is { } nullNodeEnableBilling && nullNodeEnableBilling.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableBilling = null;
             if (parseNode.GetChildNode("enable_byor_export") is null) { _explicitNullValueEnableByorExport = default!; _explicitNullProperties?.Remove("enable_byor_export"); }
             else if (parseNode.GetChildNode("enable_byor_export") is { } nullNodeEnableByorExport && nullNodeEnableByorExport.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableByorExport = null;
+            if (parseNode.GetChildNode("enable_canvas_apps") is null) { _explicitNullValueEnableCanvasApps = default!; _explicitNullProperties?.Remove("enable_canvas_apps"); }
+            else if (parseNode.GetChildNode("enable_canvas_apps") is { } nullNodeEnableCanvasApps && nullNodeEnableCanvasApps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableCanvasApps = null;
             if (parseNode.GetChildNode("enable_factories") is null) { _explicitNullValueEnableFactories = default!; _explicitNullProperties?.Remove("enable_factories"); }
             else if (parseNode.GetChildNode("enable_factories") is { } nullNodeEnableFactories && nullNodeEnableFactories.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableFactories = null;
             if (parseNode.GetChildNode("enable_integrated_idp") is null) { _explicitNullValueEnableIntegratedIdp = default!; _explicitNullProperties?.Remove("enable_integrated_idp"); }
@@ -55,6 +57,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_org_agent_profiles") is { } nullNodeEnableOrgAgentProfiles && nullNodeEnableOrgAgentProfiles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableOrgAgentProfiles = null;
             if (parseNode.GetChildNode("enable_org_mcp_servers") is null) { _explicitNullValueEnableOrgMcpServers = default!; _explicitNullProperties?.Remove("enable_org_mcp_servers"); }
             else if (parseNode.GetChildNode("enable_org_mcp_servers") is { } nullNodeEnableOrgMcpServers && nullNodeEnableOrgMcpServers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableOrgMcpServers = null;
+            if (parseNode.GetChildNode("enable_org_sandbox_specs") is null) { _explicitNullValueEnableOrgSandboxSpecs = default!; _explicitNullProperties?.Remove("enable_org_sandbox_specs"); }
+            else if (parseNode.GetChildNode("enable_org_sandbox_specs") is { } nullNodeEnableOrgSandboxSpecs && nullNodeEnableOrgSandboxSpecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableOrgSandboxSpecs = null;
             if (parseNode.GetChildNode("enable_sandbox_selector") is null) { _explicitNullValueEnableSandboxSelector = default!; _explicitNullProperties?.Remove("enable_sandbox_selector"); }
             else if (parseNode.GetChildNode("enable_sandbox_selector") is { } nullNodeEnableSandboxSelector && nullNodeEnableSandboxSelector.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableSandboxSelector = null;
             if (parseNode.GetChildNode("enable_service_accounts") is null) { _explicitNullValueEnableServiceAccounts = default!; _explicitNullProperties?.Remove("enable_service_accounts"); }
@@ -111,6 +115,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The enable_byor_export property</summary>
         public bool? EnableByorExport { get => _explicitNullValueEnableByorExport; set { _explicitNullValueEnableByorExport = value; AdditionalData?.Remove("enable_byor_export"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_byor_export"); else _explicitNullProperties?.Remove("enable_byor_export"); } }
         private bool? _explicitNullValueEnableByorExport = default!;
+        /// <summary>The enable_canvas_apps property</summary>
+        public bool? EnableCanvasApps { get => _explicitNullValueEnableCanvasApps; set { _explicitNullValueEnableCanvasApps = value; AdditionalData?.Remove("enable_canvas_apps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_canvas_apps"); else _explicitNullProperties?.Remove("enable_canvas_apps"); } }
+        private bool? _explicitNullValueEnableCanvasApps = default!;
         /// <summary>The enable_factories property</summary>
         public bool? EnableFactories { get => _explicitNullValueEnableFactories; set { _explicitNullValueEnableFactories = value; AdditionalData?.Remove("enable_factories"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_factories"); else _explicitNullProperties?.Remove("enable_factories"); } }
         private bool? _explicitNullValueEnableFactories = default!;
@@ -141,6 +148,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The enable_org_mcp_servers property</summary>
         public bool? EnableOrgMcpServers { get => _explicitNullValueEnableOrgMcpServers; set { _explicitNullValueEnableOrgMcpServers = value; AdditionalData?.Remove("enable_org_mcp_servers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_org_mcp_servers"); else _explicitNullProperties?.Remove("enable_org_mcp_servers"); } }
         private bool? _explicitNullValueEnableOrgMcpServers = default!;
+        /// <summary>The enable_org_sandbox_specs property</summary>
+        public bool? EnableOrgSandboxSpecs { get => _explicitNullValueEnableOrgSandboxSpecs; set { _explicitNullValueEnableOrgSandboxSpecs = value; AdditionalData?.Remove("enable_org_sandbox_specs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_org_sandbox_specs"); else _explicitNullProperties?.Remove("enable_org_sandbox_specs"); } }
+        private bool? _explicitNullValueEnableOrgSandboxSpecs = default!;
         /// <summary>The enable_sandbox_selector property</summary>
         public bool? EnableSandboxSelector { get => _explicitNullValueEnableSandboxSelector; set { _explicitNullValueEnableSandboxSelector = value; AdditionalData?.Remove("enable_sandbox_selector"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_sandbox_selector"); else _explicitNullProperties?.Remove("enable_sandbox_selector"); } }
         private bool? _explicitNullValueEnableSandboxSelector = default!;
@@ -182,6 +192,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             EnableAutomations = true;
             EnableBilling = false;
             EnableByorExport = false;
+            EnableCanvasApps = false;
             EnableFactories = false;
             EnableIntegratedIdp = false;
             EnableJira = false;
@@ -192,6 +203,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             EnableOauthV2Login = false;
             EnableOrgAgentProfiles = false;
             EnableOrgMcpServers = false;
+            EnableOrgSandboxSpecs = false;
             EnableSandboxSelector = false;
             EnableServiceAccounts = false;
             EnableSuperAdmin = false;
@@ -218,7 +230,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(28)
+            return new Dictionary<string, Action<IParseNode>>(30)
             {
                 { "allow_user_llm_configuration", n => { AllowUserLlmConfiguration = n.GetBoolValue(); } },
                 { "deployment_mode", n => { DeploymentMode = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.WebClientFeatureFlagsDeploymentMode>(global::Soenneker.OpenHands.OpenApiClient.Models.WebClientFeatureFlagsDeploymentMode.CreateFromDiscriminatorValue); } },
@@ -229,6 +241,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "enable_automations", n => { EnableAutomations = n.GetBoolValue(); } },
                 { "enable_billing", n => { EnableBilling = n.GetBoolValue(); } },
                 { "enable_byor_export", n => { EnableByorExport = n.GetBoolValue(); } },
+                { "enable_canvas_apps", n => { EnableCanvasApps = n.GetBoolValue(); } },
                 { "enable_factories", n => { EnableFactories = n.GetBoolValue(); } },
                 { "enable_integrated_idp", n => { EnableIntegratedIdp = n.GetBoolValue(); } },
                 { "enable_jira", n => { EnableJira = n.GetBoolValue(); } },
@@ -239,6 +252,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "enable_oauth_v2_login", n => { EnableOauthV2Login = n.GetBoolValue(); } },
                 { "enable_org_agent_profiles", n => { EnableOrgAgentProfiles = n.GetBoolValue(); } },
                 { "enable_org_mcp_servers", n => { EnableOrgMcpServers = n.GetBoolValue(); } },
+                { "enable_org_sandbox_specs", n => { EnableOrgSandboxSpecs = n.GetBoolValue(); } },
                 { "enable_sandbox_selector", n => { EnableSandboxSelector = n.GetBoolValue(); } },
                 { "enable_service_accounts", n => { EnableServiceAccounts = n.GetBoolValue(); } },
                 { "enable_super_admin", n => { EnableSuperAdmin = n.GetBoolValue(); } },
@@ -266,6 +280,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("enable_automations", EnableAutomations);
             writer.WriteBoolValue("enable_billing", EnableBilling);
             writer.WriteBoolValue("enable_byor_export", EnableByorExport);
+            writer.WriteBoolValue("enable_canvas_apps", EnableCanvasApps);
             writer.WriteBoolValue("enable_factories", EnableFactories);
             writer.WriteBoolValue("enable_integrated_idp", EnableIntegratedIdp);
             writer.WriteBoolValue("enable_jira", EnableJira);
@@ -276,6 +291,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("enable_oauth_v2_login", EnableOauthV2Login);
             writer.WriteBoolValue("enable_org_agent_profiles", EnableOrgAgentProfiles);
             writer.WriteBoolValue("enable_org_mcp_servers", EnableOrgMcpServers);
+            writer.WriteBoolValue("enable_org_sandbox_specs", EnableOrgSandboxSpecs);
             writer.WriteBoolValue("enable_sandbox_selector", EnableSandboxSelector);
             writer.WriteBoolValue("enable_service_accounts", EnableServiceAccounts);
             writer.WriteBoolValue("enable_super_admin", EnableSuperAdmin);

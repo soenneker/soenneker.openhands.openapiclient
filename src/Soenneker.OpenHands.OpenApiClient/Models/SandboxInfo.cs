@@ -26,6 +26,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("credential_org_id") is { } nullNodeCredentialOrgId && nullNodeCredentialOrgId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CredentialOrgId = null;
             if (parseNode.GetChildNode("exposed_urls") is null) { _explicitNullValueExposedUrls = default!; _explicitNullProperties?.Remove("exposed_urls"); }
             else if (parseNode.GetChildNode("exposed_urls") is { } nullNodeExposedUrls && nullNodeExposedUrls.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExposedUrls = null;
+            if (parseNode.GetChildNode("from_warm_pool") is null) { _explicitNullValueFromWarmPool = default!; _explicitNullProperties?.Remove("from_warm_pool"); }
+            else if (parseNode.GetChildNode("from_warm_pool") is { } nullNodeFromWarmPool && nullNodeFromWarmPool.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FromWarmPool = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("last_termination") is null) { _explicitNullValueLastTermination = default!; _explicitNullProperties?.Remove("last_termination"); }
@@ -72,6 +74,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public List<global::Soenneker.OpenHands.OpenApiClient.Models.ExposedUrl> ExposedUrls { get => _explicitNullValueExposedUrls; set { _explicitNullValueExposedUrls = value; AdditionalData?.Remove("exposed_urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exposed_urls"); else _explicitNullProperties?.Remove("exposed_urls"); } }
         private List<global::Soenneker.OpenHands.OpenApiClient.Models.ExposedUrl> _explicitNullValueExposedUrls = default!;
 #endif
+        /// <summary>Whether the sandbox was taken from a warm pool rather than newly created. Set only in the response to starting a sandbox, and only when the provider reports it.</summary>
+        public bool? FromWarmPool { get => _explicitNullValueFromWarmPool; set { _explicitNullValueFromWarmPool = value; AdditionalData?.Remove("from_warm_pool"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("from_warm_pool"); else _explicitNullProperties?.Remove("from_warm_pool"); } }
+        private bool? _explicitNullValueFromWarmPool = default!;
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -161,12 +166,13 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_by_user_id", n => { CreatedByUserId = n.GetStringValue(); } },
                 { "credential_org_id", n => { CredentialOrgId = n.GetGuidValue(); } },
                 { "exposed_urls", n => { ExposedUrls = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.ExposedUrl>(global::Soenneker.OpenHands.OpenApiClient.Models.ExposedUrl.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "from_warm_pool", n => { FromWarmPool = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "last_termination", n => { LastTermination = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination>(global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination.CreateFromDiscriminatorValue); } },
                 { "sandbox_image", n => { SandboxImage = n.GetStringValue(); } },
@@ -188,6 +194,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteStringValue("created_by_user_id", CreatedByUserId);
             writer.WriteGuidValue("credential_org_id", CredentialOrgId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.ExposedUrl>("exposed_urls", ExposedUrls);
+            writer.WriteBoolValue("from_warm_pool", FromWarmPool);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination>("last_termination", LastTermination);
             writer.WriteStringValue("sandbox_image", SandboxImage);

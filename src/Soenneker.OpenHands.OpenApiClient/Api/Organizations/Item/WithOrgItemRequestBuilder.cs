@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Budgets;
+using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Conversations;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Factories;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.GitClaims;
@@ -13,6 +14,7 @@ using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Members;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.MetaProfiles;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Profiles;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ProviderConnections;
+using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Settings;
@@ -36,6 +38,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Budgets.BudgetsRequestBuilder Budgets
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Budgets.BudgetsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The canvasExtensions property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions.CanvasExtensionsRequestBuilder CanvasExtensions
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions.CanvasExtensionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The conversations property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Conversations.ConversationsRequestBuilder Conversations
@@ -81,6 +88,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ProviderConnections.ProviderConnectionsRequestBuilder ProviderConnections
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ProviderConnections.ProviderConnectionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sandboxSpecs property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.SandboxSpecsRequestBuilder SandboxSpecs
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.SandboxSpecsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The secrets property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.SecretsRequestBuilder Secrets

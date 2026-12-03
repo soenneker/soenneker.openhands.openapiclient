@@ -7,6 +7,7 @@ using Soenneker.OpenHands.OpenApiClient.Api.Admin.FeatureFlags;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.InstanceSettings;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.ModelsRequests;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.OauthProviders;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.OrgSandboxSpecLimits;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.Organizations;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.SetupState;
@@ -55,6 +56,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Organizations.OrganizationsRequestBuilder Organizations
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Organizations.OrganizationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The orgSandboxSpecLimits property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.OrgSandboxSpecLimits.OrgSandboxSpecLimitsRequestBuilder OrgSandboxSpecLimits
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.OrgSandboxSpecLimits.OrgSandboxSpecLimitsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The quota property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.QuotaRequestBuilder Quota

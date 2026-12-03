@@ -8,6 +8,8 @@ using Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.FileNamespa
 using Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Files;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Git;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Hooks;
+using Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Mcp;
+using Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Secrets;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.SendMessage;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Skills;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Switch_acp_effort;
@@ -51,6 +53,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item
         public global::Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Hooks.HooksRequestBuilder Hooks
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Hooks.HooksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The mcp property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Mcp.McpRequestBuilder Mcp
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Mcp.McpRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The secrets property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Secrets.SecretsRequestBuilder Secrets
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Secrets.SecretsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The sendMessage property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.SendMessage.SendMessageRequestBuilder SendMessage

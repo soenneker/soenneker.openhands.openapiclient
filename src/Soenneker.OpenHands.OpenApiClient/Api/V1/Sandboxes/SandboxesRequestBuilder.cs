@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes.Item;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes.Search;
+using Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes.StartWithAgentProfile;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +24,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes
         public global::Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes.Search.SearchRequestBuilder Search
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes.Search.SearchRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The startWithAgentProfile property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes.StartWithAgentProfile.StartWithAgentProfileRequestBuilder StartWithAgentProfile
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes.StartWithAgentProfile.StartWithAgentProfileRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.OpenHands.OpenApiClient.api.v1.sandboxes.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>

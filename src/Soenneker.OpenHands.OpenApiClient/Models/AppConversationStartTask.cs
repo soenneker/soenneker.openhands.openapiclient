@@ -34,6 +34,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("request") is null) { _explicitNullValueRequest = default!; _explicitNullProperties?.Remove("request"); }
             else if (parseNode.GetChildNode("request") is { } nullNodeRequest && nullNodeRequest.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Request = null;
+            if (parseNode.GetChildNode("sandbox_from_warm_pool") is null) { _explicitNullValueSandboxFromWarmPool = default!; _explicitNullProperties?.Remove("sandbox_from_warm_pool"); }
+            else if (parseNode.GetChildNode("sandbox_from_warm_pool") is { } nullNodeSandboxFromWarmPool && nullNodeSandboxFromWarmPool.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxFromWarmPool = null;
             if (parseNode.GetChildNode("sandbox_id") is null) { _explicitNullValueSandboxId = default!; _explicitNullProperties?.Remove("sandbox_id"); }
             else if (parseNode.GetChildNode("sandbox_id") is { } nullNodeSandboxId && nullNodeSandboxId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxId = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -112,6 +114,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutput Request { get => _explicitNullValueRequest; set { _explicitNullValueRequest = value; AdditionalData?.Remove("request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("request"); else _explicitNullProperties?.Remove("request"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutput _explicitNullValueRequest = default!;
 #endif
+        /// <summary>Whether the sandbox this task started was taken from a warm pool rather than newly created. None when the task reused a sandbox or the provider does not report it.</summary>
+        public bool? SandboxFromWarmPool { get => _explicitNullValueSandboxFromWarmPool; set { _explicitNullValueSandboxFromWarmPool = value; AdditionalData?.Remove("sandbox_from_warm_pool"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_from_warm_pool"); else _explicitNullProperties?.Remove("sandbox_from_warm_pool"); } }
+        private bool? _explicitNullValueSandboxFromWarmPool = default!;
         /// <summary>The id of the sandbox, if READY</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -162,7 +167,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "agent_server_url", n => { AgentServerUrl = n.GetStringValue(); } },
                 { "app_conversation_id", n => { AppConversationId = n.GetStringValue(); } },
@@ -172,6 +177,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "git_provider_id", n => { GitProviderId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "request", n => { Request = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutput>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutput.CreateFromDiscriminatorValue); } },
+                { "sandbox_from_warm_pool", n => { SandboxFromWarmPool = n.GetBoolValue(); } },
                 { "sandbox_id", n => { SandboxId = n.GetStringValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "title_generation", n => { TitleGeneration = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskTitleGeneration>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskTitleGeneration.CreateFromDiscriminatorValue); } },
@@ -193,6 +199,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteIntValue("git_provider_id", GitProviderId);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutput>("request", Request);
+            writer.WriteBoolValue("sandbox_from_warm_pool", SandboxFromWarmPool);
             writer.WriteStringValue("sandbox_id", SandboxId);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskStatus>("status", Status);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskTitleGeneration>("title_generation", TitleGeneration);

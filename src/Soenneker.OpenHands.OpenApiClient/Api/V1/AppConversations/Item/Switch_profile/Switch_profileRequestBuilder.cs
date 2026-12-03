@@ -34,7 +34,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Switch_
         {
         }
         /// <summary>
-        /// Switch the running conversation&apos;s LLM to a saved profile.Profiles live in the app-server&apos;s user settings, not on the sandbox FS,so we resolve the profile here and hand the LLM directly to theagent-server&apos;s ``switch_llm`` endpoint.
+        /// Switch the running conversation&apos;s LLM to a saved profile.Profiles live in the app-server&apos;s user settings, not on the sandbox FS,so we resolve the profile here, save a content-addressed sandbox profilelong enough for the model router to load it, and pin the conversation&apos;smodel router to that profile&apos;s route.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.Success"/></returns>
         /// <param name="body">Request to switch a running conversation&apos;s LLM to a saved profile.</param>
@@ -54,7 +54,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Switch_
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.Success>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.Success.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Switch the running conversation&apos;s LLM to a saved profile.Profiles live in the app-server&apos;s user settings, not on the sandbox FS,so we resolve the profile here and hand the LLM directly to theagent-server&apos;s ``switch_llm`` endpoint.
+        /// Switch the running conversation&apos;s LLM to a saved profile.Profiles live in the app-server&apos;s user settings, not on the sandbox FS,so we resolve the profile here, save a content-addressed sandbox profilelong enough for the model router to load it, and pin the conversation&apos;smodel router to that profile&apos;s route.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request to switch a running conversation&apos;s LLM to a saved profile.</param>

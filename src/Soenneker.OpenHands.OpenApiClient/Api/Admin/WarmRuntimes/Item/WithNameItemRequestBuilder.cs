@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.Access;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.Test;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -22,6 +23,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.Access.AccessRequestBuilder Access
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.Access.AccessRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The test property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.Test.TestRequestBuilder Test
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.Test.TestRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.WithNameItemRequestBuilder"/> and sets the default values.

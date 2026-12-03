@@ -3,7 +3,7 @@
   "info": {
     "title": "OpenHands",
     "description": "OpenHands: Code Less, Make More",
-    "version": "1.101.1"
+    "version": "1.105.0"
   },
   "paths": {
     "/api/v1/conversation/{conversationId}/events/search": {
@@ -813,13 +813,131 @@
         ]
       }
     },
+    "/api/v1/app-conversations/{conversationId}/secrets": {
+      "post": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Add Conversation Secrets",
+        "description": "Attach saved or one-off secrets to a running conversation only.\n\nExisting secret names are resolved server-side from the user\u0027s personal and\norganization-accessible secret store. Inline values are forwarded to the\nagent server without being persisted in Enterprise settings.",
+        "operationId": "AddConversationSecretsApiV1AppConversationsConversationIdSecretsPost",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddConversationSecretsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/app-conversations/{conversationId}/mcp": {
+      "post": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Add Conversation Mcp Servers",
+        "description": "Attach saved or one-off MCP servers to a running conversation only.\n\nExisting MCP server names are resolved from effective user settings, which\ninclude personal and organization-accessible entries. Inline definitions are\nforwarded to the agent server without being persisted in Enterprise settings.",
+        "operationId": "AddConversationMcpServersApiV1AppConversationsConversationIdMcpPost",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddConversationMcpServersRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/v1/app-conversations/{conversationId}/switch_profile": {
       "post": {
         "tags": [
           "Conversations"
         ],
         "summary": "Switch Conversation Profile",
-        "description": "Switch the running conversation\u0027s LLM to a saved profile.\n\nProfiles live in the app-server\u0027s user settings, not on the sandbox FS,\nso we resolve the profile here and hand the LLM directly to the\nagent-server\u0027s \u0060\u0060switch_llm\u0060\u0060 endpoint.",
+        "description": "Switch the running conversation\u0027s LLM to a saved profile.\n\nProfiles live in the app-server\u0027s user settings, not on the sandbox FS,\nso we resolve the profile here, save a content-addressed sandbox profile\nlong enough for the model router to load it, and pin the conversation\u0027s\nmodel router to that profile\u0027s route.",
         "operationId": "SwitchConversationProfileApiV1AppConversationsConversationIdSwitchProfilePost",
         "parameters": [
           {
@@ -1980,6 +2098,49 @@
                 }
               }
             }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/sandboxes/start-with-agent-profile": {
+      "post": {
+        "tags": [
+          "Sandbox"
+        ],
+        "summary": "Start Sandbox With Agent Profile",
+        "description": "Start a sandbox on an Agent Profile\u0027s sandbox spec.\n\nThe profile resolves as a conversation launch with it would in the\ncaller\u0027s effective organization, so a profile that cannot launch is\nrefused here, before anything is allocated. A profile without a sandbox\nspec gets the organization\u0027s default, then the deployment\u0027s. With Agent\nProfiles off, the sandbox starts as \u0060\u0060POST \u0027\u0027\u0060\u0060 would and\n\u0060\u0060agent_profile_id\u0060\u0060 is None.",
+        "operationId": "StartSandboxWithAgentProfileApiV1SandboxesStartWithAgentProfilePost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentProfileSandboxStartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartedSandboxInfo"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The Agent Profile is not in the caller\u0027s organization (detail code \u0027agent_profile_not_found\u0027)"
+          },
+          "422": {
+            "description": "The Agent Profile cannot be launched, or its sandbox spec is not available to the organization"
           }
         },
         "security": [
@@ -12734,6 +12895,366 @@
         ]
       }
     },
+    "/api/organizations/{orgId}/canvas-extensions/installed": {
+      "get": {
+        "tags": [
+          "Org Canvas Apps"
+        ],
+        "summary": "List Org Canvas Apps",
+        "description": "List the organization\u0027s approved apps. Available to all org members.\n\n\u0060\u0060enabled\u0060\u0060 is the caller\u0027s own setting for each app.",
+        "operationId": "ListOrgCanvasAppsApiOrganizationsOrgIdCanvasExtensionsInstalledGet",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstalledCanvasExtensionsListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/canvas-extensions/install": {
+      "post": {
+        "tags": [
+          "Org Canvas Apps"
+        ],
+        "summary": "Install Org Canvas App",
+        "description": "Approve an app for the organization. Super Admin only.\n\nThe source is fetched with the caller\u0027s Git provider connection and the\ncommit it resolves to is what members load. The app starts switched off\nfor everyone. 409 when the organization already has an app of that name:\nremove it first to approve another revision.",
+        "operationId": "InstallOrgCanvasAppApiOrganizationsOrgIdCanvasExtensionsInstallPost",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstallCanvasExtensionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstalledCanvasExtensionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/canvas-extensions/installed/{name}": {
+      "patch": {
+        "tags": [
+          "Org Canvas Apps"
+        ],
+        "summary": "Set Org Canvas App Enabled",
+        "description": "Switch an approved app on or off for the caller only. Any org member.",
+        "operationId": "SetOrgCanvasAppEnabledApiOrganizationsOrgIdCanvasExtensionsInstalledNamePatch",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCanvasExtensionStateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateCanvasExtensionStateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Org Canvas Apps"
+        ],
+        "summary": "Uninstall Org Canvas App",
+        "description": "Remove an app from the organization. Super Admin only.\n\nThis also switches it off for every member who had it on.",
+        "operationId": "UninstallOrgCanvasAppApiOrganizationsOrgIdCanvasExtensionsInstalledNameDelete",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UninstallCanvasExtensionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/canvas-extensions/installed/{name}/bundle": {
+      "get": {
+        "tags": [
+          "Org Canvas Apps"
+        ],
+        "summary": "Get Org Canvas App Bundle",
+        "description": "Serve an approved app\u0027s stored entrypoint. Available to all org members.",
+        "operationId": "GetOrgCanvasAppBundleApiOrganizationsOrgIdCanvasExtensionsInstalledNameBundleGet",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrgCanvasAppBundleApiOrganizationsOrgIdCanvasExtensionsInstalledNameBundleGet200ResponseSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/organizations/{orgId}/service-accounts": {
       "post": {
         "tags": [
@@ -16176,6 +16697,593 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/warm-runtimes/{name}/test": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Start Warm Runtime Test",
+        "operationId": "StartWarmRuntimeTestApiAdminWarmRuntimesNameTestPost",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarmRuntimeTestStarted"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/warm-runtimes/{name}/test/{testId}": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get Warm Runtime Test",
+        "operationId": "GetWarmRuntimeTestApiAdminWarmRuntimesNameTestTestIdGet",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "testId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Test Id",
+              "pattern": "^spec-test-[0-9a-f]{32}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarmRuntimeTestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Stop Warm Runtime Test",
+        "operationId": "StopWarmRuntimeTestApiAdminWarmRuntimesNameTestTestIdDelete",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "testId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Test Id",
+              "pattern": "^spec-test-[0-9a-f]{32}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/org-sandbox-spec-limits": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get Org Sandbox Spec Limits",
+        "operationId": "GetOrgSandboxSpecLimitsApiAdminOrgSandboxSpecLimitsGet",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgSandboxSpecLimits"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Update Org Sandbox Spec Limits",
+        "operationId": "UpdateOrgSandboxSpecLimitsApiAdminOrgSandboxSpecLimitsPut",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgSandboxSpecLimits"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgSandboxSpecLimits"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/sandbox-specs": {
+      "get": {
+        "tags": [
+          "Org Sandbox Specs"
+        ],
+        "summary": "List Org Sandbox Specs",
+        "operationId": "ListOrgSandboxSpecsApiOrganizationsOrgIdSandboxSpecsGet",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgSandboxSpecListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Org Sandbox Specs"
+        ],
+        "summary": "Create Org Sandbox Spec",
+        "operationId": "CreateOrgSandboxSpecApiOrganizationsOrgIdSandboxSpecsPost",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrgSandboxSpecRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarmRuntimeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarmRuntimeResponse"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/sandbox-specs/{name}": {
+      "put": {
+        "tags": [
+          "Org Sandbox Specs"
+        ],
+        "summary": "Update Org Sandbox Spec",
+        "operationId": "UpdateOrgSandboxSpecApiOrganizationsOrgIdSandboxSpecsNamePut",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgSandboxSpecFields"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarmRuntimeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Org Sandbox Specs"
+        ],
+        "summary": "Delete Org Sandbox Spec",
+        "operationId": "DeleteOrgSandboxSpecApiOrganizationsOrgIdSandboxSpecsNameDelete",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
           },
           "422": {
             "description": "Validation Error",
@@ -21384,6 +22492,42 @@
           }
         }
       },
+      "AddConversationMcpServersRequest": {
+        "title": "AddConversationMcpServersRequest",
+        "type": "object",
+        "properties": {
+          "mcp_server_names": {
+            "title": "Mcp Server Names",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of existing personal or organization MCP servers to attach."
+          },
+          "mcp_servers": {
+            "$ref": "#/components/schemas/AddConversationMcpServersRequestMcpServersProperty"
+          }
+        },
+        "description": "Request to add saved or one-off MCP servers to a running conversation."
+      },
+      "AddConversationSecretsRequest": {
+        "title": "AddConversationSecretsRequest",
+        "type": "object",
+        "properties": {
+          "secret_names": {
+            "title": "Secret Names",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of existing personal or organization secrets to attach."
+          },
+          "secrets": {
+            "$ref": "#/components/schemas/AddConversationSecretsRequestSecretsProperty"
+          }
+        },
+        "description": "Request to add saved or one-off secrets to a running conversation."
+      },
       "AdditionalRepository": {
         "title": "AdditionalRepository",
         "required": [
@@ -22128,6 +23272,21 @@
           "message": {
             "title": "Message",
             "type": "string"
+          }
+        }
+      },
+      "AgentProfileSandboxStartRequest": {
+        "title": "AgentProfileSandboxStartRequest",
+        "required": [
+          "agent_profile_id"
+        ],
+        "type": "object",
+        "properties": {
+          "agent_profile_id": {
+            "title": "Agent Profile Id",
+            "minLength": 1,
+            "type": "string",
+            "description": "Start the sandbox on this Agent Profile\u0027s sandbox spec, or on the organization\u0027s default when the profile names none."
           }
         }
       },
@@ -23076,6 +24235,14 @@
               "string"
             ],
             "description": "The id of the sandbox, if READY"
+          },
+          "sandbox_from_warm_pool": {
+            "title": "Sandbox From Warm Pool",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether the sandbox this task started was taken from a warm pool rather than newly created. None when the task reused a sandbox or the provider does not report it."
           },
           "agent_server_url": {
             "title": "Agent Server Url",
@@ -24354,6 +25521,113 @@
           }
         }
       },
+      "CanvasExtensionBackendArtifact": {
+        "title": "CanvasExtensionBackendArtifact",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string",
+            "description": "Package-relative .tar.gz artifact path"
+          },
+          "url": {
+            "title": "Url",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Public HTTPS .tar.gz artifact URL"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string",
+            "description": "Lowercase SHA-256 checksum"
+          },
+          "strip_components": {
+            "title": "Strip Components",
+            "maximum": 16.0,
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Leading archive path components to remove",
+            "default": 0
+          }
+        },
+        "description": "Immutable local or HTTPS backend artifact for one platform."
+      },
+      "CanvasExtensionBackendHealth": {
+        "title": "CanvasExtensionBackendHealth",
+        "type": "object",
+        "properties": {
+          "path": {
+            "title": "Path",
+            "pattern": "^/[A-Za-z0-9._~!$\u0026\u0027()*\u002B,;=:@%/-]*$",
+            "type": "string",
+            "default": "/health"
+          },
+          "timeout_seconds": {
+            "title": "Timeout Seconds",
+            "maximum": 300.0,
+            "exclusiveMinimum": 0.0,
+            "type": "number",
+            "default": 30
+          },
+          "interval_seconds": {
+            "title": "Interval Seconds",
+            "maximum": 10.0,
+            "exclusiveMinimum": 0.0,
+            "type": "number",
+            "default": 0.1
+          }
+        },
+        "description": "Loopback HTTP readiness probe for a backend process."
+      },
+      "CanvasExtensionContributes": {
+        "title": "CanvasExtensionContributes",
+        "type": "object",
+        "properties": {
+          "pages": {
+            "title": "Pages",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CanvasExtensionPage"
+            },
+            "description": "Pages contributed to Canvas navigation"
+          }
+        },
+        "description": "Contributions an extension makes to the Canvas UI."
+      },
+      "CanvasExtensionPage": {
+        "title": "CanvasExtensionPage",
+        "required": [
+          "id",
+          "title",
+          "path"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string",
+            "description": "Unique contribution id within the extension"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "description": "Page title shown in Canvas navigation"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string",
+            "description": "Route the page is mounted at, e.g. \u0027/dashboard\u0027"
+          }
+        },
+        "description": "A single page contributed to the Canvas UI by an extension."
+      },
       "ClientToolSpecInput": {
         "title": "ClientToolSpec",
         "required": [
@@ -25464,6 +26738,67 @@
           }
         }
       },
+      "CreateOrgSandboxSpecRequest": {
+        "title": "CreateOrgSandboxSpecRequest",
+        "required": [
+          "image",
+          "working_dir",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "image": {
+            "title": "Image",
+            "minLength": 1,
+            "type": "string"
+          },
+          "working_dir": {
+            "title": "Working Dir",
+            "minLength": 1,
+            "type": "string"
+          },
+          "command": {
+            "title": "Command",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "args": {
+            "title": "Args",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "environment": {
+            "$ref": "#/components/schemas/CreateOrgSandboxSpecRequestEnvironmentProperty"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/CreateOrgSandboxSpecRequestResources"
+          },
+          "idle_seconds": {
+            "title": "Idle Seconds",
+            "exclusiveMinimum": 0.0,
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "count": {
+            "title": "Count",
+            "minimum": 0.0,
+            "type": "integer",
+            "default": 0
+          },
+          "name": {
+            "title": "Name",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "CreatePasswordUserRequest": {
         "title": "CreatePasswordUserRequest",
         "required": [
@@ -25702,6 +27037,17 @@
               "null",
               "boolean"
             ]
+          },
+          "image_pull_secrets": {
+            "title": "Image Pull Secrets",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of image pull secrets in the sandbox namespace."
           },
           "name": {
             "title": "Name",
@@ -27282,6 +28628,13 @@
             "title": "Search Api Key Set",
             "type": "boolean",
             "default": false
+          },
+          "no_default_model": {
+            "title": "No Default Model",
+            "type": [
+              "null",
+              "boolean"
+            ]
           }
         },
         "description": "Settings with additional token data for the frontend"
@@ -27743,6 +29096,44 @@
         },
         "description": "Metadata for task skill inputs."
       },
+      "InstallCanvasExtensionRequest": {
+        "title": "InstallCanvasExtensionRequest",
+        "required": [
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "source": {
+            "title": "Source",
+            "minLength": 1,
+            "type": "string",
+            "description": "Canvas extension source - git URL, GitHub shorthand, or local path. Examples: \u0027github:owner/repo\u0027, \u0027/path/to/extension\u0027"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Optional branch, tag, or commit to install"
+          },
+          "repo_path": {
+            "title": "Repo Path",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Subdirectory path within the repository (for monorepos)"
+          },
+          "force": {
+            "title": "Force",
+            "type": "boolean",
+            "description": "If true, overwrite existing installation",
+            "default": false
+          }
+        },
+        "description": "Request body for installing a canvas extension."
+      },
       "InstallationPage": {
         "title": "InstallationPage",
         "required": [
@@ -27766,6 +29157,101 @@
           }
         },
         "description": "Paginated response for installations.\n\nAttributes:\n    items: List of installation IDs.\n    next_page_id: ID for the next page, or None if there are no more pages."
+      },
+      "InstalledCanvasExtensionResponse": {
+        "title": "InstalledCanvasExtensionResponse",
+        "required": [
+          "name",
+          "source",
+          "installed_at",
+          "install_path"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Canvas extension name"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string",
+            "description": "Canvas extension version",
+            "default": ""
+          },
+          "description": {
+            "title": "Description",
+            "type": "string",
+            "description": "Canvas extension description",
+            "default": ""
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean",
+            "description": "Whether the canvas extension is enabled",
+            "default": false
+          },
+          "source": {
+            "title": "Source",
+            "type": "string",
+            "description": "Original source (e.g., \u0027github:owner/repo\u0027)"
+          },
+          "requested_ref": {
+            "title": "Requested Ref",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Branch, tag, or commit requested at install time. None means no ref was requested (tracking the source\u0027s default branch)."
+          },
+          "resolved_ref": {
+            "title": "Resolved Ref",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Resolved git commit SHA"
+          },
+          "repo_path": {
+            "title": "Repo Path",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Subdirectory path within the repository"
+          },
+          "installed_at": {
+            "title": "Installed At",
+            "type": "string",
+            "description": "ISO 8601 timestamp of installation"
+          },
+          "install_path": {
+            "title": "Install Path",
+            "type": "string",
+            "description": "Path where the extension is installed"
+          },
+          "manifest": {
+            "$ref": "#/components/schemas/InstalledCanvasExtensionResponseManifest"
+          }
+        },
+        "description": "Response containing installed canvas extension information."
+      },
+      "InstalledCanvasExtensionsListResponse": {
+        "title": "InstalledCanvasExtensionsListResponse",
+        "required": [
+          "canvas_extensions"
+        ],
+        "type": "object",
+        "properties": {
+          "canvas_extensions": {
+            "title": "Canvas Extensions",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstalledCanvasExtensionResponse"
+            }
+          }
+        },
+        "description": "Response containing the list of installed canvas extensions."
       },
       "InstanceSettingsResponse": {
         "title": "InstanceSettingsResponse",
@@ -32570,6 +34056,131 @@
         },
         "description": "Response model for organization."
       },
+      "OrgSandboxSpecFields": {
+        "title": "OrgSandboxSpecFields",
+        "required": [
+          "image",
+          "working_dir"
+        ],
+        "type": "object",
+        "properties": {
+          "image": {
+            "title": "Image",
+            "minLength": 1,
+            "type": "string"
+          },
+          "working_dir": {
+            "title": "Working Dir",
+            "minLength": 1,
+            "type": "string"
+          },
+          "command": {
+            "title": "Command",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "args": {
+            "title": "Args",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "environment": {
+            "$ref": "#/components/schemas/OrgSandboxSpecFieldsEnvironmentProperty"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/CreateOrgSandboxSpecRequestResources"
+          },
+          "idle_seconds": {
+            "title": "Idle Seconds",
+            "exclusiveMinimum": 0.0,
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "count": {
+            "title": "Count",
+            "minimum": 0.0,
+            "type": "integer",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "description": "The settings an Org Admin can change."
+      },
+      "OrgSandboxSpecLimits": {
+        "title": "OrgSandboxSpecLimits",
+        "type": "object",
+        "properties": {
+          "max_specs": {
+            "title": "Max Specs",
+            "minimum": 0.0,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Sandbox specs one organization may own."
+          },
+          "max_warm_instances": {
+            "title": "Max Warm Instances",
+            "minimum": 0.0,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Warm instances of one sandbox spec."
+          },
+          "max_cpu": {
+            "title": "Max Cpu",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "max_memory": {
+            "title": "Max Memory",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "max_idle_seconds": {
+            "title": "Max Idle Seconds",
+            "exclusiveMinimum": 0.0,
+            "type": [
+              "null",
+              "integer"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a Super Admin lets Org Admins set. A missing value is not limited."
+      },
+      "OrgSandboxSpecListResponse": {
+        "title": "OrgSandboxSpecListResponse",
+        "required": [
+          "configs",
+          "limits"
+        ],
+        "type": "object",
+        "properties": {
+          "configs": {
+            "title": "Configs",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WarmRuntimeResponse"
+            }
+          },
+          "limits": {
+            "description": "What a Super Admin lets Org Admins set. A missing value is not limited.",
+            "$ref": "#/components/schemas/OrgSandboxSpecLimits"
+          }
+        }
+      },
       "OrgSecretCreate": {
         "title": "OrgSecretCreate",
         "required": [
@@ -34467,6 +36078,14 @@
               "string"
             ],
             "description": "Last pod/scheduling reason from the runtime (e.g. insufficient kvm, ImagePullBackOff), surfaced when a sandbox is stuck or errored."
+          },
+          "from_warm_pool": {
+            "title": "From Warm Pool",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether the sandbox was taken from a warm pool rather than newly created. Set only in the response to starting a sandbox, and only when the provider reports it."
           }
         },
         "description": "Information about a sandbox."
@@ -35705,6 +37324,150 @@
         },
         "description": "Result of a child conversation launch, returned to the parent agent."
       },
+      "StartedSandboxInfo": {
+        "title": "StartedSandboxInfo",
+        "required": [
+          "id",
+          "created_by_user_id",
+          "sandbox_spec_id",
+          "status",
+          "session_api_key"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "created_by_user_id": {
+            "title": "Created By User Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "credential_org_id": {
+            "title": "Credential Org Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "started_by": {
+            "$ref": "#/components/schemas/SandboxInfoStartedBy"
+          },
+          "sandbox_spec_id": {
+            "title": "Sandbox Spec Id",
+            "type": "string"
+          },
+          "sandbox_image": {
+            "title": "Sandbox Image",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Image the sandbox was launched with, when its spec ID does not name the image. None otherwise."
+          },
+          "status": {
+            "$ref": "#/components/schemas/SandboxStatus"
+          },
+          "session_api_key": {
+            "title": "Session Api Key",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Key to access sandbox, to be added as an \u0060X-Session-API-Key\u0060 header in each request. In cases where the sandbox statues is STARTING or PAUSED, or the current user does not have full access the session_api_key will be None."
+          },
+          "exposed_urls": {
+            "title": "Exposed Urls",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ExposedUrl"
+            },
+            "description": "URLs exposed by the sandbox (App server, Vscode, etc...)Sandboxes with a status STARTING / PAUSED / ERROR may not return urls."
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_termination": {
+            "$ref": "#/components/schemas/SandboxInfoLastTermination"
+          },
+          "status_detail": {
+            "title": "Status Detail",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Last pod/scheduling reason from the runtime (e.g. insufficient kvm, ImagePullBackOff), surfaced when a sandbox is stuck or errored."
+          },
+          "from_warm_pool": {
+            "title": "From Warm Pool",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether the sandbox was taken from a warm pool rather than newly created. Set only in the response to starting a sandbox, and only when the provider reports it."
+          },
+          "agent_profile_id": {
+            "title": "Agent Profile Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The Agent Profile whose sandbox spec rule chose the sandbox spec. None when Agent Profiles are off, in which case the sandbox was started on the usual spec."
+          }
+        },
+        "description": "A sandbox started for an Agent Profile."
+      },
+      "StaticSecretInput": {
+        "title": "StaticSecret",
+        "type": "object",
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Optional description for this secret"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Optional grouping name shown to the agent when rendering the available secrets (e.g. \u0027personal\u0027, \u0027organization\u0027). The SDK attaches no meaning to the value; it only groups by it."
+          },
+          "scope_description": {
+            "title": "Scope Description",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Optional guidance shown once above the secret\u0027s scope group when rendering secrets, e.g. who actions are attributed to. Only the first non-empty value within a scope is used; conflicts log a warning."
+          },
+          "value": {
+            "title": "Value",
+            "type": [
+              "null",
+              "string"
+            ],
+            "x-client-original-format": "password"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/StaticSecretKind"
+          }
+        },
+        "description": "A secret stored locally"
+      },
       "StdioMcpServer": {
         "title": "StdioMCPServer",
         "required": [
@@ -36874,6 +38637,20 @@
         },
         "description": "A Stdio server with tool transforms."
       },
+      "UninstallCanvasExtensionResponse": {
+        "title": "UninstallCanvasExtensionResponse",
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "description": "Response from a canvas extension uninstall."
+      },
       "UpdateAuthProviderRequest": {
         "title": "UpdateAuthProviderRequest",
         "type": "object",
@@ -36965,6 +38742,56 @@
             "type": "string"
           }
         }
+      },
+      "UpdateCanvasExtensionStateRequest": {
+        "title": "UpdateCanvasExtensionStateRequest",
+        "required": [
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "secret_refs": {
+            "title": "Secret Refs",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Request body for updating canvas extension state (enable/disable)."
+      },
+      "UpdateCanvasExtensionStateResponse": {
+        "title": "UpdateCanvasExtensionStateResponse",
+        "required": [
+          "name",
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "description": "Response from a canvas extension state update."
       },
       "UpdateFlagRequest": {
         "title": "UpdateFlagRequest",
@@ -37584,6 +39411,17 @@
               "null",
               "boolean"
             ]
+          },
+          "image_pull_secrets": {
+            "title": "Image Pull Secrets",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of image pull secrets in the sandbox namespace."
           }
         }
       },
@@ -37694,6 +39532,17 @@
               "boolean"
             ]
           },
+          "image_pull_secrets": {
+            "title": "Image Pull Secrets",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of image pull secrets in the sandbox namespace."
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -37709,6 +39558,42 @@
             "title": "Is Private",
             "type": "boolean",
             "default": false
+          }
+        }
+      },
+      "WarmRuntimeTestResponse": {
+        "title": "WarmRuntimeTestResponse",
+        "required": [
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WarmRuntimeTestResponseStatus"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/WarmRuntimeTestResponseReason"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What runtime-api reported about the pod, as it reported it."
+          }
+        }
+      },
+      "WarmRuntimeTestStarted": {
+        "title": "WarmRuntimeTestStarted",
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
           }
         }
       },
@@ -38004,6 +39889,11 @@
             "type": "boolean",
             "default": false
           },
+          "enable_canvas_apps": {
+            "title": "Enable Canvas Apps",
+            "type": "boolean",
+            "default": false
+          },
           "enable_model_router": {
             "title": "Enable Model Router",
             "type": "boolean",
@@ -38016,6 +39906,11 @@
           },
           "github_scope_repo_search_to_installations": {
             "title": "Github Scope Repo Search To Installations",
+            "type": "boolean",
+            "default": false
+          },
+          "enable_org_sandbox_specs": {
+            "title": "Enable Org Sandbox Specs",
             "type": "boolean",
             "default": false
           }
@@ -39202,6 +41097,18 @@
           "description": "Optional critic evaluation of this action and preceding history."
         }
       },
+      "AddConversationSecretsRequestSecretsAdditionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "writeOnly": true,
+            "x-client-original-format": "password"
+          },
+          {
+            "$ref": "#/components/schemas/StaticSecretInput"
+          }
+        ]
+      },
       "AdditionalRepositoryGitProvider": {
         "anyOf": [
           {
@@ -39775,6 +41682,67 @@
           ]
         }
       },
+      "CanvasExtensionManifestBackend": {
+        "title": "CanvasExtensionBackend",
+        "required": [
+          "schema_version",
+          "artifacts",
+          "argv"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer",
+            "default": 1,
+            "x-client-original-const": 1
+          },
+          "artifacts": {
+            "$ref": "#/components/schemas/CanvasExtensionBackendArtifactsProperty"
+          },
+          "argv": {
+            "title": "Argv",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "health": {
+            "description": "Loopback HTTP readiness probe for a backend process.",
+            "$ref": "#/components/schemas/CanvasExtensionBackendHealth"
+          },
+          "inherit_environment": {
+            "title": "Inherit Environment",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "secret_refs": {
+            "title": "Secret Refs",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Optional explicitly prepared and started backend service",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/CanvasExtensionBackend"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional explicitly prepared and started backend service"
+        }
+      },
       "ClientToolSpecInputAnnotations": {
         "title": "openhands.sdk.tool.tool.ToolAnnotations",
         "type": [
@@ -40193,6 +42161,32 @@
           "label": "Runtime"
         }
       },
+      "CreateOrgSandboxSpecRequestResources": {
+        "title": "OrgResourceRequirements",
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "requests": {
+            "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
+          }
+        },
+        "additionalProperties": false,
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/OrgResourceRequirements"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
       "CreateWarmRuntimeRequestResources": {
         "title": "ResourceRequirements",
         "type": [
@@ -40266,6 +42260,80 @@
               "type": "null"
             }
           ]
+        }
+      },
+      "InstalledCanvasExtensionResponseManifest": {
+        "title": "CanvasExtensionManifest",
+        "required": [
+          "schema_version",
+          "name",
+          "display_name",
+          "version",
+          "entrypoint"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer",
+            "description": "Manifest schema version"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Extension name (kebab-case)"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string",
+            "description": "Human-readable extension name"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string",
+            "description": "Extension version"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string",
+            "description": "Extension description",
+            "default": ""
+          },
+          "entrypoint": {
+            "title": "Entrypoint",
+            "type": "string",
+            "description": "Path, relative to the extension package root, to the bundle entry file"
+          },
+          "contributes": {
+            "description": "Contributions this extension makes to the Canvas UI",
+            "$ref": "#/components/schemas/CanvasExtensionContributes"
+          },
+          "backend": {
+            "$ref": "#/components/schemas/CanvasExtensionManifestBackend"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Path, relative to the extension package root, to an SVG icon"
+          }
+        },
+        "description": "The extension\u0027s validated manifest (display_name, contributes.pages, ...). None if the installed manifest can no longer be read.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/CanvasExtensionManifest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The extension\u0027s validated manifest (display_name, contributes.pages, ...). None if the installed manifest can no longer be read."
         }
       },
       "LlmInputApiKey": {
@@ -41783,6 +43851,40 @@
           }
         }
       },
+      "OrgResourceRequirementsLimits": {
+        "title": "OrgResourceValues",
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "cpu": {
+            "title": "Cpu",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "memory": {
+            "title": "Memory",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/OrgResourceValues"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
       "PostProviderModelMcpConfig": {
         "title": "MCPConfig",
         "type": [
@@ -43210,6 +45312,7 @@
         "type": "object"
       },
       "StopOrgConversationApiOrganizationsOrgIdConversationsConversationIdStopPost200ResponseSchema": {},
+      "GetOrgCanvasAppBundleApiOrganizationsOrgIdCanvasExtensionsInstalledNameBundleGet200ResponseSchema": {},
       "ResponseDeleteAdminOrganizationApiAdminOrganizationsOrgIdDeleteSchema": {
         "title": "Response Delete Admin Organization Api Admin Organizations  Org Id  Delete",
         "type": "object"
@@ -43560,6 +45663,14 @@
             ],
             "description": "The id of the sandbox, if READY"
           },
+          "sandbox_from_warm_pool": {
+            "title": "Sandbox From Warm Pool",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether the sandbox this task started was taken from a warm pool rather than newly created. None when the task reused a sandbox or the provider does not report it."
+          },
           "agent_server_url": {
             "title": "Agent Server Url",
             "type": [
@@ -43690,6 +45801,14 @@
               "string"
             ],
             "description": "Last pod/scheduling reason from the runtime (e.g. insufficient kvm, ImagePullBackOff), surfaced when a sandbox is stuck or errored."
+          },
+          "from_warm_pool": {
+            "title": "From Warm Pool",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether the sandbox was taken from a warm pool rather than newly created. Set only in the response to starting a sandbox, and only when the provider reports it."
           }
         },
         "description": "Information about a sandbox.",
@@ -43922,6 +46041,22 @@
           "Neutral": "sentiment_neutral",
           "Negative": "sentiment_negative"
         }
+      },
+      "AddConversationMcpServersRequestMcpServersProperty": {
+        "title": "Mcp Servers",
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/McpServerInput"
+        },
+        "description": "One-off MCP server definitions to attach only to this conversation. These are forwarded to the runtime and are not persisted to settings."
+      },
+      "AddConversationSecretsRequestSecretsProperty": {
+        "title": "Secrets",
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/AddConversationSecretsRequestSecretsAdditionalProperties"
+        },
+        "description": "One-off secret values to attach only to this conversation. These are forwarded to the runtime and are not persisted to user settings."
       },
       "AgentMcpConfigProperty": {
         "examples": [
@@ -44206,6 +46341,34 @@
           "object"
         ]
       },
+      "CanvasExtensionBackendArtifactsProperty": {
+        "propertyNames": {
+          "enum": [
+            "linux-amd64",
+            "linux-arm64"
+          ],
+          "x-ms-enum": {
+            "name": "CanvasExtensionBackendArtifactsProperty",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "linux-amd64",
+                "name": "LinuxAmd64"
+              },
+              {
+                "value": "linux-arm64",
+                "name": "LinuxArm64"
+              }
+            ]
+          }
+        },
+        "title": "Artifacts",
+        "minProperties": 1,
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/CanvasExtensionBackendArtifact"
+        }
+      },
       "ClassifyAndSwitchLlmToolMetaProperty": {
         "title": "Meta",
         "type": [
@@ -44286,6 +46449,13 @@
           "$ref": "#/components/schemas/Metrics"
         },
         "description": "Active usage metrics tracked by the registry."
+      },
+      "CreateOrgSandboxSpecRequestEnvironmentProperty": {
+        "title": "Environment",
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
       },
       "CreateWarmRuntimeRequestEnvironmentProperty": {
         "title": "Environment",
@@ -44715,6 +46885,13 @@
           "null",
           "object"
         ]
+      },
+      "OrgSandboxSpecFieldsEnvironmentProperty": {
+        "title": "Environment",
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
       },
       "OrgUpdateAgentSettingsDiffProperty": {
         "title": "Agent Settings Diff",
@@ -50089,6 +52266,14 @@
         "type": "string",
         "x-client-original-const": "StartChildConversationTool"
       },
+      "StaticSecretKind": {
+        "title": "Kind",
+        "enum": [
+          "StaticSecret"
+        ],
+        "type": "string",
+        "x-client-original-const": "StaticSecret"
+      },
       "StdioTransport": {
         "title": "Transport",
         "enum": [
@@ -50883,6 +53068,78 @@
         ],
         "type": "string",
         "x-client-original-const": "VisionInspectTool"
+      },
+      "WarmRuntimeTestResponseStatus": {
+        "title": "Status",
+        "enum": [
+          "starting",
+          "passed",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "WarmRuntimeTestResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "starting",
+              "name": "Starting"
+            },
+            {
+              "value": "passed",
+              "name": "Passed"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "WarmRuntimeTestResponseReason": {
+        "title": "Reason",
+        "anyOf": [
+          {
+            "title": "Reason",
+            "enum": [
+              "image_not_found",
+              "permission_denied",
+              "invalid_resources",
+              "timeout",
+              "unknown"
+            ],
+            "type": "string",
+            "x-ms-enum": {
+              "name": "WarmRuntimeTestResponseReason",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "image_not_found",
+                  "name": "ImageNotFound"
+                },
+                {
+                  "value": "permission_denied",
+                  "name": "PermissionDenied"
+                },
+                {
+                  "value": "invalid_resources",
+                  "name": "InvalidResources"
+                },
+                {
+                  "value": "timeout",
+                  "name": "Timeout"
+                },
+                {
+                  "value": "unknown",
+                  "name": "Unknown"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "WebClientConfigKind": {
         "title": "Kind",
@@ -66010,6 +68267,113 @@
       },
       "description": "Canvas has authenticated against the main app cookie session."
     },
+    "CanvasExtensionBackend": {
+      "title": "CanvasExtensionBackend",
+      "required": [
+        "schema_version",
+        "artifacts",
+        "argv"
+      ],
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "integer",
+          "default": 1,
+          "x-client-original-const": 1
+        },
+        "artifacts": {
+          "$ref": "#/components/schemas/CanvasExtensionBackendArtifactsProperty"
+        },
+        "argv": {
+          "title": "Argv",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "health": {
+          "description": "Loopback HTTP readiness probe for a backend process.",
+          "$ref": "#/components/schemas/CanvasExtensionBackendHealth"
+        },
+        "inherit_environment": {
+          "title": "Inherit Environment",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "secret_refs": {
+          "title": "Secret Refs",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Optional trusted backend declaration for schema-1 Canvas Apps."
+    },
+    "CanvasExtensionManifest": {
+      "title": "CanvasExtensionManifest",
+      "required": [
+        "schema_version",
+        "name",
+        "display_name",
+        "version",
+        "entrypoint"
+      ],
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "integer",
+          "description": "Manifest schema version"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string",
+          "description": "Extension name (kebab-case)"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string",
+          "description": "Human-readable extension name"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string",
+          "description": "Extension version"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string",
+          "description": "Extension description",
+          "default": ""
+        },
+        "entrypoint": {
+          "title": "Entrypoint",
+          "type": "string",
+          "description": "Path, relative to the extension package root, to the bundle entry file"
+        },
+        "contributes": {
+          "description": "Contributions this extension makes to the Canvas UI",
+          "$ref": "#/components/schemas/CanvasExtensionContributes"
+        },
+        "backend": {
+          "$ref": "#/components/schemas/CanvasExtensionManifestBackend"
+        },
+        "icon": {
+          "title": "Icon",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Path, relative to the extension package root, to an SVG icon"
+        }
+      },
+      "description": "Canvas extension manifest (\u0060\u0060canvas-extension.json\u0060\u0060)."
+    },
     "ClassifyAndSwitchLlmAction": {
       "title": "ClassifyAndSwitchLLMAction",
       "required": [
@@ -70160,6 +72524,40 @@
       },
       "additionalProperties": false
     },
+    "OrgResourceRequirements": {
+      "title": "OrgResourceRequirements",
+      "type": "object",
+      "properties": {
+        "requests": {
+          "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
+        },
+        "limits": {
+          "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrgResourceValues": {
+      "title": "OrgResourceValues",
+      "type": "object",
+      "properties": {
+        "cpu": {
+          "title": "Cpu",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "memory": {
+          "title": "Memory",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "PassCritic": {
       "title": "PassCritic",
       "type": "object",
@@ -72335,48 +74733,6 @@
         }
       },
       "description": "Tool that launches a same-backend child conversation."
-    },
-    "StaticSecretInput": {
-      "title": "StaticSecret",
-      "type": "object",
-      "properties": {
-        "description": {
-          "title": "Description",
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Optional description for this secret"
-        },
-        "scope": {
-          "title": "Scope",
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Optional grouping name shown to the agent when rendering the available secrets (e.g. \u0027personal\u0027, \u0027organization\u0027). The SDK attaches no meaning to the value; it only groups by it."
-        },
-        "scope_description": {
-          "title": "Scope Description",
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Optional guidance shown once above the secret\u0027s scope group when rendering secrets, e.g. who actions are attributed to. Only the first non-empty value within a scope is used; conflicts log a warning."
-        },
-        "value": {
-          "title": "Value",
-          "type": [
-            "null",
-            "string"
-          ],
-          "x-client-original-format": "password"
-        },
-        "kind": {
-          "$ref": "#/components/schemas/StaticSecretKind"
-        }
-      },
-      "description": "A secret stored locally"
     },
     "StaticSecretOutput": {
       "title": "StaticSecret",
@@ -78139,6 +80495,40 @@
         }
       }
     },
+    "OrgResourceRequirementsRequests": {
+      "title": "OrgResourceValues",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "cpu": {
+          "title": "Cpu",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "memory": {
+          "title": "Memory",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OrgResourceValues"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "OrgResponseAgentSettings": {
       "title": "Agent Settings",
       "oneOf": [
@@ -78159,6 +80549,32 @@
           "llm": "#/components/schemas/LlmAgentSettings",
           "acp": "#/components/schemas/AcpAgentSettings"
         }
+      }
+    },
+    "OrgSandboxSpecFieldsResources": {
+      "title": "OrgResourceRequirements",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "requests": {
+          "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
+        },
+        "limits": {
+          "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
+        }
+      },
+      "additionalProperties": false,
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OrgResourceRequirements"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "PassCriticIterativeRefinement": {
@@ -78919,6 +81335,56 @@
             "type": "null"
           }
         ]
+      }
+    },
+    "StartedSandboxInfoStartedBy": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/SandboxStartedBy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What started the sandbox: the app server for a conversation, or a client through the sandbox API. None for a sandbox that predates this record."
+    },
+    "StartedSandboxInfoLastTermination": {
+      "title": "SandboxTermination",
+      "required": [
+        "reason",
+        "exit_code",
+        "finished_at"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "exit_code": {
+          "title": "Exit Code",
+          "type": "integer"
+        },
+        "finished_at": {
+          "title": "Finished At",
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "description": "Most recent container termination, retained after an automatic restart.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SandboxTermination"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Most recent container termination, retained after an automatic restart."
       }
     },
     "StrictLlmApiKey": {
@@ -80751,6 +83217,22 @@
         "Negative": "sentiment_negative"
       }
     },
+    "AddConversationMcpServersRequestMcpServers": {
+      "title": "Mcp Servers",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/McpServerInput"
+      },
+      "description": "One-off MCP server definitions to attach only to this conversation. These are forwarded to the runtime and are not persisted to settings."
+    },
+    "AddConversationSecretsRequestSecrets": {
+      "title": "Secrets",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/AddConversationSecretsRequestSecretsAdditionalProperties"
+      },
+      "description": "One-off secret values to attach only to this conversation. These are forwarded to the runtime and are not persisted to user settings."
+    },
     "AgentMcpConfig": {
       "examples": [
         {
@@ -81062,6 +83544,34 @@
         "object"
       ]
     },
+    "CanvasExtensionBackendArtifacts": {
+      "propertyNames": {
+        "enum": [
+          "linux-amd64",
+          "linux-arm64"
+        ],
+        "x-ms-enum": {
+          "name": "CanvasExtensionBackendArtifacts",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "linux-amd64",
+              "name": "LinuxAmd64"
+            },
+            {
+              "value": "linux-arm64",
+              "name": "LinuxArm64"
+            }
+          ]
+        }
+      },
+      "title": "Artifacts",
+      "minProperties": 1,
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/CanvasExtensionBackendArtifact"
+      }
+    },
     "ClassifyAndSwitchLlmToolMeta": {
       "title": "Meta",
       "type": [
@@ -81142,6 +83652,13 @@
         "$ref": "#/components/schemas/Metrics"
       },
       "description": "Active usage metrics tracked by the registry."
+    },
+    "CreateOrgSandboxSpecRequestEnvironment": {
+      "title": "Environment",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
     },
     "CreateWarmRuntimeRequestEnvironment": {
       "title": "Environment",
@@ -81578,6 +84095,13 @@
         "null",
         "object"
       ]
+    },
+    "OrgSandboxSpecFieldsEnvironment": {
+      "title": "Environment",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
     },
     "OrgUpdateAgentSettingsDiff": {
       "title": "Agent Settings Diff",
@@ -82316,6 +84840,7 @@
       "type": "object"
     },
     "StopOrgConversationApiOrganizationsOrgIdConversationsConversationIdStopPost200Response": {},
+    "GetOrgCanvasAppBundleApiOrganizationsOrgIdCanvasExtensionsInstalledNameBundleGet200Response": {},
     "ResponseDeleteAdminOrganizationApiAdminOrganizationsOrgIdDelete": {
       "title": "Response Delete Admin Organization Api Admin Organizations  Org Id  Delete",
       "type": "object"
@@ -82680,6 +85205,14 @@
           ],
           "description": "The id of the sandbox, if READY"
         },
+        "sandbox_from_warm_pool": {
+          "title": "Sandbox From Warm Pool",
+          "type": [
+            "null",
+            "boolean"
+          ],
+          "description": "Whether the sandbox this task started was taken from a warm pool rather than newly created. None when the task reused a sandbox or the provider does not report it."
+        },
         "agent_server_url": {
           "title": "Agent Server Url",
           "type": [
@@ -82810,6 +85343,14 @@
             "string"
           ],
           "description": "Last pod/scheduling reason from the runtime (e.g. insufficient kvm, ImagePullBackOff), surfaced when a sandbox is stuck or errored."
+        },
+        "from_warm_pool": {
+          "title": "From Warm Pool",
+          "type": [
+            "null",
+            "boolean"
+          ],
+          "description": "Whether the sandbox was taken from a warm pool rather than newly created. Set only in the response to starting a sandbox, and only when the provider reports it."
         }
       },
       "description": "Information about a sandbox.",
@@ -83492,14 +86033,6 @@
       ],
       "type": "string",
       "x-client-original-const": "SlackV1CallbackProcessor"
-    },
-    "StaticSecretKind": {
-      "title": "Kind",
-      "enum": [
-        "StaticSecret"
-      ],
-      "type": "string",
-      "x-client-original-const": "StaticSecret"
     },
     "StaticSecretOutputKind": {
       "title": "Kind",

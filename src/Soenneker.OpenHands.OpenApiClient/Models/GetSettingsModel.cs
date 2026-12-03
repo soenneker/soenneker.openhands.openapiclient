@@ -64,6 +64,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("max_budget_per_task") is { } nullNodeMaxBudgetPerTask && nullNodeMaxBudgetPerTask.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxBudgetPerTask = null;
             if (parseNode.GetChildNode("memory_context") is null) { _explicitNullValueMemoryContext = default!; _explicitNullProperties?.Remove("memory_context"); }
             else if (parseNode.GetChildNode("memory_context") is { } nullNodeMemoryContext && nullNodeMemoryContext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemoryContext = null;
+            if (parseNode.GetChildNode("no_default_model") is null) { _explicitNullValueNoDefaultModel = default!; _explicitNullProperties?.Remove("no_default_model"); }
+            else if (parseNode.GetChildNode("no_default_model") is { } nullNodeNoDefaultModel && nullNodeNoDefaultModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NoDefaultModel = null;
             if (parseNode.GetChildNode("org_user_managed_mcp_server_names") is null) { _explicitNullValueOrgUserManagedMcpServerNames = default!; _explicitNullProperties?.Remove("org_user_managed_mcp_server_names"); }
             else if (parseNode.GetChildNode("org_user_managed_mcp_server_names") is { } nullNodeOrgUserManagedMcpServerNames && nullNodeOrgUserManagedMcpServerNames.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrgUserManagedMcpServerNames = null;
             if (parseNode.GetChildNode("provider_tokens_set") is null) { _explicitNullValueProviderTokensSet = default!; _explicitNullProperties?.Remove("provider_tokens_set"); }
@@ -272,6 +274,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string MemoryContext { get => _explicitNullValueMemoryContext; set { _explicitNullValueMemoryContext = value; AdditionalData?.Remove("memory_context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("memory_context"); else _explicitNullProperties?.Remove("memory_context"); } }
         private string _explicitNullValueMemoryContext = default!;
 #endif
+        /// <summary>The no_default_model property</summary>
+        public bool? NoDefaultModel { get => _explicitNullValueNoDefaultModel; set { _explicitNullValueNoDefaultModel = value; AdditionalData?.Remove("no_default_model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("no_default_model"); else _explicitNullProperties?.Remove("no_default_model"); } }
+        private bool? _explicitNullValueNoDefaultModel = default!;
         /// <summary>The org_user_managed_mcp_server_names property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -409,7 +414,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(38)
+            return new Dictionary<string, Action<IParseNode>>(39)
             {
                 { "active_agent_profile_id", n => { ActiveAgentProfileId = n.GetStringValue(); } },
                 { "active_agent_profile_revision", n => { ActiveAgentProfileRevision = n.GetIntValue(); } },
@@ -434,6 +439,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "llm_profiles", n => { LlmProfiles = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmProfiles>(global::Soenneker.OpenHands.OpenApiClient.Models.LlmProfiles.CreateFromDiscriminatorValue); } },
                 { "max_budget_per_task", n => { MaxBudgetPerTask = n.GetDoubleValue(); } },
                 { "memory_context", n => { MemoryContext = n.GetStringValue(); } },
+                { "no_default_model", n => { NoDefaultModel = n.GetBoolValue(); } },
                 { "org_user_managed_mcp_server_names", n => { OrgUserManagedMcpServerNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "provider_tokens_set", n => { ProviderTokensSet = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelProviderTokensSet>(global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelProviderTokensSet.CreateFromDiscriminatorValue); } },
                 { "registered_marketplaces", n => { RegisteredMarketplaces = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAppServerSettingsSettingsModelsMarketplaceRegistration>(global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAppServerSettingsSettingsModelsMarketplaceRegistration.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -481,6 +487,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmProfiles>("llm_profiles", LlmProfiles);
             writer.WriteDoubleValue("max_budget_per_task", MaxBudgetPerTask);
             writer.WriteStringValue("memory_context", MemoryContext);
+            writer.WriteBoolValue("no_default_model", NoDefaultModel);
             writer.WriteCollectionOfPrimitiveValues<string>("org_user_managed_mcp_server_names", OrgUserManagedMcpServerNames);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelProviderTokensSet>("provider_tokens_set", ProviderTokensSet);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAppServerSettingsSettingsModelsMarketplaceRegistration>("registered_marketplaces", RegisteredMarketplaces);

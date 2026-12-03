@@ -33,6 +33,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("idle_seconds") is { } nullNodeIdleSeconds && nullNodeIdleSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdleSeconds = null;
             if (parseNode.GetChildNode("image") is null) { _explicitNullValueImage = default!; _explicitNullProperties?.Remove("image"); }
             else if (parseNode.GetChildNode("image") is { } nullNodeImage && nullNodeImage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Image = null;
+            if (parseNode.GetChildNode("image_pull_secrets") is null) { _explicitNullValueImagePullSecrets = default!; _explicitNullProperties?.Remove("image_pull_secrets"); }
+            else if (parseNode.GetChildNode("image_pull_secrets") is { } nullNodeImagePullSecrets && nullNodeImagePullSecrets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ImagePullSecrets = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("persistent_storage_size") is null) { _explicitNullValuePersistentStorageSize = default!; _explicitNullProperties?.Remove("persistent_storage_size"); }
@@ -100,6 +102,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public string Image { get => _explicitNullValueImage; set { _explicitNullValueImage = value; AdditionalData?.Remove("image"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image"); else _explicitNullProperties?.Remove("image"); } }
         private string _explicitNullValueImage = default!;
+#endif
+        /// <summary>Names of image pull secrets in the sandbox namespace.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ImagePullSecrets { get => _explicitNullValueImagePullSecrets; set { _explicitNullValueImagePullSecrets = value; AdditionalData?.Remove("image_pull_secrets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_pull_secrets"); else _explicitNullProperties?.Remove("image_pull_secrets"); } }
+        private List<string>? _explicitNullValueImagePullSecrets = default!;
+#nullable restore
+#else
+        public List<string> ImagePullSecrets { get => _explicitNullValueImagePullSecrets; set { _explicitNullValueImagePullSecrets = value; AdditionalData?.Remove("image_pull_secrets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_pull_secrets"); else _explicitNullProperties?.Remove("image_pull_secrets"); } }
+        private List<string> _explicitNullValueImagePullSecrets = default!;
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -170,7 +182,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "args", n => { Args = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "command", n => { Command = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -180,6 +192,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "fuse_s3_mount", n => { FuseS3Mount = n.GetBoolValue(); } },
                 { "idle_seconds", n => { IdleSeconds = n.GetIntValue(); } },
                 { "image", n => { Image = n.GetStringValue(); } },
+                { "image_pull_secrets", n => { ImagePullSecrets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "persistent_storage_size", n => { PersistentStorageSize = n.GetStringValue(); } },
                 { "resources", n => { Resources = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CreateWarmRuntimeRequestResources>(global::Soenneker.OpenHands.OpenApiClient.Models.CreateWarmRuntimeRequestResources.CreateFromDiscriminatorValue); } },
@@ -203,6 +216,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("fuse_s3_mount", FuseS3Mount);
             writer.WriteIntValue("idle_seconds", IdleSeconds);
             writer.WriteStringValue("image", Image);
+            writer.WriteCollectionOfPrimitiveValues<string>("image_pull_secrets", ImagePullSecrets);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("persistent_storage_size", PersistentStorageSize);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CreateWarmRuntimeRequestResources>("resources", Resources);
