@@ -3,7 +3,7 @@
   "info": {
     "title": "OpenHands",
     "description": "OpenHands: Code Less, Make More",
-    "version": "1.105.0"
+    "version": "1.105.1"
   },
   "paths": {
     "/api/v1/conversation/{conversationId}/events/search": {
