@@ -22,6 +22,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("active_agent_profile_id") is { } nullNodeActiveAgentProfileId && nullNodeActiveAgentProfileId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActiveAgentProfileId = null;
             if (parseNode.GetChildNode("active_agent_profile_revision") is null) { _explicitNullValueActiveAgentProfileRevision = default!; _explicitNullProperties?.Remove("active_agent_profile_revision"); }
             else if (parseNode.GetChildNode("active_agent_profile_revision") is { } nullNodeActiveAgentProfileRevision && nullNodeActiveAgentProfileRevision.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActiveAgentProfileRevision = null;
+            if (parseNode.GetChildNode("active_agent_profile_sandbox_grouping_strategy") is null) { _explicitNullValueActiveAgentProfileSandboxGroupingStrategy = default!; _explicitNullProperties?.Remove("active_agent_profile_sandbox_grouping_strategy"); }
+            else if (parseNode.GetChildNode("active_agent_profile_sandbox_grouping_strategy") is { } nullNodeActiveAgentProfileSandboxGroupingStrategy && nullNodeActiveAgentProfileSandboxGroupingStrategy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActiveAgentProfileSandboxGroupingStrategy = null;
             if (parseNode.GetChildNode("active_agent_profile_sandbox_spec_id") is null) { _explicitNullValueActiveAgentProfileSandboxSpecId = default!; _explicitNullProperties?.Remove("active_agent_profile_sandbox_spec_id"); }
             else if (parseNode.GetChildNode("active_agent_profile_sandbox_spec_id") is { } nullNodeActiveAgentProfileSandboxSpecId && nullNodeActiveAgentProfileSandboxSpecId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActiveAgentProfileSandboxSpecId = null;
             if (parseNode.GetChildNode("active_agent_profile_scope") is null) { _explicitNullValueActiveAgentProfileScope = default!; _explicitNullProperties?.Remove("active_agent_profile_scope"); }
@@ -70,6 +72,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("org_name") is { } nullNodeOrgName && nullNodeOrgName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrgName = null;
             if (parseNode.GetChildNode("org_user_managed_mcp_server_names") is null) { _explicitNullValueOrgUserManagedMcpServerNames = default!; _explicitNullProperties?.Remove("org_user_managed_mcp_server_names"); }
             else if (parseNode.GetChildNode("org_user_managed_mcp_server_names") is { } nullNodeOrgUserManagedMcpServerNames && nullNodeOrgUserManagedMcpServerNames.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrgUserManagedMcpServerNames = null;
+            if (parseNode.GetChildNode("org_verification_requirement") is null) { _explicitNullValueOrgVerificationRequirement = default!; _explicitNullProperties?.Remove("org_verification_requirement"); }
+            else if (parseNode.GetChildNode("org_verification_requirement") is { } nullNodeOrgVerificationRequirement && nullNodeOrgVerificationRequirement.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrgVerificationRequirement = null;
             if (parseNode.GetChildNode("permissions") is null) { _explicitNullValuePermissions = default!; _explicitNullProperties?.Remove("permissions"); }
             else if (parseNode.GetChildNode("permissions") is { } nullNodePermissions && nullNodePermissions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Permissions = null;
             if (parseNode.GetChildNode("registered_marketplaces") is null) { _explicitNullValueRegisteredMarketplaces = default!; _explicitNullProperties?.Remove("registered_marketplaces"); }
@@ -113,6 +117,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The active_agent_profile_revision property</summary>
         public int? ActiveAgentProfileRevision { get => _explicitNullValueActiveAgentProfileRevision; set { _explicitNullValueActiveAgentProfileRevision = value; AdditionalData?.Remove("active_agent_profile_revision"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("active_agent_profile_revision"); else _explicitNullProperties?.Remove("active_agent_profile_revision"); } }
         private int? _explicitNullValueActiveAgentProfileRevision = default!;
+        /// <summary>The active_agent_profile_sandbox_grouping_strategy property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Models.SandboxGroupingStrategy? ActiveAgentProfileSandboxGroupingStrategy { get => _explicitNullValueActiveAgentProfileSandboxGroupingStrategy; set { _explicitNullValueActiveAgentProfileSandboxGroupingStrategy = value; AdditionalData?.Remove("active_agent_profile_sandbox_grouping_strategy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("active_agent_profile_sandbox_grouping_strategy"); else _explicitNullProperties?.Remove("active_agent_profile_sandbox_grouping_strategy"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.SandboxGroupingStrategy? _explicitNullValueActiveAgentProfileSandboxGroupingStrategy = default!;
         /// <summary>The active_agent_profile_sandbox_spec_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -313,6 +320,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public List<string> OrgUserManagedMcpServerNames { get => _explicitNullValueOrgUserManagedMcpServerNames; set { _explicitNullValueOrgUserManagedMcpServerNames = value; AdditionalData?.Remove("org_user_managed_mcp_server_names"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("org_user_managed_mcp_server_names"); else _explicitNullProperties?.Remove("org_user_managed_mcp_server_names"); } }
         private List<string> _explicitNullValueOrgUserManagedMcpServerNames = default!;
 #endif
+        /// <summary>The floor an org&apos;s *Require confirmation* sets, as surfaced to clients.Carries the org&apos;s own values (confirmation is always on while therequirement is). Launch and display only: never persisted from a``Settings`` instance.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelOrgVerificationRequirement? OrgVerificationRequirement { get => _explicitNullValueOrgVerificationRequirement; set { _explicitNullValueOrgVerificationRequirement = value; AdditionalData?.Remove("org_verification_requirement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("org_verification_requirement"); else _explicitNullProperties?.Remove("org_verification_requirement"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelOrgVerificationRequirement? _explicitNullValueOrgVerificationRequirement = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelOrgVerificationRequirement OrgVerificationRequirement { get => _explicitNullValueOrgVerificationRequirement; set { _explicitNullValueOrgVerificationRequirement = value; AdditionalData?.Remove("org_verification_requirement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("org_verification_requirement"); else _explicitNullProperties?.Remove("org_verification_requirement"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelOrgVerificationRequirement _explicitNullValueOrgVerificationRequirement = default!;
+#endif
         /// <summary>The permissions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -446,10 +463,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(40)
+            return new Dictionary<string, Action<IParseNode>>(42)
             {
                 { "active_agent_profile_id", n => { ActiveAgentProfileId = n.GetStringValue(); } },
                 { "active_agent_profile_revision", n => { ActiveAgentProfileRevision = n.GetIntValue(); } },
+                { "active_agent_profile_sandbox_grouping_strategy", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxGroupingStrategy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueActiveAgentProfileSandboxGroupingStrategy = default; _explicitNullProperties?.Remove("active_agent_profile_sandbox_grouping_strategy"); AdditionalData["active_agent_profile_sandbox_grouping_strategy"] = unknown; } else { ActiveAgentProfileSandboxGroupingStrategy = parsed; AdditionalData.Remove("active_agent_profile_sandbox_grouping_strategy"); } } },
                 { "active_agent_profile_sandbox_spec_id", n => { ActiveAgentProfileSandboxSpecId = n.GetStringValue(); } },
                 { "active_agent_profile_scope", n => { ActiveAgentProfileScope = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SaasUserInfoActiveAgentProfileScope>(global::Soenneker.OpenHands.OpenApiClient.Models.SaasUserInfoActiveAgentProfileScope.CreateFromDiscriminatorValue); } },
                 { "active_agent_profile_secret_refs", n => { ActiveAgentProfileSecretRefs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -474,6 +492,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "org_id", n => { OrgId = n.GetStringValue(); } },
                 { "org_name", n => { OrgName = n.GetStringValue(); } },
                 { "org_user_managed_mcp_server_names", n => { OrgUserManagedMcpServerNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "org_verification_requirement", n => { OrgVerificationRequirement = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelOrgVerificationRequirement>(global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelOrgVerificationRequirement.CreateFromDiscriminatorValue); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "registered_marketplaces", n => { RegisteredMarketplaces = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAppServerSettingsSettingsModelsMarketplaceRegistration>(global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAppServerSettingsSettingsModelsMarketplaceRegistration.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "remote_runtime_resource_factor", n => { RemoteRuntimeResourceFactor = n.GetIntValue(); } },
@@ -499,6 +518,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("active_agent_profile_id", ActiveAgentProfileId);
             writer.WriteIntValue("active_agent_profile_revision", ActiveAgentProfileRevision);
+            writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxGroupingStrategy>("active_agent_profile_sandbox_grouping_strategy", ActiveAgentProfileSandboxGroupingStrategy);
             writer.WriteStringValue("active_agent_profile_sandbox_spec_id", ActiveAgentProfileSandboxSpecId);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SaasUserInfoActiveAgentProfileScope>("active_agent_profile_scope", ActiveAgentProfileScope);
             writer.WriteCollectionOfPrimitiveValues<string>("active_agent_profile_secret_refs", ActiveAgentProfileSecretRefs);
@@ -523,6 +543,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteStringValue("org_id", OrgId);
             writer.WriteStringValue("org_name", OrgName);
             writer.WriteCollectionOfPrimitiveValues<string>("org_user_managed_mcp_server_names", OrgUserManagedMcpServerNames);
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.GetSettingsModelOrgVerificationRequirement>("org_verification_requirement", OrgVerificationRequirement);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAppServerSettingsSettingsModelsMarketplaceRegistration>("registered_marketplaces", RegisteredMarketplaces);
             writer.WriteIntValue("remote_runtime_resource_factor", RemoteRuntimeResourceFactor);

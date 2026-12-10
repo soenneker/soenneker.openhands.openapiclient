@@ -3,7 +3,7 @@
   "info": {
     "title": "OpenHands",
     "description": "OpenHands: Code Less, Make More",
-    "version": "1.105.1"
+    "version": "1.108.0"
   },
   "paths": {
     "/api/v1/conversation/{conversationId}/events/search": {
@@ -819,7 +819,7 @@
           "Conversations"
         ],
         "summary": "Add Conversation Secrets",
-        "description": "Attach saved or one-off secrets to a running conversation only.\n\nExisting secret names are resolved server-side from the user\u0027s personal and\norganization-accessible secret store. Inline values are forwarded to the\nagent server without being persisted in Enterprise settings.",
+        "description": "Attach saved or one-off secrets to a running conversation only.\n\nExisting secret names are resolved server-side from the user\u0027s personal and\norganization-accessible secret store. Inline values are forwarded to the\nagent server without being persisted in Enterprise settings. A saved secret\nwith proxy delivery is attached as a placeholder, never as its value.",
         "operationId": "AddConversationSecretsApiV1AppConversationsConversationIdSecretsPost",
         "parameters": [
           {
@@ -3134,6 +3134,33 @@
         ]
       }
     },
+    "/api/v1/secrets/proxy-delivery": {
+      "get": {
+        "tags": [
+          "Secrets"
+        ],
+        "summary": "Get Secret Proxy Availability",
+        "description": "Whether the caller\u0027s current organization may use proxy delivery.\n\nThe settings UI offers proxy delivery only when this is true. Every write\nand grant path checks the same answer itself.",
+        "operationId": "GetSecretProxyAvailabilityApiV1SecretsProxyDeliveryGet",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretProxyAvailability"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/v1/secrets/oauth-tokens": {
       "get": {
         "tags": [
@@ -3242,7 +3269,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CustomSecretWithoutValue"
+                "$ref": "#/components/schemas/CustomSecretWithoutValueInput"
               }
             }
           },
@@ -3444,7 +3471,7 @@
           "Skills"
         ],
         "summary": "Get Marketplace Skills",
-        "description": "Get skills from marketplace repositories.\n\nThis endpoint fetches and returns skill metadata from marketplace repos\nwithout requiring an active sandbox session. Useful for previewing what\nskills a marketplace provides before or after adding it.\n\nEach call clones the marketplace repos fresh; this endpoint is admin-only\nand low-traffic, so caching the git clones here would buy little for the\ncross-user / pod-local complexity a shared cache introduces.\n\nArgs:\n    marketplaces: List of marketplace registrations to fetch skills from.\n\nReturns:\n    MarketplaceSkillsPreviewResponse with skill metadata and any errors.",
+        "description": "Get skills from marketplace repositories.\n\nThis endpoint fetches and returns skill metadata from marketplace repos\nwithout requiring an active sandbox session. Useful for previewing what\nskills a marketplace provides before or after adding it.\n\nEach call fetches the marketplace metadata fresh; any signed-in user can\nreach this endpoint, so it downloads only manifests and SKILL.md files,\nwithin fixed size limits, and never a whole repository.\n\nArgs:\n    marketplaces: List of marketplace registrations to fetch skills from.\n\nReturns:\n    MarketplaceSkillsPreviewResponse with skill metadata and any errors.",
         "operationId": "GetMarketplaceSkillsApiV1SkillsMarketplaceSkillsPost",
         "requestBody": {
           "content": {
@@ -3690,6 +3717,124 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/webhooks/trajectories/{conversationId}/{captureId}": {
+      "get": {
+        "summary": "Get Acked Through",
+        "operationId": "GetAckedThroughApiV1WebhooksTrajectoriesConversationIdCaptureIdGet",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "captureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Capture Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseGetAckedThroughApiV1WebhooksTrajectoriesConversationIdCaptureIdGetSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Post Rows",
+        "operationId": "PostRowsApiV1WebhooksTrajectoriesConversationIdCaptureIdPost",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "captureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Capture Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "first",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "title": "First",
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostRowsApiV1WebhooksTrajectoriesConversationIdCaptureIdPost200ResponseSchema"
                 }
               }
             }
@@ -4250,7 +4395,7 @@
           "MCP"
         ],
         "summary": "Test an MCP server configuration",
-        "description": "Connect to a candidate remote MCP server and list its tools without persisting any settings. Redacted secrets submitted for an already stored server are restored from the saved configuration, and \u0060${NAME}\u0060 secret references are expanded as a conversation would, before the connection is attempted. Returns 200 with \u0060ok=false\u0060 for connection and timeout failures and for references to secrets that are not set; \u0060stdio\u0060 servers and URLs that resolve to loopback or link-local addresses are rejected with 422.",
+        "description": "Connect to a candidate remote MCP server and list its tools without persisting any settings. Redacted secrets submitted for an already stored server are restored from the saved configuration, and \u0060${NAME}\u0060 secret references are expanded as a conversation would, before the connection is attempted. Returns 200 with \u0060ok=false\u0060 for connection and timeout failures and for references to secrets that are not set; \u0060stdio\u0060 servers and URLs that resolve to non-public addresses are rejected with 422, and URLs that are not on the proxy allowlist for MCP servers with 403.",
         "operationId": "TestMcpServerApiV1McpTestPost",
         "requestBody": {
           "content": {
@@ -11291,7 +11436,7 @@
           "Orgs"
         ],
         "summary": "List Org Conversations",
-        "description": "List all conversations for an organization.\n\nThis endpoint returns a paginated list of all conversations within an organization,\nincluding details about each conversation such as the creator, timestamps, and metrics.\n\n**Access Control**: Requires VIEW_ORG_CONVERSATIONS permission (Admin or Owner role).\n\nArgs:\n    org_id: Organization UUID\n    search: Search text matching conversation name, creator name, email, or sandbox ID\n    sort_by: Field to sort by (created_at, updated_at, llm_model, accumulated_cost, title)\n    sort_order: Sort order (desc or asc)\n    execution_status: Filter by execution status (idle, running, paused, finished, error, stuck)\n    sandbox_status: Filter by sandbox status (STARTING, RUNNING, PAUSED, ERROR, MISSING)\n    time_window: Time window filter (all, 7d, 30d, 90d)\n    page: Page number (1-indexed)\n    per_page: Items per page (1-100)\n    include_sub_conversations: If True, include sub-conversations in results\n    user_id: Authenticated user ID (injected by require_permission dependency)\n    service: OrgConversationService instance\n\nReturns:\n    OrgConversationPage: Paginated list of conversations with total count\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks VIEW_ORG_CONVERSATIONS permission\n    HTTPException: 500 if retrieval fails",
+        "description": "List all conversations for an organization.\n\nThis endpoint returns a paginated list of all conversations within an organization,\nincluding details about each conversation such as the creator, timestamps, and metrics.\n\n**Access Control**: Requires VIEW_ORG_CONVERSATIONS permission (Admin or Owner role).\n\nArgs:\n    org_id: Organization UUID\n    search: Search text matching conversation name, creator name, email, or sandbox ID\n    sort_by: Field to sort by (created_at, updated_at, llm_model, accumulated_cost,\n        title, user_email, total_tokens, duration, agent, trigger)\n    sort_order: Sort order (desc or asc)\n    execution_status: Filter by execution status (idle, running, paused, finished, error, stuck)\n    sandbox_status: Filter by sandbox status (STARTING, RUNNING, PAUSED, ERROR, MISSING)\n    time_window: Time window filter (all, 7d, 30d, 90d)\n    page: Page number (1-indexed)\n    per_page: Items per page (1-100)\n    include_sub_conversations: If True, include sub-conversations in results\n    user_id: Authenticated user ID (injected by require_permission dependency)\n    service: OrgConversationService instance\n\nReturns:\n    OrgConversationPage: Paginated list of conversations with total count\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks VIEW_ORG_CONVERSATIONS permission\n    HTTPException: 500 if retrieval fails",
         "operationId": "ListOrgConversationsApiOrganizationsOrgIdConversationsGet",
         "parameters": [
           {
@@ -11321,11 +11466,11 @@
           {
             "name": "sort_by",
             "in": "query",
-            "description": "Options: created_at, updated_at, llm_model, accumulated_cost, title",
+            "description": "Options: created_at, updated_at, llm_model, accumulated_cost, title, user_email, total_tokens, duration, agent, trigger",
             "schema": {
               "title": "Field to sort by",
               "type": "string",
-              "description": "Options: created_at, updated_at, llm_model, accumulated_cost, title",
+              "description": "Options: created_at, updated_at, llm_model, accumulated_cost, title, user_email, total_tokens, duration, agent, trigger",
               "default": "updated_at"
             }
           },
@@ -12194,7 +12339,7 @@
           "Org Secrets"
         ],
         "summary": "Replace Org Secret Value",
-        "description": "Replace the value if its version still matches, without deleting the row.\n\nRetry with identical fields after a lost response. The latest matching\nreceipt returns the same revision; stale or inconsistent retries return\n409 with no write. After a later replacement, reconcile rather than retrying\nan old operation with the newly read version. Running conversations can\nretain earlier snapshots; this is not a live-refresh or revocation API.",
+        "description": "Replace the value if its version still matches, without deleting the row.\n\nRetry with identical fields after a lost response. The latest matching\nreceipt returns the same revision; stale or inconsistent retries return\n409 with no write. After a later replacement, reconcile rather than retrying\nan old operation with the newly read version. Running conversations can\nretain earlier snapshots; this is not a live-refresh or revocation API.\n\nWith \u0060\u0060proxy_hosts\u0060\u0060 the secret is delivered through the secret proxy to\nthose hosts from this write on, which needs the organization to be\neligible for the beta. It is the only way to add an approved host: the\ndelivery endpoint takes no value and can only remove one.",
         "operationId": "ReplaceOrgSecretValueApiOrganizationsOrgIdSecretsSecretNameValuePut",
         "parameters": [
           {
@@ -12490,6 +12635,162 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/secrets/{secretName}/delivery": {
+      "put": {
+        "tags": [
+          "Org Secrets"
+        ],
+        "summary": "Update Org Secret Delivery",
+        "description": "Change an org-shared secret\u0027s delivery and approved hosts.\n\nThe value is never modified. Admin/Owner only. A proxy secret is never\nturned into a direct one (409). Setting up proxy delivery or changing the\napproved hosts needs this organization to be eligible for the beta;\nre-sending the stored hosts does not. Approved hosts of a proxy secret can\nbe removed here but not added (409): a new host is stored only together\nwith the value, through the value endpoint.",
+        "operationId": "UpdateOrgSecretDeliveryApiOrganizationsOrgIdSecretsSecretNameDeliveryPut",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "secretName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Secret Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgSecretDelivery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/audit-events": {
+      "get": {
+        "tags": [
+          "Audit Log"
+        ],
+        "summary": "List Audit Events",
+        "description": "List the organization\u0027s audit events, newest first. Admin/Owner only.",
+        "operationId": "ListAuditEventsApiOrganizationsOrgIdAuditEventsGet",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page_id",
+            "in": "query",
+            "schema": {
+              "title": "The next_page_id of the previous page",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "title": "The max number of results in the page",
+              "maximum": 100,
+              "exclusiveMinimum": 0,
+              "type": "integer",
+              "default": 50
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditEventPage"
                 }
               }
             }
@@ -13767,6 +14068,221 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/service-accounts/{saId}/git-connection": {
+      "get": {
+        "tags": [
+          "Service Accounts"
+        ],
+        "summary": "Get Service Account Git Connection",
+        "operationId": "GetServiceAccountGitConnectionApiOrganizationsOrgIdServiceAccountsSaIdGitConnectionGet",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "saId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Sa Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseGetServiceAccountGitConnectionApiOrganizationsOrgIdServiceAccountsSaIdGitConnectionGet"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Service Accounts"
+        ],
+        "summary": "Put Service Account Git Connection",
+        "operationId": "PutServiceAccountGitConnectionApiOrganizationsOrgIdServiceAccountsSaIdGitConnectionPut",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "saId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Sa Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutServiceAccountGitConnectionApiOrganizationsOrgIdServiceAccountsSaIdGitConnectionPutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountGitConnectionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Service Accounts"
+        ],
+        "summary": "Delete Service Account Git Connection",
+        "operationId": "DeleteServiceAccountGitConnectionApiOrganizationsOrgIdServiceAccountsSaIdGitConnectionDelete",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "saId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Sa Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
           },
           "422": {
             "description": "Validation Error",
@@ -16348,6 +16864,292 @@
         ]
       }
     },
+    "/api/admin/proxy-allowlist": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List Allowlist Entries",
+        "operationId": "ListAllowlistEntriesApiAdminProxyAllowlistGet",
+        "parameters": [
+          {
+            "name": "page_id",
+            "in": "query",
+            "schema": {
+              "title": "Optional offset (as a string) from a previous page",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "title": "The max number of results in the page",
+              "maximum": 100,
+              "exclusiveMinimum": 0,
+              "type": "integer",
+              "default": 20
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "title": "Filter by partial, case-insensitive match",
+              "maxLength": 255,
+              "minLength": 1,
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "description": "Only rows for this purpose.",
+            "schema": {
+              "title": "Purpose",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Only rows for this purpose."
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllowlistEntryListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create Allowlist Entry",
+        "operationId": "CreateAllowlistEntryApiAdminProxyAllowlistPost",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AllowlistEntryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllowlistEntryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllowlistEntryResponse"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/proxy-allowlist/{entryId}": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Update Allowlist Entry",
+        "operationId": "UpdateAllowlistEntryApiAdminProxyAllowlistEntryIdPut",
+        "parameters": [
+          {
+            "name": "entryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Entry Id",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AllowlistEntryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllowlistEntryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Delete Allowlist Entry",
+        "operationId": "DeleteAllowlistEntryApiAdminProxyAllowlistEntryIdDelete",
+        "parameters": [
+          {
+            "name": "entryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Entry Id",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/admin/warm-runtimes": {
       "get": {
         "tags": [
@@ -18503,7 +19305,7 @@
           "Agent Profiles"
         ],
         "summary": "Save Agent Profile",
-        "description": "Create or update an agent profile under \u0060\u0060name\u0060\u0060 (path name is authoritative).\n\nServer-managed id/revision: overwrite keeps the namesake\u0027s id and bumps\nrevision; create mints a fresh id (\u0060\u0060save_profile_preserving_identity\u0060\u0060).\nReturns 422 on invalid payloads (secret-safe detail) and, for \u0060\u0060scope=org\u0060\u0060,\non a profile that breaks the org-scope constraints (ACP kind, MCP server\nreferences, secrets that are not org-shared). 409 when creating a new\nprofile would exceed \u0060\u0060MAX_AGENT_PROFILES\u0060\u0060 (per collection) or when the\nother side already owns \u0060\u0060name\u0060\u0060 (the org collection for a personal save; a\nmember\u0027s personal collection for an org save). 422 when \u0060\u0060sandbox.spec_id\u0060\u0060\nnames a sandbox spec this deployment does not offer.",
+        "description": "Create or update an agent profile under \u0060\u0060name\u0060\u0060 (path name is authoritative).\n\nServer-managed id/revision: overwrite keeps the namesake\u0027s id and bumps\nrevision; create mints a fresh id (\u0060\u0060save_profile_preserving_identity\u0060\u0060).\nReturns 422 on invalid payloads (secret-safe detail) and, for \u0060\u0060scope=org\u0060\u0060,\non a profile that breaks the org-scope constraints (ACP kind, MCP server\nreferences, secrets that are not org-shared). 409 when creating a new\nprofile would exceed \u0060\u0060MAX_AGENT_PROFILES\u0060\u0060 (per collection) or when the\nother side already owns \u0060\u0060name\u0060\u0060 (the org collection for a personal save; a\nmember\u0027s personal collection for an org save). 422 when \u0060\u0060sandbox.spec_id\u0060\u0060\nnames a sandbox spec this deployment does not offer, or when\n\u0060\u0060sandbox_grouping_strategy\u0060\u0060 is not a \u0060\u0060SandboxGroupingStrategy\u0060\u0060 value.",
         "operationId": "SaveAgentProfileApiAgentProfilesNamePost",
         "parameters": [
           {
@@ -21588,6 +22390,15 @@
           "sandbox": {
             "$ref": "#/components/schemas/AcpAgentProfileSandbox"
           },
+          "sandbox_grouping_strategy": {
+            "title": "Sandbox Grouping Strategy",
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "How the host places a new conversation among the user\u0027s running sandboxes: in a new sandbox or in an existing one. The values are the host\u0027s own. null = the host\u0027s default strategy."
+          },
           "acp_server": {
             "$ref": "#/components/schemas/AcpAgentProfileAcpServer"
           },
@@ -23048,6 +23859,13 @@
               "string"
             ]
           },
+          "dangling_llm_profile_refs": {
+            "title": "Dangling Llm Profile Refs",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "llm_profile_resolved": {
             "title": "Llm Profile Resolved",
             "type": "boolean",
@@ -23336,6 +24154,172 @@
           }
         },
         "description": "Usage data for a single agent."
+      },
+      "AllowlistEntryListResponse": {
+        "title": "AllowlistEntryListResponse",
+        "required": [
+          "total",
+          "current_page",
+          "per_page",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "current_page": {
+            "title": "Current Page",
+            "type": "integer"
+          },
+          "per_page": {
+            "title": "Per Page",
+            "type": "integer"
+          },
+          "items": {
+            "title": "Items",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AllowlistEntryResponse"
+            }
+          }
+        }
+      },
+      "AllowlistEntryRequest": {
+        "title": "AllowlistEntryRequest",
+        "required": [
+          "purpose",
+          "host_pattern"
+        ],
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "title": "Purpose",
+            "type": "string",
+            "description": "The proxying feature the row applies to; one of mcp. A host approved for one purpose is not approved for another."
+          },
+          "scheme": {
+            "title": "Scheme",
+            "type": "string",
+            "description": "\u0060http\u0060 or \u0060https\u0060.",
+            "default": "https"
+          },
+          "host_pattern": {
+            "title": "Host Pattern",
+            "type": "string",
+            "description": "An exact host, or \u0060*.suffix\u0060 for exactly one label under a domain the vendor fully controls (\u0060*.mcp.example.com\u0060). Never a shared platform such as \u0060*.github.io\u0060."
+          },
+          "port": {
+            "title": "Port",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Defaults to 443 for https and 80 for http."
+          },
+          "path_prefix": {
+            "title": "Path Prefix",
+            "type": "string",
+            "description": "The URL path must equal this or continue it at a \u0060/\u0060.",
+            "default": "/"
+          },
+          "description": {
+            "title": "Description",
+            "maxLength": 500,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "description": "The editable fields of a row. \u0060\u0060PUT\u0060\u0060 replaces all of them."
+      },
+      "AllowlistEntryResponse": {
+        "title": "AllowlistEntryResponse",
+        "required": [
+          "id",
+          "purpose",
+          "scheme",
+          "host_pattern",
+          "port",
+          "path_prefix",
+          "description",
+          "enabled",
+          "created_by",
+          "updated_by",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "purpose": {
+            "title": "Purpose",
+            "type": "string"
+          },
+          "scheme": {
+            "title": "Scheme",
+            "type": "string"
+          },
+          "host_pattern": {
+            "title": "Host Pattern",
+            "type": "string"
+          },
+          "port": {
+            "title": "Port",
+            "type": "integer"
+          },
+          "path_prefix": {
+            "title": "Path Prefix",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "created_by": {
+            "title": "Created By",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "updated_by": {
+            "title": "Updated By",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string",
+            "format": "date-time"
+          }
+        }
       },
       "AnalyticsEventResponse": {
         "title": "AnalyticsEventResponse",
@@ -23801,6 +24785,15 @@
               "$ref": "#/components/schemas/EventCallbackProcessorInput"
             }
           },
+          "max_budget_per_run": {
+            "title": "Max Budget Per Run",
+            "exclusiveMinimum": 0.0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Hard cost ceiling in USD for this conversation, forwarded to the agent-server\u0027s start request. The agent-server checks the conversation\u0027s accumulated LLM cost after each agent step, so a step can overshoot it; when it is reached the run stops with a \u0060MaxBudgetReached\u0060 error. Accumulated cost does not reset between runs. Omit or null for no cap. Only supported for OpenHands agents: an ACP agent launch with a cap is refused, and so is a launch in a sandbox whose agent-server predates the field (openhands-sdk \u003C1.59.0)."
+          },
           "llm_model": {
             "title": "Llm Model",
             "type": [
@@ -23896,6 +24889,18 @@
               "string"
             ],
             "format": "uuid"
+          },
+          "source_conversation_id": {
+            "title": "Source Conversation Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Start a new top-level conversation in the sandbox of this existing conversation, with its repositories and none of its chat history. Requires sandbox_workspace. Cannot be combined with sandbox_spec_id or parent_conversation_id.",
+            "format": "uuid"
+          },
+          "sandbox_workspace": {
+            "$ref": "#/components/schemas/AppConversationStartRequestInputSandboxWorkspace"
           },
           "agent_type": {
             "description": "Agent type for conversation.",
@@ -24030,6 +25035,15 @@
               "$ref": "#/components/schemas/EventCallbackProcessorOutput"
             }
           },
+          "max_budget_per_run": {
+            "title": "Max Budget Per Run",
+            "exclusiveMinimum": 0.0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Hard cost ceiling in USD for this conversation, forwarded to the agent-server\u0027s start request. The agent-server checks the conversation\u0027s accumulated LLM cost after each agent step, so a step can overshoot it; when it is reached the run stops with a \u0060MaxBudgetReached\u0060 error. Accumulated cost does not reset between runs. Omit or null for no cap. Only supported for OpenHands agents: an ACP agent launch with a cap is refused, and so is a launch in a sandbox whose agent-server predates the field (openhands-sdk \u003C1.59.0)."
+          },
           "llm_model": {
             "title": "Llm Model",
             "type": [
@@ -24124,6 +25138,17 @@
               "null",
               "string"
             ]
+          },
+          "source_conversation_id": {
+            "title": "Source Conversation Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Start a new top-level conversation in the sandbox of this existing conversation, with its repositories and none of its chat history. Requires sandbox_workspace. Cannot be combined with sandbox_spec_id or parent_conversation_id."
+          },
+          "sandbox_workspace": {
+            "$ref": "#/components/schemas/AppConversationStartRequestInputSandboxWorkspace"
           },
           "agent_type": {
             "description": "Agent type for conversation.",
@@ -24540,6 +25565,160 @@
           }
         },
         "description": "One answer the user can pick."
+      },
+      "AuditEventItem": {
+        "title": "AuditEventItem",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "action",
+          "category",
+          "outcome",
+          "actor_type",
+          "actor_user_id",
+          "actor_email",
+          "actor_role",
+          "auth_method",
+          "target_type",
+          "target_id",
+          "target_name",
+          "changes",
+          "metadata",
+          "ip",
+          "user_agent",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "title": "Event Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurred_at": {
+            "title": "Occurred At",
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "actor_type": {
+            "title": "Actor Type",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "title": "Actor User Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "actor_email": {
+            "title": "Actor Email",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "actor_role": {
+            "title": "Actor Role",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "auth_method": {
+            "title": "Auth Method",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target_type": {
+            "title": "Target Type",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target_name": {
+            "title": "Target Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "changes": {
+            "title": "Changes",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEventItemChangesItemProperty"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/AuditEventItemMetadataProperty"
+          },
+          "ip": {
+            "title": "Ip",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "user_agent": {
+            "title": "User Agent",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        }
+      },
+      "AuditEventPage": {
+        "title": "AuditEventPage",
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "title": "Items",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEventItem"
+            }
+          },
+          "next_page_id": {
+            "title": "Next Page Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "One page of an organization\u0027s audit events, newest first."
       },
       "AuthProviderDetailsInput": {
         "x-client-original-discriminator": {
@@ -27193,6 +28372,18 @@
             "type": "boolean",
             "default": false
           },
+          "delivery": {
+            "description": "How a custom secret reaches a sandbox.\n\n\u0060\u0060DIRECT\u0060\u0060: the value is delivered to the sandbox. \u0060\u0060PROXY\u0060\u0060: the sandbox\ngets a placeholder, and the secret proxy swaps it for the value on requests\nto the secret\u0027s approved hosts.",
+            "default": "direct",
+            "$ref": "#/components/schemas/SecretDelivery"
+          },
+          "proxy_hosts": {
+            "title": "Proxy Hosts",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "value": {
             "title": "Value",
             "type": "string",
@@ -27213,7 +28404,7 @@
             "title": "Items",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/CustomSecretWithoutValue"
+              "$ref": "#/components/schemas/CustomSecretPageItemsItem"
             }
           },
           "next_page_id": {
@@ -27249,7 +28440,7 @@
           ]
         }
       },
-      "CustomSecretWithoutValue": {
+      "CustomSecretWithoutValueInput": {
         "title": "CustomSecretWithoutValue",
         "required": [
           "name"
@@ -27276,6 +28467,18 @@
             "title": "System Managed",
             "type": "boolean",
             "default": false
+          },
+          "delivery": {
+            "description": "How a custom secret reaches a sandbox.\n\n\u0060\u0060DIRECT\u0060\u0060: the value is delivered to the sandbox. \u0060\u0060PROXY\u0060\u0060: the sandbox\ngets a placeholder, and the secret proxy swaps it for the value on requests\nto the secret\u0027s approved hosts.",
+            "default": "direct",
+            "$ref": "#/components/schemas/SecretDelivery"
+          },
+          "proxy_hosts": {
+            "title": "Proxy Hosts",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "description": "Custom secret model without value (for listing secrets)."
@@ -28545,7 +29748,7 @@
             "$ref": "#/components/schemas/ConversationSettings"
           },
           "sandbox_grouping_strategy": {
-            "$ref": "#/components/schemas/GetSettingsModelSandboxGroupingStrategy"
+            "$ref": "#/components/schemas/GetSettingsModelActiveAgentProfileSandboxGroupingStrategy"
           },
           "default_sandbox_spec_id": {
             "title": "Default Sandbox Spec Id",
@@ -28591,6 +29794,9 @@
               "string"
             ]
           },
+          "active_agent_profile_sandbox_grouping_strategy": {
+            "$ref": "#/components/schemas/GetSettingsModelActiveAgentProfileSandboxGroupingStrategy"
+          },
           "org_user_managed_mcp_server_names": {
             "title": "Org User Managed Mcp Server Names",
             "type": [
@@ -28600,6 +29806,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "org_verification_requirement": {
+            "$ref": "#/components/schemas/GetSettingsModelOrgVerificationRequirement"
           },
           "registered_marketplaces": {
             "title": "Registered Marketplaces",
@@ -32219,11 +33428,23 @@
           "sandbox": {
             "$ref": "#/components/schemas/AcpAgentProfileSandbox"
           },
+          "sandbox_grouping_strategy": {
+            "title": "Sandbox Grouping Strategy",
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "How the host places a new conversation among the user\u0027s running sandboxes: in a new sandbox or in an existing one. The values are the host\u0027s own. null = the host\u0027s default strategy."
+          },
           "llm_profile_ref": {
             "title": "Llm Profile Ref",
             "minLength": 1,
             "type": "string",
-            "description": "Name of the saved LLM profile to resolve for this agent. The profile itself stores no LLM credential \u2014 it lives on the referenced LLM profile."
+            "description": "Name of the saved LLM profile to use as this agent\u0027s default route. The profile itself stores no LLM credential \u2014 it lives on the referenced LLM profile."
+          },
+          "available_llm_profile_refs": {
+            "$ref": "#/components/schemas/OpenHandsAgentProfileAvailableLlmProfileRefs"
           },
           "agent": {
             "title": "Agent",
@@ -33370,6 +34591,11 @@
               "null",
               "string"
             ]
+          },
+          "require_verification_confirmation": {
+            "title": "Require Verification Confirmation",
+            "type": "boolean",
+            "default": false
           }
         },
         "description": "Response model for organization default settings."
@@ -33933,7 +35159,10 @@
           },
           "contact_email": {
             "title": "Contact Email",
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "conversation_expiration": {
             "title": "Conversation Expiration",
@@ -34205,9 +35434,43 @@
               "null",
               "string"
             ]
+          },
+          "delivery": {
+            "description": "How a custom secret reaches a sandbox.\n\n\u0060\u0060DIRECT\u0060\u0060: the value is delivered to the sandbox. \u0060\u0060PROXY\u0060\u0060: the sandbox\ngets a placeholder, and the secret proxy swaps it for the value on requests\nto the secret\u0027s approved hosts.",
+            "default": "direct",
+            "$ref": "#/components/schemas/SecretDelivery"
+          },
+          "proxy_hosts": {
+            "title": "Proxy Hosts",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "description": "Request body for creating an org-shared secret."
+      },
+      "OrgSecretDelivery": {
+        "title": "OrgSecretDelivery",
+        "required": [
+          "delivery"
+        ],
+        "type": "object",
+        "properties": {
+          "delivery": {
+            "description": "How a custom secret reaches a sandbox.\n\n\u0060\u0060DIRECT\u0060\u0060: the value is delivered to the sandbox. \u0060\u0060PROXY\u0060\u0060: the sandbox\ngets a placeholder, and the secret proxy swaps it for the value on requests\nto the secret\u0027s approved hosts.",
+            "$ref": "#/components/schemas/SecretDelivery"
+          },
+          "proxy_hosts": {
+            "title": "Proxy Hosts",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request body for changing how an org-shared secret reaches sandboxes."
       },
       "OrgSecretUpdate": {
         "title": "OrgSecretUpdate",
@@ -34255,6 +35518,16 @@
             "title": "Request Id",
             "type": "string",
             "format": "uuid"
+          },
+          "proxy_hosts": {
+            "title": "Proxy Hosts",
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
           }
         },
         "additionalProperties": false,
@@ -34409,6 +35682,13 @@
           },
           "conversation_settings_diff": {
             "$ref": "#/components/schemas/OrgUpdateConversationSettingsDiffProperty"
+          },
+          "require_verification_confirmation": {
+            "title": "Require Verification Confirmation",
+            "type": [
+              "null",
+              "boolean"
+            ]
           }
         },
         "description": "Request model for updating an organization.\n\n\u0060\u0060agent_settings_diff\u0060\u0060 and \u0060\u0060conversation_settings_diff\u0060\u0060 are sparse diffs\nthat are deep-merged into the org row and then validated as full settings\nbefore persistence."
@@ -35075,6 +36355,11 @@
               "null",
               "string"
             ]
+          },
+          "managed": {
+            "title": "Managed",
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -35782,7 +37067,7 @@
             "$ref": "#/components/schemas/ConversationSettings"
           },
           "sandbox_grouping_strategy": {
-            "$ref": "#/components/schemas/GetSettingsModelSandboxGroupingStrategy"
+            "$ref": "#/components/schemas/GetSettingsModelActiveAgentProfileSandboxGroupingStrategy"
           },
           "default_sandbox_spec_id": {
             "title": "Default Sandbox Spec Id",
@@ -35828,6 +37113,9 @@
               "string"
             ]
           },
+          "active_agent_profile_sandbox_grouping_strategy": {
+            "$ref": "#/components/schemas/GetSettingsModelActiveAgentProfileSandboxGroupingStrategy"
+          },
           "org_user_managed_mcp_server_names": {
             "title": "Org User Managed Mcp Server Names",
             "type": [
@@ -35837,6 +37125,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "org_verification_requirement": {
+            "$ref": "#/components/schemas/GetSettingsModelOrgVerificationRequirement"
           },
           "registered_marketplaces": {
             "title": "Registered Marketplaces",
@@ -36242,6 +37533,52 @@
           ]
         }
       },
+      "SandboxWorkspace": {
+        "title": "SandboxWorkspace",
+        "enum": [
+          "new",
+          "same"
+        ],
+        "type": "string",
+        "description": "Where a conversation started from another one keeps its files.",
+        "x-ms-enum": {
+          "name": "SandboxWorkspace",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "new",
+              "name": "NewValue"
+            },
+            {
+              "value": "same",
+              "name": "Same"
+            }
+          ]
+        }
+      },
+      "SecretDelivery": {
+        "title": "SecretDelivery",
+        "enum": [
+          "direct",
+          "proxy"
+        ],
+        "type": "string",
+        "description": "How a custom secret reaches a sandbox.\n\n\u0060\u0060DIRECT\u0060\u0060: the value is delivered to the sandbox. \u0060\u0060PROXY\u0060\u0060: the sandbox\ngets a placeholder, and the secret proxy swaps it for the value on requests\nto the secret\u0027s approved hosts.",
+        "x-ms-enum": {
+          "name": "SecretDelivery",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "direct",
+              "name": "Direct"
+            },
+            {
+              "value": "proxy",
+              "name": "Proxy"
+            }
+          ]
+        }
+      },
       "SecretLookupReference": {
         "title": "SecretLookupReference",
         "required": [
@@ -36382,6 +37719,18 @@
           }
         },
         "description": "Response listing available secret names (no raw values)."
+      },
+      "SecretProxyAvailability": {
+        "title": "SecretProxyAvailability",
+        "type": "object",
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "description": "Whether the caller\u0027s current organization may use proxy delivery."
       },
       "SecretRegistry": {
         "title": "SecretRegistry",
@@ -36567,6 +37916,39 @@
           }
         },
         "description": "Request model for creating a service account."
+      },
+      "ServiceAccountGitConnectionResponse": {
+        "title": "ServiceAccountGitConnectionResponse",
+        "required": [
+          "provider"
+        ],
+        "type": "object",
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/ProviderType"
+          },
+          "host": {
+            "title": "Host",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "github_app_id": {
+            "title": "Github App Id",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "github_installation_id": {
+            "title": "Github Installation Id",
+            "type": [
+              "null",
+              "integer"
+            ]
+          }
+        }
       },
       "ServiceAccountPage": {
         "title": "ServiceAccountPage",
@@ -36832,6 +38214,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "tags": {
+            "$ref": "#/components/schemas/SharedConversationTagsProperty"
           },
           "created_at": {
             "title": "Created At",
@@ -39913,6 +41298,21 @@
             "title": "Enable Org Sandbox Specs",
             "type": "boolean",
             "default": false
+          },
+          "enable_secret_proxy": {
+            "title": "Enable Secret Proxy",
+            "type": "boolean",
+            "default": false
+          },
+          "secret_proxy_transport_configured": {
+            "title": "Secret Proxy Transport Configured",
+            "type": "boolean",
+            "default": false
+          },
+          "enable_audit_log": {
+            "title": "Enable Audit Log",
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -41562,6 +42962,17 @@
           }
         ]
       },
+      "AppConversationStartRequestInputSandboxWorkspace": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SandboxWorkspace"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Where a conversation started with source_conversation_id keeps its files. \u0027new\u0027 gives it a folder of its own, so its repositories are checked out separately. \u0027same\u0027 starts it in the folder of the source conversation and leaves that checkout, its branch and its uncommitted changes as they are."
+      },
       "AppConversationStartTaskTitleGeneration": {
         "title": "ConversationTitleGeneration",
         "required": [
@@ -42225,7 +43636,7 @@
         ],
         "description": "Path to directory containing profiles. If not specified, defaults to \u0060.openhands/profiles\u0060."
       },
-      "GetSettingsModelSandboxGroupingStrategy": {
+      "GetSettingsModelActiveAgentProfileSandboxGroupingStrategy": {
         "anyOf": [
           {
             "$ref": "#/components/schemas/SandboxGroupingStrategy"
@@ -42234,6 +43645,38 @@
             "type": "null"
           }
         ]
+      },
+      "GetSettingsModelOrgVerificationRequirement": {
+        "title": "OrgVerificationRequirement",
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "confirmation_mode": {
+            "title": "Confirmation Mode",
+            "type": "boolean",
+            "default": true
+          },
+          "security_analyzer": {
+            "title": "Security Analyzer",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "The floor an org\u0027s *Require confirmation* sets, as surfaced to clients.\n\nCarries the org\u0027s own values (confirmation is always on while the\nrequirement is). Launch and display only: never persisted from a\n\u0060\u0060Settings\u0060\u0060 instance.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/OrgVerificationRequirement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
       },
       "GetSettingsModelProviderTokensSet": {
         "propertyNames": {
@@ -43810,6 +45253,18 @@
           "description": "Accumulated token usage across all calls"
         }
       },
+      "OpenHandsAgentProfileAvailableLlmProfileRefs": {
+        "title": "Available Llm Profile Refs",
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "LLM profiles this agent may use. A list scopes the agent to those saved profiles; \u0027all\u0027 exposes every saved LLM profile at launch; null preserves legacy single-LLM behavior. When more than one route is available, launch materializes a RouterLLM with \u0060llm_profile_ref\u0060 selected as the default route."
+      },
       "OpenHandsAgentProfileCondenser": {
         "title": "Condenser",
         "oneOf": [
@@ -44998,6 +46453,104 @@
           }
         ]
       },
+      "ResponseGetServiceAccountGitConnectionApiOrganizationsOrgIdServiceAccountsSaIdGitConnectionGet": {
+        "title": "Response Get Service Account Git Connection Api Organizations  Org Id  Service Accounts  Sa Id  Git Connection Get",
+        "required": [
+          "provider"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/ProviderType"
+          },
+          "host": {
+            "title": "Host",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "github_app_id": {
+            "title": "Github App Id",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "github_installation_id": {
+            "title": "Github Installation Id",
+            "type": [
+              "null",
+              "integer"
+            ]
+          }
+        },
+        "x-client-original-nullable-union": {
+          "title": "Response Get Service Account Git Connection Api Organizations  Org Id  Service Accounts  Sa Id  Git Connection Get",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ServiceAccountGitConnectionResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "PutServiceAccountGitConnectionApiOrganizationsOrgIdServiceAccountsSaIdGitConnectionPutRequest": {
+        "title": "Body",
+        "x-client-original-discriminator": {
+          "propertyName": "provider",
+          "mapping": {
+            "github": "#/components/schemas/GitHubAppServiceAccountGitConnection",
+            "bitbucket_data_center": "#/components/schemas/BitbucketDataCenterServiceAccountGitConnection"
+          }
+        },
+        "discriminator": {
+          "propertyName": "provider",
+          "mapping": {
+            "github": "#/components/schemas/TaggedGithubVariant6DD8AABB73DDF813",
+            "bitbucket_data_center": "#/components/schemas/TaggedBitbucketDataCenterVariantA8BC4C532393BC6E"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "title": "Body",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/GitHubAppServiceAccountGitConnection"
+            },
+            {
+              "$ref": "#/components/schemas/BitbucketDataCenterServiceAccountGitConnection"
+            }
+          ],
+          "x-client-original-discriminator": {
+            "propertyName": "provider",
+            "mapping": {
+              "github": "#/components/schemas/GitHubAppServiceAccountGitConnection",
+              "bitbucket_data_center": "#/components/schemas/BitbucketDataCenterServiceAccountGitConnection"
+            }
+          },
+          "discriminator": {
+            "propertyName": "provider",
+            "mapping": {
+              "github": "#/components/schemas/GitHubAppServiceAccountGitConnection",
+              "bitbucket_data_center": "#/components/schemas/BitbucketDataCenterServiceAccountGitConnection"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider"
+        ]
+      },
       "ResendEmailVerificationApiEmailResendPutRequest": {
         "title": "Body",
         "type": [
@@ -45190,6 +46743,7 @@
       },
       "GetMarketplaceSkillsApiV1SkillsMarketplaceSkillsPostRequestRequestBody": {
         "title": "Marketplaces",
+        "maxItems": 25,
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/OpenhandsAppServerSettingsSettingsModelsMarketplaceRegistration"
@@ -45201,6 +46755,14 @@
         "items": {}
       },
       "GetSecretApiV1WebhooksSecretsGet200ResponseSchema": {},
+      "ResponseGetAckedThroughApiV1WebhooksTrajectoriesConversationIdCaptureIdGetSchema": {
+        "title": "Response Get Acked Through Api V1 Webhooks Trajectories  Conversation Id   Capture Id  Get",
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "PostRowsApiV1WebhooksTrajectoriesConversationIdCaptureIdPost200ResponseSchema": {},
       "AliveAliveGet200ResponseSchema": {},
       "ResponseHealthHealthGetSchema": {
         "title": "Response Health Health Get",
@@ -45963,6 +47525,9 @@
               "type": "string"
             }
           },
+          "tags": {
+            "$ref": "#/components/schemas/SharedConversationTagsProperty"
+          },
           "created_at": {
             "title": "Created At",
             "type": "string",
@@ -46206,6 +47771,13 @@
           "null",
           "object"
         ]
+      },
+      "AuditEventItemChangesItemProperty": {
+        "type": "object"
+      },
+      "AuditEventItemMetadataProperty": {
+        "title": "Metadata",
+        "type": "object"
       },
       "AzureDevOpsV1CallbackProcessorInputAzureDevopsViewDataProperty": {
         "title": "Azure Devops View Data",
@@ -46471,6 +48043,9 @@
           "object"
         ],
         "description": "Optional metadata about the critic evaluation. Can include event_ids and categorized_features for visualization."
+      },
+      "CustomSecretPageItemsItem": {
+        "type": "object"
       },
       "DelegateActionTasksProperty": {
         "title": "Tasks",
@@ -47057,6 +48632,16 @@
           "$ref": "#/components/schemas/SecurityAnalysisEventDetailsPropertyAdditionalProperties"
         },
         "description": "Optional analyzer-specific detail per action, keyed by ActionEvent id (for example probabilities, confidence, or a rationale)."
+      },
+      "SharedConversationTagsProperty": {
+        "title": "Tags",
+        "type": [
+          "null",
+          "object"
+        ],
+        "additionalProperties": {
+          "type": "string"
+        }
       },
       "SkillInputMcpToolsProperty": {
         "title": "Mcp Tools",
@@ -48094,6 +49679,24 @@
             {
               "value": "BitbucketDCV1CallbackProcessor",
               "name": "BitbucketDcv1CallbackProcessor"
+            }
+          ]
+        }
+      },
+      "BitbucketDataCenterProvider": {
+        "title": "Provider",
+        "enum": [
+          "bitbucket_data_center"
+        ],
+        "type": "string",
+        "x-client-original-const": "bitbucket_data_center",
+        "x-ms-enum": {
+          "name": "BitbucketDataCenterProvider",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bitbucket_data_center",
+              "name": "BitbucketDataCenter"
             }
           ]
         }
@@ -49319,6 +50922,24 @@
             "type": "null"
           }
         ]
+      },
+      "GithubProvider": {
+        "title": "Provider",
+        "enum": [
+          "github"
+        ],
+        "type": "string",
+        "x-client-original-const": "github",
+        "x-ms-enum": {
+          "name": "GithubProvider",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "github",
+              "name": "Github"
+            }
+          ]
+        }
       },
       "GitProviderCheckResultStatus": {
         "title": "Status",
@@ -53500,6 +55121,23 @@
           ]
         }
       },
+      "OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1AnyOf2": {
+        "enum": [
+          "all"
+        ],
+        "type": "string",
+        "x-client-original-const": "all",
+        "x-ms-enum": {
+          "name": "OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1AnyOf2",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            }
+          ]
+        }
+      },
       "StdioMcpServerTypeAnyOf1": {
         "enum": [
           "stdio"
@@ -54210,6 +55848,20 @@
             "oauth2": "#/components/schemas/McpoAuthAuthCredentialOutput"
           }
         }
+      },
+      "OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1": {
+        "minLength": 1,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/schemas/OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1AnyOf2"
+          }
+        ]
       },
       "SkillInputTriggerAnyOf1": {
         "x-client-original-discriminator": {
@@ -56813,8 +58465,12 @@
                 "type": "integer",
                 "default": 60
               },
-              "legacy_keycloak_type": {
-                "$ref": "#/components/schemas/AdditionalRepositoryGitProvider"
+              "legacy_keycloak_git_provider_id": {
+                "title": "Legacy Keycloak Git Provider Id",
+                "type": [
+                  "null",
+                  "integer"
+                ]
               },
               "named_secret": {
                 "title": "Named Secret",
@@ -57040,8 +58696,12 @@
                 "type": "integer",
                 "default": 60
               },
-              "legacy_keycloak_type": {
-                "$ref": "#/components/schemas/AdditionalRepositoryGitProvider"
+              "legacy_keycloak_git_provider_id": {
+                "title": "Legacy Keycloak Git Provider Id",
+                "type": [
+                  "null",
+                  "integer"
+                ]
               },
               "named_secret": {
                 "title": "Named Secret",
@@ -58717,6 +60377,14 @@
                 "type": "string",
                 "description": "The error message from the scaffold"
               },
+              "action_id": {
+                "title": "Action Id",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "The action id that this error is responding to, when known"
+              },
               "classification": {
                 "$ref": "#/components/schemas/AgentErrorEventClassification"
               },
@@ -58733,6 +60401,12 @@
                   "$ref": "#/components/schemas/ToolValidationError"
                 },
                 "description": "Validation locations and codes for detecting repeated failures."
+              },
+              "cancelled": {
+                "title": "Cancelled",
+                "type": "boolean",
+                "description": "Whether the SDK synthesized this result for a tool interruption.",
+                "default": false
               },
               "kind": {
                 "$ref": "#/components/schemas/AgentErrorEventKind"
@@ -65376,6 +67050,81 @@
           }
         ]
       },
+      "TaggedGithubVariant6DD8AABB73DDF813": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PutServiceAccountGitConnectionApiOrganizationsOrgIdServiceAccountsSaIdGitConnectionPutRequest"
+          },
+          {
+            "title": "GitHubAppServiceAccountGitConnection",
+            "required": [
+              "provider",
+              "app_id",
+              "installation_id",
+              "private_key"
+            ],
+            "type": "object",
+            "properties": {
+              "provider": {
+                "$ref": "#/components/schemas/GithubProvider"
+              },
+              "app_id": {
+                "title": "App Id",
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              "installation_id": {
+                "title": "Installation Id",
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              "private_key": {
+                "title": "Private Key",
+                "maxLength": 16384,
+                "minLength": 1,
+                "type": "string",
+                "writeOnly": true,
+                "x-client-original-format": "password"
+              }
+            }
+          }
+        ]
+      },
+      "TaggedBitbucketDataCenterVariantA8BC4C532393BC6E": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PutServiceAccountGitConnectionApiOrganizationsOrgIdServiceAccountsSaIdGitConnectionPutRequest"
+          },
+          {
+            "title": "BitbucketDataCenterServiceAccountGitConnection",
+            "required": [
+              "provider",
+              "host",
+              "token"
+            ],
+            "type": "object",
+            "properties": {
+              "provider": {
+                "$ref": "#/components/schemas/BitbucketDataCenterProvider"
+              },
+              "host": {
+                "title": "Host",
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": "string"
+              },
+              "token": {
+                "title": "Token",
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string",
+                "writeOnly": true,
+                "x-client-original-format": "password"
+              }
+            }
+          }
+        ]
+      },
       "TrackFrontendEventApiAnalyticsEventsPostRequestCreatePrButtonClickedEvent": {
         "allOf": [
           {
@@ -66694,6 +68443,14 @@
           "type": "string",
           "description": "The error message from the scaffold"
         },
+        "action_id": {
+          "title": "Action Id",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The action id that this error is responding to, when known"
+        },
         "classification": {
           "$ref": "#/components/schemas/AgentErrorEventClassification"
         },
@@ -66710,6 +68467,12 @@
             "$ref": "#/components/schemas/ToolValidationError"
           },
           "description": "Validation locations and codes for detecting repeated failures."
+        },
+        "cancelled": {
+          "title": "Cancelled",
+          "type": "boolean",
+          "description": "Whether the SDK synthesized this result for a tool interruption.",
+          "default": false
         },
         "kind": {
           "$ref": "#/components/schemas/AgentErrorEventKind"
@@ -67247,6 +69010,34 @@
         }
       },
       "description": "V1 callback processor for the Bitbucket Data Center resolver.\n\nPosts a summary comment back to the originating PR when the agent\nfinishes successfully. Mirrors :class:\u0060BitbucketV1CallbackProcessor\u0060."
+    },
+    "BitbucketDataCenterServiceAccountGitConnection": {
+      "title": "BitbucketDataCenterServiceAccountGitConnection",
+      "required": [
+        "provider",
+        "host",
+        "token"
+      ],
+      "type": "object",
+      "properties": {
+        "provider": {
+          "$ref": "#/components/schemas/BitbucketDataCenterProvider"
+        },
+        "host": {
+          "title": "Host",
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        },
+        "token": {
+          "title": "Token",
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string",
+          "writeOnly": true,
+          "x-client-original-format": "password"
+        }
+      }
     },
     "BitbucketV1CallbackProcessorInput": {
       "title": "BitbucketV1CallbackProcessor",
@@ -69104,6 +70895,9 @@
       },
       "description": "A critic result is a score and a message."
     },
+    "CustomSecretWithoutValueOutput": {
+      "type": "object"
+    },
     "DelegateAction": {
       "title": "DelegateAction",
       "required": [
@@ -69860,6 +71654,39 @@
         }
       },
       "description": "Tool for signaling the completion of a task or conversation."
+    },
+    "GitHubAppServiceAccountGitConnection": {
+      "title": "GitHubAppServiceAccountGitConnection",
+      "required": [
+        "provider",
+        "app_id",
+        "installation_id",
+        "private_key"
+      ],
+      "type": "object",
+      "properties": {
+        "provider": {
+          "$ref": "#/components/schemas/GithubProvider"
+        },
+        "app_id": {
+          "title": "App Id",
+          "exclusiveMinimum": 0.0,
+          "type": "integer"
+        },
+        "installation_id": {
+          "title": "Installation Id",
+          "exclusiveMinimum": 0.0,
+          "type": "integer"
+        },
+        "private_key": {
+          "title": "Private Key",
+          "maxLength": 16384,
+          "minLength": 1,
+          "type": "string",
+          "writeOnly": true,
+          "x-client-original-format": "password"
+        }
+      }
     },
     "GithubV1CallbackProcessorInput": {
       "title": "GithubV1CallbackProcessor",
@@ -72348,8 +74175,12 @@
           "type": "integer",
           "default": 60
         },
-        "legacy_keycloak_type": {
-          "$ref": "#/components/schemas/AdditionalRepositoryGitProvider"
+        "legacy_keycloak_git_provider_id": {
+          "title": "Legacy Keycloak Git Provider Id",
+          "type": [
+            "null",
+            "integer"
+          ]
         },
         "named_secret": {
           "title": "Named Secret",
@@ -72433,8 +74264,12 @@
           "type": "integer",
           "default": 60
         },
-        "legacy_keycloak_type": {
-          "$ref": "#/components/schemas/AdditionalRepositoryGitProvider"
+        "legacy_keycloak_git_provider_id": {
+          "title": "Legacy Keycloak Git Provider Id",
+          "type": [
+            "null",
+            "integer"
+          ]
         },
         "named_secret": {
           "title": "Named Secret",
@@ -72557,6 +74392,25 @@
         }
       },
       "additionalProperties": false
+    },
+    "OrgVerificationRequirement": {
+      "title": "OrgVerificationRequirement",
+      "type": "object",
+      "properties": {
+        "confirmation_mode": {
+          "title": "Confirmation Mode",
+          "type": "boolean",
+          "default": true
+        },
+        "security_analyzer": {
+          "title": "Security Analyzer",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "description": "The floor an org\u0027s *Require confirmation* sets, as surfaced to clients.\n\nCarries the org\u0027s own values (confirmation is always on while the\nrequirement is). Launch and display only: never persisted from a\n\u0060\u0060Settings\u0060\u0060 instance."
     },
     "PassCritic": {
       "title": "PassCritic",
@@ -77594,6 +79448,17 @@
         }
       ]
     },
+    "AppConversationStartRequestOutputSandboxWorkspace": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/SandboxWorkspace"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Where a conversation started with source_conversation_id keeps its files. \u0027new\u0027 gives it a folder of its own, so its repositories are checked out separately. \u0027same\u0027 starts it in the folder of the source conversation and leaves that checkout, its branch and its uncommitted changes as they are."
+    },
     "AppConversationUpdateRequestGitProvider": {
       "anyOf": [
         {
@@ -79125,6 +80990,16 @@
         ]
       }
     },
+    "GetSettingsModelSandboxGroupingStrategy": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/SandboxGroupingStrategy"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "GlobObservationContentItem": {
       "anyOf": [
         {
@@ -80318,26 +82193,6 @@
         "description": "Accumulated token usage across all calls"
       }
     },
-    "OAuthProviderDetailsInputLegacyKeycloakType": {
-      "anyOf": [
-        {
-          "$ref": "#/components/schemas/ProviderType"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "OAuthProviderDetailsOutputLegacyKeycloakType": {
-      "anyOf": [
-        {
-          "$ref": "#/components/schemas/ProviderType"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
     "OAuthTokenSecretWithoutValueProvider": {
       "anyOf": [
         {
@@ -81149,6 +83004,48 @@
           "type": "null"
         }
       ]
+    },
+    "SaasUserInfoActiveAgentProfileSandboxGroupingStrategy": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/SandboxGroupingStrategy"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "SaasUserInfoOrgVerificationRequirement": {
+      "title": "OrgVerificationRequirement",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "confirmation_mode": {
+          "title": "Confirmation Mode",
+          "type": "boolean",
+          "default": true
+        },
+        "security_analyzer": {
+          "title": "Security Analyzer",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "description": "The floor an org\u0027s *Require confirmation* sets, as surfaced to clients.\n\nCarries the org\u0027s own values (confirmation is always on while the\nrequirement is). Launch and display only: never persisted from a\n\u0060\u0060Settings\u0060\u0060 instance.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/OrgVerificationRequirement"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
     },
     "SendMessageRequestContentItem": {
       "anyOf": [
@@ -83410,6 +85307,13 @@
         "object"
       ]
     },
+    "AuditEventItemChangesItem": {
+      "type": "object"
+    },
+    "AuditEventItemMetadata": {
+      "title": "Metadata",
+      "type": "object"
+    },
     "AzureDevOpsV1CallbackProcessorInputAzureDevopsViewData": {
       "title": "Azure Devops View Data",
       "type": "object"
@@ -84268,6 +86172,16 @@
       },
       "description": "Optional analyzer-specific detail per action, keyed by ActionEvent id (for example probabilities, confidence, or a rationale)."
     },
+    "SharedConversationTags": {
+      "title": "Tags",
+      "type": [
+        "null",
+        "object"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
     "SkillInputMcpTools": {
       "title": "Mcp Tools",
       "type": [
@@ -84718,6 +86632,7 @@
     },
     "GetMarketplaceSkillsApiV1SkillsMarketplaceSkillsPostRequest": {
       "title": "Marketplaces",
+      "maxItems": 25,
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/OpenhandsAppServerSettingsSettingsModelsMarketplaceRegistration"
@@ -84729,6 +86644,14 @@
       "items": {}
     },
     "GetSecretApiV1WebhooksSecretsGet200Response": {},
+    "ResponseGetAckedThroughApiV1WebhooksTrajectoriesConversationIdCaptureIdGet": {
+      "title": "Response Get Acked Through Api V1 Webhooks Trajectories  Conversation Id   Capture Id  Get",
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "PostRowsApiV1WebhooksTrajectoriesConversationIdCaptureIdPost200Response": {},
     "AliveAliveGet200Response": {},
     "ResponseHealthHealthGet": {
       "title": "Response Health Health Get",
@@ -85504,6 +87427,9 @@
           "items": {
             "type": "string"
           }
+        },
+        "tags": {
+          "$ref": "#/components/schemas/SharedConversationTagsProperty"
         },
         "created_at": {
           "title": "Created At",
@@ -86542,8 +88468,12 @@
           "type": "integer",
           "default": 60
         },
-        "legacy_keycloak_type": {
-          "$ref": "#/components/schemas/AdditionalRepositoryGitProvider"
+        "legacy_keycloak_git_provider_id": {
+          "title": "Legacy Keycloak Git Provider Id",
+          "type": [
+            "null",
+            "integer"
+          ]
         },
         "named_secret": {
           "title": "Named Secret",

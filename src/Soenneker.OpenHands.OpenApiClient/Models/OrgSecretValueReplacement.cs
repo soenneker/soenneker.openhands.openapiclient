@@ -20,6 +20,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("expected_version") is null) { _explicitNullValueExpectedVersion = default!; _explicitNullProperties?.Remove("expected_version"); }
             else if (parseNode.GetChildNode("expected_version") is { } nullNodeExpectedVersion && nullNodeExpectedVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedVersion = null;
+            if (parseNode.GetChildNode("proxy_hosts") is null) { _explicitNullValueProxyHosts = default!; _explicitNullProperties?.Remove("proxy_hosts"); }
+            else if (parseNode.GetChildNode("proxy_hosts") is { } nullNodeProxyHosts && nullNodeProxyHosts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProxyHosts = null;
             if (parseNode.GetChildNode("request_id") is null) { _explicitNullValueRequestId = default!; _explicitNullProperties?.Remove("request_id"); }
             else if (parseNode.GetChildNode("request_id") is { } nullNodeRequestId && nullNodeRequestId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequestId = null;
             if (parseNode.GetChildNode("value") is null) { _explicitNullValueValue = default!; _explicitNullProperties?.Remove("value"); }
@@ -29,6 +31,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The expected_version property</summary>
         public Guid? ExpectedVersion { get => _explicitNullValueExpectedVersion; set { _explicitNullValueExpectedVersion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expected_version"); else _explicitNullProperties?.Remove("expected_version"); } }
         private Guid? _explicitNullValueExpectedVersion = default!;
+        /// <summary>The proxy_hosts property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ProxyHosts { get => _explicitNullValueProxyHosts; set { _explicitNullValueProxyHosts = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proxy_hosts"); else _explicitNullProperties?.Remove("proxy_hosts"); } }
+        private List<string>? _explicitNullValueProxyHosts = default!;
+#nullable restore
+#else
+        public List<string> ProxyHosts { get => _explicitNullValueProxyHosts; set { _explicitNullValueProxyHosts = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proxy_hosts"); else _explicitNullProperties?.Remove("proxy_hosts"); } }
+        private List<string> _explicitNullValueProxyHosts = default!;
+#endif
         /// <summary>The request_id property</summary>
         public Guid? RequestId { get => _explicitNullValueRequestId; set { _explicitNullValueRequestId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("request_id"); else _explicitNullProperties?.Remove("request_id"); } }
         private Guid? _explicitNullValueRequestId = default!;
@@ -58,9 +70,10 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "expected_version", n => { ExpectedVersion = n.GetGuidValue(); } },
+                { "proxy_hosts", n => { ProxyHosts = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "request_id", n => { RequestId = n.GetGuidValue(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
             };
@@ -73,6 +86,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteGuidValue("expected_version", ExpectedVersion);
+            writer.WriteCollectionOfPrimitiveValues<string>("proxy_hosts", ProxyHosts);
             writer.WriteGuidValue("request_id", RequestId);
             writer.WriteStringValue("value", Value);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

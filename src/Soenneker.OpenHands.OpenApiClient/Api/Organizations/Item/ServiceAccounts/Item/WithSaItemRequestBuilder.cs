@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts.Item.Disable;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts.Item.Enable;
+using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts.Item.GitConnection;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts.Item.Secrets;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -29,6 +30,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccoun
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts.Item.Enable.EnableRequestBuilder Enable
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts.Item.Enable.EnableRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The gitConnection property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts.Item.GitConnection.GitConnectionRequestBuilder GitConnection
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts.Item.GitConnection.GitConnectionRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The secrets property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts.Item.Secrets.SecretsRequestBuilder Secrets

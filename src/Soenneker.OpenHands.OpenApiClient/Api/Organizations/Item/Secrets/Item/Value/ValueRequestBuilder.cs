@@ -34,7 +34,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.Item.
         {
         }
         /// <summary>
-        /// Replace the value if its version still matches, without deleting the row.Retry with identical fields after a lost response. The latest matchingreceipt returns the same revision; stale or inconsistent retries return409 with no write. After a later replacement, reconcile rather than retryingan old operation with the newly read version. Running conversations canretain earlier snapshots; this is not a live-refresh or revocation API.
+        /// Replace the value if its version still matches, without deleting the row.Retry with identical fields after a lost response. The latest matchingreceipt returns the same revision; stale or inconsistent retries return409 with no write. After a later replacement, reconcile rather than retryingan old operation with the newly read version. Running conversations canretain earlier snapshots; this is not a live-refresh or revocation API.With ``proxy_hosts`` the secret is delivered through the secret proxy tothose hosts from this write on, which needs the organization to beeligible for the beta. It is the only way to add an approved host: thedelivery endpoint takes no value and can only remove one.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.OrgSecretValueVersion"/></returns>
         /// <param name="body">Write-only value plus an optimistic version and a unique attempt ID.</param>
@@ -61,7 +61,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.Item.
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.OrgSecretValueVersion>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.OrgSecretValueVersion.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Replace the value if its version still matches, without deleting the row.Retry with identical fields after a lost response. The latest matchingreceipt returns the same revision; stale or inconsistent retries return409 with no write. After a later replacement, reconcile rather than retryingan old operation with the newly read version. Running conversations canretain earlier snapshots; this is not a live-refresh or revocation API.
+        /// Replace the value if its version still matches, without deleting the row.Retry with identical fields after a lost response. The latest matchingreceipt returns the same revision; stale or inconsistent retries return409 with no write. After a later replacement, reconcile rather than retryingan old operation with the newly read version. Running conversations canretain earlier snapshots; this is not a live-refresh or revocation API.With ``proxy_hosts`` the secret is delivered through the secret proxy tothose hosts from this write on, which needs the organization to beeligible for the beta. It is the only way to add an approved host: thedelivery endpoint takes no value and can only remove one.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Write-only value plus an optimistic version and a unique attempt ID.</param>

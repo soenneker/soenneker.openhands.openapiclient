@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Budgets;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Conversations;
@@ -34,6 +35,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithOrgItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The auditEvents property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents.AuditEventsRequestBuilder AuditEvents
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents.AuditEventsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The budgets property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Budgets.BudgetsRequestBuilder Budgets
         {

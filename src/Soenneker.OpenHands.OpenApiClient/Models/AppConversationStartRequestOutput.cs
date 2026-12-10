@@ -42,6 +42,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("llm_model") is { } nullNodeLlmModel && nullNodeLlmModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LlmModel = null;
             if (parseNode.GetChildNode("llm_profile") is null) { _explicitNullValueLlmProfile = default!; _explicitNullProperties?.Remove("llm_profile"); }
             else if (parseNode.GetChildNode("llm_profile") is { } nullNodeLlmProfile && nullNodeLlmProfile.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LlmProfile = null;
+            if (parseNode.GetChildNode("max_budget_per_run") is null) { _explicitNullValueMaxBudgetPerRun = default!; _explicitNullProperties?.Remove("max_budget_per_run"); }
+            else if (parseNode.GetChildNode("max_budget_per_run") is { } nullNodeMaxBudgetPerRun && nullNodeMaxBudgetPerRun.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxBudgetPerRun = null;
             if (parseNode.GetChildNode("observability_metadata") is null) { _explicitNullValueObservabilityMetadata = default!; _explicitNullProperties?.Remove("observability_metadata"); }
             else if (parseNode.GetChildNode("observability_metadata") is { } nullNodeObservabilityMetadata && nullNodeObservabilityMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ObservabilityMetadata = null;
             if (parseNode.GetChildNode("observability_span_name") is null) { _explicitNullValueObservabilitySpanName = default!; _explicitNullProperties?.Remove("observability_span_name"); }
@@ -64,12 +66,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("sandbox_id") is { } nullNodeSandboxId && nullNodeSandboxId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxId = null;
             if (parseNode.GetChildNode("sandbox_spec_id") is null) { _explicitNullValueSandboxSpecId = default!; _explicitNullProperties?.Remove("sandbox_spec_id"); }
             else if (parseNode.GetChildNode("sandbox_spec_id") is { } nullNodeSandboxSpecId && nullNodeSandboxSpecId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxSpecId = null;
+            if (parseNode.GetChildNode("sandbox_workspace") is null) { _explicitNullValueSandboxWorkspace = default!; _explicitNullProperties?.Remove("sandbox_workspace"); }
+            else if (parseNode.GetChildNode("sandbox_workspace") is { } nullNodeSandboxWorkspace && nullNodeSandboxWorkspace.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxWorkspace = null;
             if (parseNode.GetChildNode("secrets") is null) { _explicitNullValueSecrets = default!; _explicitNullProperties?.Remove("secrets"); }
             else if (parseNode.GetChildNode("secrets") is { } nullNodeSecrets && nullNodeSecrets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Secrets = null;
             if (parseNode.GetChildNode("selected_branch") is null) { _explicitNullValueSelectedBranch = default!; _explicitNullProperties?.Remove("selected_branch"); }
             else if (parseNode.GetChildNode("selected_branch") is { } nullNodeSelectedBranch && nullNodeSelectedBranch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SelectedBranch = null;
             if (parseNode.GetChildNode("selected_repository") is null) { _explicitNullValueSelectedRepository = default!; _explicitNullProperties?.Remove("selected_repository"); }
             else if (parseNode.GetChildNode("selected_repository") is { } nullNodeSelectedRepository && nullNodeSelectedRepository.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SelectedRepository = null;
+            if (parseNode.GetChildNode("source_conversation_id") is null) { _explicitNullValueSourceConversationId = default!; _explicitNullProperties?.Remove("source_conversation_id"); }
+            else if (parseNode.GetChildNode("source_conversation_id") is { } nullNodeSourceConversationId && nullNodeSourceConversationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceConversationId = null;
             if (parseNode.GetChildNode("suggested_task") is null) { _explicitNullValueSuggestedTask = default!; _explicitNullProperties?.Remove("suggested_task"); }
             else if (parseNode.GetChildNode("suggested_task") is { } nullNodeSuggestedTask && nullNodeSuggestedTask.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SuggestedTask = null;
             if (parseNode.GetChildNode("system_message_suffix") is null) { _explicitNullValueSystemMessageSuffix = default!; _explicitNullProperties?.Remove("system_message_suffix"); }
@@ -171,6 +177,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string LlmProfile { get => _explicitNullValueLlmProfile; set { _explicitNullValueLlmProfile = value; AdditionalData?.Remove("llm_profile"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("llm_profile"); else _explicitNullProperties?.Remove("llm_profile"); } }
         private string _explicitNullValueLlmProfile = default!;
 #endif
+        /// <summary>Hard cost ceiling in USD for this conversation, forwarded to the agent-server&apos;s start request. The agent-server checks the conversation&apos;s accumulated LLM cost after each agent step, so a step can overshoot it; when it is reached the run stops with a `MaxBudgetReached` error. Accumulated cost does not reset between runs. Omit or null for no cap. Only supported for OpenHands agents: an ACP agent launch with a cap is refused, and so is a launch in a sandbox whose agent-server predates the field (openhands-sdk &lt;1.59.0).</summary>
+        public double? MaxBudgetPerRun { get => _explicitNullValueMaxBudgetPerRun; set { _explicitNullValueMaxBudgetPerRun = value; AdditionalData?.Remove("max_budget_per_run"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_budget_per_run"); else _explicitNullProperties?.Remove("max_budget_per_run"); } }
+        private double? _explicitNullValueMaxBudgetPerRun = default!;
         /// <summary>Trace-level metadata to attach to observability backends. Values must be scalars or homogeneous scalar lists supported by OpenTelemetry.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -267,6 +276,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string SandboxSpecId { get => _explicitNullValueSandboxSpecId; set { _explicitNullValueSandboxSpecId = value; AdditionalData?.Remove("sandbox_spec_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_spec_id"); else _explicitNullProperties?.Remove("sandbox_spec_id"); } }
         private string _explicitNullValueSandboxSpecId = default!;
 #endif
+        /// <summary>Where a conversation started with source_conversation_id keeps its files. &apos;new&apos; gives it a folder of its own, so its repositories are checked out separately. &apos;same&apos; starts it in the folder of the source conversation and leaves that checkout, its branch and its uncommitted changes as they are.</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Models.SandboxWorkspace? SandboxWorkspace { get => _explicitNullValueSandboxWorkspace; set { _explicitNullValueSandboxWorkspace = value; AdditionalData?.Remove("sandbox_workspace"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_workspace"); else _explicitNullProperties?.Remove("sandbox_workspace"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.SandboxWorkspace? _explicitNullValueSandboxWorkspace = default!;
         /// <summary>Secrets to pass to the conversation. These are merged with any existing secrets (from database or git providers), with API-provided secrets taking precedence (overriding any existing secret with the same name). Keys are secret names (e.g., &quot;MY_API_KEY&quot;), values are the secret values. Warning: Providing a secret that already exists will silently override it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -296,6 +308,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public string SelectedRepository { get => _explicitNullValueSelectedRepository; set { _explicitNullValueSelectedRepository = value; AdditionalData?.Remove("selected_repository"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selected_repository"); else _explicitNullProperties?.Remove("selected_repository"); } }
         private string _explicitNullValueSelectedRepository = default!;
+#endif
+        /// <summary>Start a new top-level conversation in the sandbox of this existing conversation, with its repositories and none of its chat history. Requires sandbox_workspace. Cannot be combined with sandbox_spec_id or parent_conversation_id.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SourceConversationId { get => _explicitNullValueSourceConversationId; set { _explicitNullValueSourceConversationId = value; AdditionalData?.Remove("source_conversation_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source_conversation_id"); else _explicitNullProperties?.Remove("source_conversation_id"); } }
+        private string? _explicitNullValueSourceConversationId = default!;
+#nullable restore
+#else
+        public string SourceConversationId { get => _explicitNullValueSourceConversationId; set { _explicitNullValueSourceConversationId = value; AdditionalData?.Remove("source_conversation_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source_conversation_id"); else _explicitNullProperties?.Remove("source_conversation_id"); } }
+        private string _explicitNullValueSourceConversationId = default!;
 #endif
         /// <summary>The suggested_task property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -376,7 +398,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(32)
+            return new Dictionary<string, Action<IParseNode>>(35)
             {
                 { "additional_repositories", n => { AdditionalRepositories = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.AdditionalRepositoryRequest>(global::Soenneker.OpenHands.OpenApiClient.Models.AdditionalRepositoryRequest.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "agent_profile_id", n => { AgentProfileId = n.GetStringValue(); } },
@@ -390,6 +412,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "initial_message", n => { InitialMessage = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputInitialMessage>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputInitialMessage.CreateFromDiscriminatorValue); } },
                 { "llm_model", n => { LlmModel = n.GetStringValue(); } },
                 { "llm_profile", n => { LlmProfile = n.GetStringValue(); } },
+                { "max_budget_per_run", n => { MaxBudgetPerRun = n.GetDoubleValue(); } },
                 { "observability_metadata", n => { ObservabilityMetadata = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutputObservabilityMetadataProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutputObservabilityMetadataProperty.CreateFromDiscriminatorValue); } },
                 { "observability_span_name", n => { ObservabilitySpanName = n.GetStringValue(); } },
                 { "observability_tags", n => { ObservabilityTags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -401,9 +424,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "require_all", n => { RequireAll = n.GetBoolValue(); } },
                 { "sandbox_id", n => { SandboxId = n.GetStringValue(); } },
                 { "sandbox_spec_id", n => { SandboxSpecId = n.GetStringValue(); } },
+                { "sandbox_workspace", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxWorkspace>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSandboxWorkspace = default; _explicitNullProperties?.Remove("sandbox_workspace"); AdditionalData["sandbox_workspace"] = unknown; } else { SandboxWorkspace = parsed; AdditionalData.Remove("sandbox_workspace"); } } },
                 { "secrets", n => { Secrets = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutputSecretsProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutputSecretsProperty.CreateFromDiscriminatorValue); } },
                 { "selected_branch", n => { SelectedBranch = n.GetStringValue(); } },
                 { "selected_repository", n => { SelectedRepository = n.GetStringValue(); } },
+                { "source_conversation_id", n => { SourceConversationId = n.GetStringValue(); } },
                 { "suggested_task", n => { SuggestedTask = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputSuggestedTask>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputSuggestedTask.CreateFromDiscriminatorValue); } },
                 { "system_message_suffix", n => { SystemMessageSuffix = n.GetStringValue(); } },
                 { "system_prompt", n => { SystemPrompt = n.GetStringValue(); } },
@@ -431,6 +456,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputInitialMessage>("initial_message", InitialMessage);
             writer.WriteStringValue("llm_model", LlmModel);
             writer.WriteStringValue("llm_profile", LlmProfile);
+            writer.WriteDoubleValue("max_budget_per_run", MaxBudgetPerRun);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutputObservabilityMetadataProperty>("observability_metadata", ObservabilityMetadata);
             writer.WriteStringValue("observability_span_name", ObservabilitySpanName);
             writer.WriteCollectionOfPrimitiveValues<string>("observability_tags", ObservabilityTags);
@@ -442,9 +468,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("require_all", RequireAll);
             writer.WriteStringValue("sandbox_id", SandboxId);
             writer.WriteStringValue("sandbox_spec_id", SandboxSpecId);
+            writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxWorkspace>("sandbox_workspace", SandboxWorkspace);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutputSecretsProperty>("secrets", Secrets);
             writer.WriteStringValue("selected_branch", SelectedBranch);
             writer.WriteStringValue("selected_repository", SelectedRepository);
+            writer.WriteStringValue("source_conversation_id", SourceConversationId);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputSuggestedTask>("suggested_task", SuggestedTask);
             writer.WriteStringValue("system_message_suffix", SystemMessageSuffix);
             writer.WriteStringValue("system_prompt", SystemPrompt);

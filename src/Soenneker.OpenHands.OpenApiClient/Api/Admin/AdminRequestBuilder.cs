@@ -9,6 +9,7 @@ using Soenneker.OpenHands.OpenApiClient.Api.Admin.ModelsRequests;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.OauthProviders;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.OrgSandboxSpecLimits;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.Organizations;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.ProxyAllowlist;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.SetupState;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.SuperAdmins;
@@ -61,6 +62,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.OrgSandboxSpecLimits.OrgSandboxSpecLimitsRequestBuilder OrgSandboxSpecLimits
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.OrgSandboxSpecLimits.OrgSandboxSpecLimitsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The proxyAllowlist property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.ProxyAllowlist.ProxyAllowlistRequestBuilder ProxyAllowlist
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.ProxyAllowlist.ProxyAllowlistRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The quota property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.QuotaRequestBuilder Quota

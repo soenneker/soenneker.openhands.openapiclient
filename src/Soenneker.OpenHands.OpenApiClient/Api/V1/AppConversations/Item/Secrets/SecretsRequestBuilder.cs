@@ -34,7 +34,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Secrets
         {
         }
         /// <summary>
-        /// Attach saved or one-off secrets to a running conversation only.Existing secret names are resolved server-side from the user&apos;s personal andorganization-accessible secret store. Inline values are forwarded to theagent server without being persisted in Enterprise settings.
+        /// Attach saved or one-off secrets to a running conversation only.Existing secret names are resolved server-side from the user&apos;s personal andorganization-accessible secret store. Inline values are forwarded to theagent server without being persisted in Enterprise settings. A saved secretwith proxy delivery is attached as a placeholder, never as its value.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.Success"/></returns>
         /// <param name="body">Request to add saved or one-off secrets to a running conversation.</param>
@@ -61,7 +61,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.Secrets
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.Success>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.Success.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Attach saved or one-off secrets to a running conversation only.Existing secret names are resolved server-side from the user&apos;s personal andorganization-accessible secret store. Inline values are forwarded to theagent server without being persisted in Enterprise settings.
+        /// Attach saved or one-off secrets to a running conversation only.Existing secret names are resolved server-side from the user&apos;s personal andorganization-accessible secret store. Inline values are forwarded to theagent server without being persisted in Enterprise settings. A saved secretwith proxy delivery is attached as a placeholder, never as its value.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request to add saved or one-off secrets to a running conversation.</param>

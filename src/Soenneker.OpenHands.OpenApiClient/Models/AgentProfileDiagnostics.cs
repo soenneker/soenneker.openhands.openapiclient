@@ -26,6 +26,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("acp_file_secret_names") is { } nullNodeAcpFileSecretNames && nullNodeAcpFileSecretNames.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AcpFileSecretNames = null;
             if (parseNode.GetChildNode("agent_kind") is null) { _explicitNullValueAgentKind = default!; _explicitNullProperties?.Remove("agent_kind"); }
             else if (parseNode.GetChildNode("agent_kind") is { } nullNodeAgentKind && nullNodeAgentKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentKind = null;
+            if (parseNode.GetChildNode("dangling_llm_profile_refs") is null) { _explicitNullValueDanglingLlmProfileRefs = default!; _explicitNullProperties?.Remove("dangling_llm_profile_refs"); }
+            else if (parseNode.GetChildNode("dangling_llm_profile_refs") is { } nullNodeDanglingLlmProfileRefs && nullNodeDanglingLlmProfileRefs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DanglingLlmProfileRefs = null;
             if (parseNode.GetChildNode("dangling_mcp_server_refs") is null) { _explicitNullValueDanglingMcpServerRefs = default!; _explicitNullProperties?.Remove("dangling_mcp_server_refs"); }
             else if (parseNode.GetChildNode("dangling_mcp_server_refs") is { } nullNodeDanglingMcpServerRefs && nullNodeDanglingMcpServerRefs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DanglingMcpServerRefs = null;
             if (parseNode.GetChildNode("dangling_meta_profile_llm_refs") is null) { _explicitNullValueDanglingMetaProfileLlmRefs = default!; _explicitNullProperties?.Remove("dangling_meta_profile_llm_refs"); }
@@ -105,6 +107,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public string AgentKind { get => _explicitNullValueAgentKind; set { _explicitNullValueAgentKind = value; AdditionalData?.Remove("agent_kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_kind"); else _explicitNullProperties?.Remove("agent_kind"); } }
         private string _explicitNullValueAgentKind = default!;
+#endif
+        /// <summary>The dangling_llm_profile_refs property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? DanglingLlmProfileRefs { get => _explicitNullValueDanglingLlmProfileRefs; set { _explicitNullValueDanglingLlmProfileRefs = value; AdditionalData?.Remove("dangling_llm_profile_refs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dangling_llm_profile_refs"); else _explicitNullProperties?.Remove("dangling_llm_profile_refs"); } }
+        private List<string>? _explicitNullValueDanglingLlmProfileRefs = default!;
+#nullable restore
+#else
+        public List<string> DanglingLlmProfileRefs { get => _explicitNullValueDanglingLlmProfileRefs; set { _explicitNullValueDanglingLlmProfileRefs = value; AdditionalData?.Remove("dangling_llm_profile_refs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dangling_llm_profile_refs"); else _explicitNullProperties?.Remove("dangling_llm_profile_refs"); } }
+        private List<string> _explicitNullValueDanglingLlmProfileRefs = default!;
 #endif
         /// <summary>The dangling_mcp_server_refs property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -291,12 +303,13 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "acp_api_key_secret_name", n => { AcpApiKeySecretName = n.GetStringValue(); } },
                 { "acp_base_url_secret_name", n => { AcpBaseUrlSecretName = n.GetStringValue(); } },
                 { "acp_file_secret_names", n => { AcpFileSecretNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "agent_kind", n => { AgentKind = n.GetStringValue(); } },
+                { "dangling_llm_profile_refs", n => { DanglingLlmProfileRefs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "dangling_mcp_server_refs", n => { DanglingMcpServerRefs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "dangling_meta_profile_llm_refs", n => { DanglingMetaProfileLlmRefs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "dangling_meta_profile_ref", n => { DanglingMetaProfileRef = n.GetStringValue(); } },
@@ -328,6 +341,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteStringValue("acp_base_url_secret_name", AcpBaseUrlSecretName);
             writer.WriteCollectionOfPrimitiveValues<string>("acp_file_secret_names", AcpFileSecretNames);
             writer.WriteStringValue("agent_kind", AgentKind);
+            writer.WriteCollectionOfPrimitiveValues<string>("dangling_llm_profile_refs", DanglingLlmProfileRefs);
             writer.WriteCollectionOfPrimitiveValues<string>("dangling_mcp_server_refs", DanglingMcpServerRefs);
             writer.WriteCollectionOfPrimitiveValues<string>("dangling_meta_profile_llm_refs", DanglingMetaProfileLlmRefs);
             writer.WriteStringValue("dangling_meta_profile_ref", DanglingMetaProfileRef);

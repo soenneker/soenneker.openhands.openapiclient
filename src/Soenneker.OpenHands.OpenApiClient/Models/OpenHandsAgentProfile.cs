@@ -22,6 +22,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("agent") is { } nullNodeAgent && nullNodeAgent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Agent = null;
             if (parseNode.GetChildNode("agent_kind") is null) { _explicitNullValueAgentKind = default!; _explicitNullProperties?.Remove("agent_kind"); }
             else if (parseNode.GetChildNode("agent_kind") is { } nullNodeAgentKind && nullNodeAgentKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentKind = null;
+            if (parseNode.GetChildNode("available_llm_profile_refs") is null) { _explicitNullValueAvailableLlmProfileRefs = default!; _explicitNullProperties?.Remove("available_llm_profile_refs"); }
+            else if (parseNode.GetChildNode("available_llm_profile_refs") is { } nullNodeAvailableLlmProfileRefs && nullNodeAvailableLlmProfileRefs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AvailableLlmProfileRefs = null;
             if (parseNode.GetChildNode("condenser") is null) { _explicitNullValueCondenser = default!; _explicitNullProperties?.Remove("condenser"); }
             else if (parseNode.GetChildNode("condenser") is { } nullNodeCondenser && nullNodeCondenser.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Condenser = null;
             if (parseNode.GetChildNode("disabled_skills") is null) { _explicitNullValueDisabledSkills = default!; _explicitNullProperties?.Remove("disabled_skills"); }
@@ -48,6 +50,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("revision") is { } nullNodeRevision && nullNodeRevision.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Revision = null;
             if (parseNode.GetChildNode("sandbox") is null) { _explicitNullValueSandbox = default!; _explicitNullProperties?.Remove("sandbox"); }
             else if (parseNode.GetChildNode("sandbox") is { } nullNodeSandbox && nullNodeSandbox.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sandbox = null;
+            if (parseNode.GetChildNode("sandbox_grouping_strategy") is null) { _explicitNullValueSandboxGroupingStrategy = default!; _explicitNullProperties?.Remove("sandbox_grouping_strategy"); }
+            else if (parseNode.GetChildNode("sandbox_grouping_strategy") is { } nullNodeSandboxGroupingStrategy && nullNodeSandboxGroupingStrategy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxGroupingStrategy = null;
             if (parseNode.GetChildNode("schema_version") is null) { _explicitNullValueSchemaVersion = default!; _explicitNullProperties?.Remove("schema_version"); }
             else if (parseNode.GetChildNode("schema_version") is { } nullNodeSchemaVersion && nullNodeSchemaVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SchemaVersion = null;
             if (parseNode.GetChildNode("secret_refs") is null) { _explicitNullValueSecretRefs = default!; _explicitNullProperties?.Remove("secret_refs"); }
@@ -75,6 +79,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>Discriminator for the ``AgentProfile`` union. ``&apos;openhands&apos;`` selects the standard built-in OpenHands agent.</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAgentKind? AgentKind { get => _explicitNullValueAgentKind; set { _explicitNullValueAgentKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_kind"); else _explicitNullProperties?.Remove("agent_kind"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAgentKind? _explicitNullValueAgentKind = default!;
+        /// <summary>LLM profiles this agent may use. A list scopes the agent to those saved profiles; &apos;all&apos; exposes every saved LLM profile at launch; null preserves legacy single-LLM behavior. When more than one route is available, launch materializes a RouterLLM with `llm_profile_ref` selected as the default route.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1? AvailableLlmProfileRefs { get => _explicitNullValueAvailableLlmProfileRefs; set { _explicitNullValueAvailableLlmProfileRefs = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("available_llm_profile_refs"); else _explicitNullProperties?.Remove("available_llm_profile_refs"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1? _explicitNullValueAvailableLlmProfileRefs = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1 AvailableLlmProfileRefs { get => _explicitNullValueAvailableLlmProfileRefs; set { _explicitNullValueAvailableLlmProfileRefs = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("available_llm_profile_refs"); else _explicitNullProperties?.Remove("available_llm_profile_refs"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1 _explicitNullValueAvailableLlmProfileRefs = default!;
+#endif
         /// <summary>Condenser settings for the agent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -111,7 +125,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public List<string> IntegrationRefs { get => _explicitNullValueIntegrationRefs; set { _explicitNullValueIntegrationRefs = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integration_refs"); else _explicitNullProperties?.Remove("integration_refs"); } }
         private List<string> _explicitNullValueIntegrationRefs = default!;
 #endif
-        /// <summary>Name of the saved LLM profile to resolve for this agent. The profile itself stores no LLM credential — it lives on the referenced LLM profile.</summary>
+        /// <summary>Name of the saved LLM profile to use as this agent&apos;s default route. The profile itself stores no LLM credential — it lives on the referenced LLM profile.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LlmProfileRef { get => _explicitNullValueLlmProfileRef; set { _explicitNullValueLlmProfileRef = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("llm_profile_ref"); else _explicitNullProperties?.Remove("llm_profile_ref"); } }
@@ -183,6 +197,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox Sandbox { get => _explicitNullValueSandbox; set { _explicitNullValueSandbox = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox"); else _explicitNullProperties?.Remove("sandbox"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox _explicitNullValueSandbox = default!;
+#endif
+        /// <summary>How the host places a new conversation among the user&apos;s running sandboxes: in a new sandbox or in an existing one. The values are the host&apos;s own. null = the host&apos;s default strategy.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SandboxGroupingStrategy { get => _explicitNullValueSandboxGroupingStrategy; set { _explicitNullValueSandboxGroupingStrategy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_grouping_strategy"); else _explicitNullProperties?.Remove("sandbox_grouping_strategy"); } }
+        private string? _explicitNullValueSandboxGroupingStrategy = default!;
+#nullable restore
+#else
+        public string SandboxGroupingStrategy { get => _explicitNullValueSandboxGroupingStrategy; set { _explicitNullValueSandboxGroupingStrategy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_grouping_strategy"); else _explicitNullProperties?.Remove("sandbox_grouping_strategy"); } }
+        private string _explicitNullValueSandboxGroupingStrategy = default!;
 #endif
         /// <summary>The schema_version property</summary>
         public int? SchemaVersion { get => _explicitNullValueSchemaVersion; set { _explicitNullValueSchemaVersion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema_version"); else _explicitNullProperties?.Remove("schema_version"); } }
@@ -257,10 +281,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "agent", n => { Agent = n.GetStringValue(); } },
                 { "agent_kind", n => { AgentKind = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAgentKind>(); } },
+                { "available_llm_profile_refs", n => { AvailableLlmProfileRefs = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1>(global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1.CreateFromDiscriminatorValue); } },
                 { "condenser", n => { Condenser = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileCondenser>(global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileCondenser.CreateFromDiscriminatorValue); } },
                 { "disabled_skills", n => { DisabledSkills = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "enable_classify_and_switch_llm_tool", n => { EnableClassifyAndSwitchLlmTool = n.GetBoolValue(); } },
@@ -274,6 +299,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "public_skills", n => { PublicSkills = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
                 { "sandbox", n => { Sandbox = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox>(global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox.CreateFromDiscriminatorValue); } },
+                { "sandbox_grouping_strategy", n => { SandboxGroupingStrategy = n.GetStringValue(); } },
                 { "schema_version", n => { SchemaVersion = n.GetIntValue(); } },
                 { "secret_refs", n => { SecretRefs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "system_message_suffix", n => { SystemMessageSuffix = n.GetStringValue(); } },
@@ -291,6 +317,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("agent", Agent);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAgentKind>("agent_kind", AgentKind);
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileAvailableLlmProfileRefsAnyOf1>("available_llm_profile_refs", AvailableLlmProfileRefs);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OpenHandsAgentProfileCondenser>("condenser", Condenser);
             writer.WriteCollectionOfPrimitiveValues<string>("disabled_skills", DisabledSkills);
             writer.WriteBoolValue("enable_classify_and_switch_llm_tool", EnableClassifyAndSwitchLlmTool);
@@ -304,6 +331,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("public_skills", PublicSkills);
             writer.WriteIntValue("revision", Revision);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox>("sandbox", Sandbox);
+            writer.WriteStringValue("sandbox_grouping_strategy", SandboxGroupingStrategy);
             writer.WriteIntValue("schema_version", SchemaVersion);
             writer.WriteCollectionOfPrimitiveValues<string>("secret_refs", SecretRefs);
             writer.WriteStringValue("system_message_suffix", SystemMessageSuffix);

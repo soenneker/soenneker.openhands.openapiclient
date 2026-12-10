@@ -29,8 +29,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("client_secret") is { } nullNodeClientSecret && nullNodeClientSecret.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClientSecret = null;
             if (parseNode.GetChildNode("group_org_mappings") is null) { _explicitNullValueGroupOrgMappings = default!; _explicitNullProperties?.Remove("group_org_mappings"); }
             else if (parseNode.GetChildNode("group_org_mappings") is { } nullNodeGroupOrgMappings && nullNodeGroupOrgMappings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GroupOrgMappings = null;
-            if (parseNode.GetChildNode("legacy_keycloak_type") is null) { _explicitNullValueLegacyKeycloakType = default!; _explicitNullProperties?.Remove("legacy_keycloak_type"); }
-            else if (parseNode.GetChildNode("legacy_keycloak_type") is { } nullNodeLegacyKeycloakType && nullNodeLegacyKeycloakType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LegacyKeycloakType = null;
+            if (parseNode.GetChildNode("legacy_keycloak_git_provider_id") is null) { _explicitNullValueLegacyKeycloakGitProviderId = default!; _explicitNullProperties?.Remove("legacy_keycloak_git_provider_id"); }
+            else if (parseNode.GetChildNode("legacy_keycloak_git_provider_id") is { } nullNodeLegacyKeycloakGitProviderId && nullNodeLegacyKeycloakGitProviderId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LegacyKeycloakGitProviderId = null;
             if (parseNode.GetChildNode("named_secret") is null) { _explicitNullValueNamedSecret = default!; _explicitNullProperties?.Remove("named_secret"); }
             else if (parseNode.GetChildNode("named_secret") is { } nullNodeNamedSecret && nullNodeNamedSecret.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NamedSecret = null;
             if (parseNode.GetChildNode("permitted_drift_seconds") is null) { _explicitNullValuePermittedDriftSeconds = default!; _explicitNullProperties?.Remove("permitted_drift_seconds"); }
@@ -95,9 +95,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public List<global::Soenneker.OpenHands.OpenApiClient.Models.GroupOrgMapping> GroupOrgMappings { get => _explicitNullValueGroupOrgMappings; set { _explicitNullValueGroupOrgMappings = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_org_mappings"); else _explicitNullProperties?.Remove("group_org_mappings"); } }
         private List<global::Soenneker.OpenHands.OpenApiClient.Models.GroupOrgMapping> _explicitNullValueGroupOrgMappings = default!;
 #endif
-        /// <summary>The legacy_keycloak_type property</summary>
-        public global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType? LegacyKeycloakType { get => _explicitNullValueLegacyKeycloakType; set { _explicitNullValueLegacyKeycloakType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("legacy_keycloak_type"); else _explicitNullProperties?.Remove("legacy_keycloak_type"); } }
-        private global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType? _explicitNullValueLegacyKeycloakType = default!;
+        /// <summary>The legacy_keycloak_git_provider_id property</summary>
+        public int? LegacyKeycloakGitProviderId { get => _explicitNullValueLegacyKeycloakGitProviderId; set { _explicitNullValueLegacyKeycloakGitProviderId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("legacy_keycloak_git_provider_id"); else _explicitNullProperties?.Remove("legacy_keycloak_git_provider_id"); } }
+        private int? _explicitNullValueLegacyKeycloakGitProviderId = default!;
         /// <summary>The named_secret property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -174,7 +174,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "client_id", n => { ClientId = n.GetStringValue(); } },
                 { "client_secret", n => { ClientSecret = n.GetStringValue(); } },
                 { "group_org_mappings", n => { GroupOrgMappings = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.GroupOrgMapping>(global::Soenneker.OpenHands.OpenApiClient.Models.GroupOrgMapping.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "legacy_keycloak_type", n => { LegacyKeycloakType = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType>(); } },
+                { "legacy_keycloak_git_provider_id", n => { LegacyKeycloakGitProviderId = n.GetIntValue(); } },
                 { "named_secret", n => { NamedSecret = n.GetStringValue(); } },
                 { "permitted_drift_seconds", n => { PermittedDriftSeconds = n.GetIntValue(); } },
                 { "provider_type", n => { ProviderType = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType>(); } },
@@ -196,7 +196,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteStringValue("client_id", ClientId);
             writer.WriteStringValue("client_secret", ClientSecret);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.GroupOrgMapping>("group_org_mappings", GroupOrgMappings);
-            writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType>("legacy_keycloak_type", LegacyKeycloakType);
+            writer.WriteIntValue("legacy_keycloak_git_provider_id", LegacyKeycloakGitProviderId);
             writer.WriteStringValue("named_secret", NamedSecret);
             writer.WriteIntValue("permitted_drift_seconds", PermittedDriftSeconds);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType>("provider_type", ProviderType);

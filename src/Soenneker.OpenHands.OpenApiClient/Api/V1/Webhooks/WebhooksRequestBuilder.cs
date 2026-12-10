@@ -6,6 +6,7 @@ using Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.Conversations;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.Events;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.McpOauthState;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.Secrets;
+using Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.Trajectories;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -37,6 +38,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks
         public global::Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.Secrets.SecretsRequestBuilder Secrets
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.Secrets.SecretsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The trajectories property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.Trajectories.TrajectoriesRequestBuilder Trajectories
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.Trajectories.TrajectoriesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.V1.Webhooks.WebhooksRequestBuilder"/> and sets the default values.

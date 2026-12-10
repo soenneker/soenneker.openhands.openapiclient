@@ -18,10 +18,14 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("delivery") is null) { _explicitNullValueDelivery = default!; _explicitNullProperties?.Remove("delivery"); }
+            else if (parseNode.GetChildNode("delivery") is { } nullNodeDelivery && nullNodeDelivery.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Delivery = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("proxy_hosts") is null) { _explicitNullValueProxyHosts = default!; _explicitNullProperties?.Remove("proxy_hosts"); }
+            else if (parseNode.GetChildNode("proxy_hosts") is { } nullNodeProxyHosts && nullNodeProxyHosts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProxyHosts = null;
             if (parseNode.GetChildNode("scope") is null) { _explicitNullValueScope = default!; _explicitNullProperties?.Remove("scope"); }
             else if (parseNode.GetChildNode("scope") is { } nullNodeScope && nullNodeScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scope = null;
             if (parseNode.GetChildNode("system_managed") is null) { _explicitNullValueSystemManaged = default!; _explicitNullProperties?.Remove("system_managed"); }
@@ -32,6 +36,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>How a custom secret reaches a sandbox.``DIRECT``: the value is delivered to the sandbox. ``PROXY``: the sandboxgets a placeholder, and the secret proxy swaps it for the value on requeststo the secret&apos;s approved hosts.</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Models.SecretDelivery? Delivery { get => _explicitNullValueDelivery; set { _explicitNullValueDelivery = value; AdditionalData?.Remove("delivery"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delivery"); else _explicitNullProperties?.Remove("delivery"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.SecretDelivery? _explicitNullValueDelivery = default!;
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -51,6 +58,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
+#endif
+        /// <summary>The proxy_hosts property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ProxyHosts { get => _explicitNullValueProxyHosts; set { _explicitNullValueProxyHosts = value; AdditionalData?.Remove("proxy_hosts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proxy_hosts"); else _explicitNullProperties?.Remove("proxy_hosts"); } }
+        private List<string>? _explicitNullValueProxyHosts = default!;
+#nullable restore
+#else
+        public List<string> ProxyHosts { get => _explicitNullValueProxyHosts; set { _explicitNullValueProxyHosts = value; AdditionalData?.Remove("proxy_hosts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proxy_hosts"); else _explicitNullProperties?.Remove("proxy_hosts"); } }
+        private List<string> _explicitNullValueProxyHosts = default!;
 #endif
         /// <summary>Scope of a custom secret — personal or org-shared.Lives here (rather than in ``secrets.secrets_models``) so ``CustomSecret``can carry it without the two modules importing each other;``secrets_models`` re-exports it for existing callers.</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Models.CustomSecretScope? Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
@@ -74,6 +91,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public CustomSecretCreate()
         {
             AdditionalData = new Dictionary<string, object>();
+            Delivery = global::Soenneker.OpenHands.OpenApiClient.Models.SecretDelivery.Direct;
             Scope = global::Soenneker.OpenHands.OpenApiClient.Models.CustomSecretScope.Personal;
             SystemManaged = false;
         }
@@ -93,10 +111,12 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "delivery", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SecretDelivery>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDelivery = default; _explicitNullProperties?.Remove("delivery"); AdditionalData["delivery"] = unknown; } else { Delivery = parsed; AdditionalData.Remove("delivery"); } } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "proxy_hosts", n => { ProxyHosts = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "scope", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.CustomSecretScope>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueScope = default; _explicitNullProperties?.Remove("scope"); AdditionalData["scope"] = unknown; } else { Scope = parsed; AdditionalData.Remove("scope"); } } },
                 { "system_managed", n => { SystemManaged = n.GetBoolValue(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
@@ -109,8 +129,10 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SecretDelivery>("delivery", Delivery);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfPrimitiveValues<string>("proxy_hosts", ProxyHosts);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.CustomSecretScope>("scope", Scope);
             writer.WriteBoolValue("system_managed", SystemManaged);
             writer.WriteStringValue("value", Value);

@@ -24,6 +24,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("conversation_settings") is { } nullNodeConversationSettings && nullNodeConversationSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversationSettings = null;
             if (parseNode.GetChildNode("llm_api_key_set") is null) { _explicitNullValueLlmApiKeySet = default!; _explicitNullProperties?.Remove("llm_api_key_set"); }
             else if (parseNode.GetChildNode("llm_api_key_set") is { } nullNodeLlmApiKeySet && nullNodeLlmApiKeySet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LlmApiKeySet = null;
+            if (parseNode.GetChildNode("require_verification_confirmation") is null) { _explicitNullValueRequireVerificationConfirmation = default!; _explicitNullProperties?.Remove("require_verification_confirmation"); }
+            else if (parseNode.GetChildNode("require_verification_confirmation") is { } nullNodeRequireVerificationConfirmation && nullNodeRequireVerificationConfirmation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequireVerificationConfirmation = null;
             if (parseNode.GetChildNode("search_api_key") is null) { _explicitNullValueSearchApiKey = default!; _explicitNullProperties?.Remove("search_api_key"); }
             else if (parseNode.GetChildNode("search_api_key") is { } nullNodeSearchApiKey && nullNodeSearchApiKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SearchApiKey = null;
         }
@@ -53,6 +55,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The llm_api_key_set property</summary>
         public bool? LlmApiKeySet { get => _explicitNullValueLlmApiKeySet; set { _explicitNullValueLlmApiKeySet = value; AdditionalData?.Remove("llm_api_key_set"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("llm_api_key_set"); else _explicitNullProperties?.Remove("llm_api_key_set"); } }
         private bool? _explicitNullValueLlmApiKeySet = default!;
+        /// <summary>The require_verification_confirmation property</summary>
+        public bool? RequireVerificationConfirmation { get => _explicitNullValueRequireVerificationConfirmation; set { _explicitNullValueRequireVerificationConfirmation = value; AdditionalData?.Remove("require_verification_confirmation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_verification_confirmation"); else _explicitNullProperties?.Remove("require_verification_confirmation"); } }
+        private bool? _explicitNullValueRequireVerificationConfirmation = default!;
         /// <summary>The search_api_key property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,6 +75,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         {
             AdditionalData = new Dictionary<string, object>();
             LlmApiKeySet = false;
+            RequireVerificationConfirmation = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -87,11 +93,12 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "agent_settings", n => { AgentSettings = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OrgDefaultsSettingsResponseAgentSettings>(global::Soenneker.OpenHands.OpenApiClient.Models.OrgDefaultsSettingsResponseAgentSettings.CreateFromDiscriminatorValue); } },
                 { "conversation_settings", n => { ConversationSettings = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettings>(global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettings.CreateFromDiscriminatorValue); } },
                 { "llm_api_key_set", n => { LlmApiKeySet = n.GetBoolValue(); } },
+                { "require_verification_confirmation", n => { RequireVerificationConfirmation = n.GetBoolValue(); } },
                 { "search_api_key", n => { SearchApiKey = n.GetStringValue(); } },
             };
         }
@@ -105,6 +112,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OrgDefaultsSettingsResponseAgentSettings>("agent_settings", AgentSettings);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettings>("conversation_settings", ConversationSettings);
             writer.WriteBoolValue("llm_api_key_set", LlmApiKeySet);
+            writer.WriteBoolValue("require_verification_confirmation", RequireVerificationConfirmation);
             writer.WriteStringValue("search_api_key", SearchApiKey);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

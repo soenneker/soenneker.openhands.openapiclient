@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.GitProviders;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.Item;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.OauthTokens;
+using Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.ProxyDelivery;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.Search;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -30,6 +31,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets
         public global::Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.OauthTokens.OauthTokensRequestBuilder OauthTokens
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.OauthTokens.OauthTokensRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The proxyDelivery property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.ProxyDelivery.ProxyDeliveryRequestBuilder ProxyDelivery
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.ProxyDelivery.ProxyDeliveryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The search property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.V1.Secrets.Search.SearchRequestBuilder Search

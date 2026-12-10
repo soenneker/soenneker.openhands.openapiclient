@@ -29,6 +29,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_agent_context_page") is { } nullNodeEnableAgentContextPage && nullNodeEnableAgentContextPage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableAgentContextPage = null;
             if (parseNode.GetChildNode("enable_agent_profiles_page") is null) { _explicitNullValueEnableAgentProfilesPage = default!; _explicitNullProperties?.Remove("enable_agent_profiles_page"); }
             else if (parseNode.GetChildNode("enable_agent_profiles_page") is { } nullNodeEnableAgentProfilesPage && nullNodeEnableAgentProfilesPage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableAgentProfilesPage = null;
+            if (parseNode.GetChildNode("enable_audit_log") is null) { _explicitNullValueEnableAuditLog = default!; _explicitNullProperties?.Remove("enable_audit_log"); }
+            else if (parseNode.GetChildNode("enable_audit_log") is { } nullNodeEnableAuditLog && nullNodeEnableAuditLog.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableAuditLog = null;
             if (parseNode.GetChildNode("enable_automations") is null) { _explicitNullValueEnableAutomations = default!; _explicitNullProperties?.Remove("enable_automations"); }
             else if (parseNode.GetChildNode("enable_automations") is { } nullNodeEnableAutomations && nullNodeEnableAutomations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableAutomations = null;
             if (parseNode.GetChildNode("enable_billing") is null) { _explicitNullValueEnableBilling = default!; _explicitNullProperties?.Remove("enable_billing"); }
@@ -61,6 +63,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_org_sandbox_specs") is { } nullNodeEnableOrgSandboxSpecs && nullNodeEnableOrgSandboxSpecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableOrgSandboxSpecs = null;
             if (parseNode.GetChildNode("enable_sandbox_selector") is null) { _explicitNullValueEnableSandboxSelector = default!; _explicitNullProperties?.Remove("enable_sandbox_selector"); }
             else if (parseNode.GetChildNode("enable_sandbox_selector") is { } nullNodeEnableSandboxSelector && nullNodeEnableSandboxSelector.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableSandboxSelector = null;
+            if (parseNode.GetChildNode("enable_secret_proxy") is null) { _explicitNullValueEnableSecretProxy = default!; _explicitNullProperties?.Remove("enable_secret_proxy"); }
+            else if (parseNode.GetChildNode("enable_secret_proxy") is { } nullNodeEnableSecretProxy && nullNodeEnableSecretProxy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableSecretProxy = null;
             if (parseNode.GetChildNode("enable_service_accounts") is null) { _explicitNullValueEnableServiceAccounts = default!; _explicitNullProperties?.Remove("enable_service_accounts"); }
             else if (parseNode.GetChildNode("enable_service_accounts") is { } nullNodeEnableServiceAccounts && nullNodeEnableServiceAccounts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableServiceAccounts = null;
             if (parseNode.GetChildNode("enable_super_admin") is null) { _explicitNullValueEnableSuperAdmin = default!; _explicitNullProperties?.Remove("enable_super_admin"); }
@@ -77,6 +81,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("hide_personal_workspaces") is { } nullNodeHidePersonalWorkspaces && nullNodeHidePersonalWorkspaces.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HidePersonalWorkspaces = null;
             if (parseNode.GetChildNode("hide_users_page") is null) { _explicitNullValueHideUsersPage = default!; _explicitNullProperties?.Remove("hide_users_page"); }
             else if (parseNode.GetChildNode("hide_users_page") is { } nullNodeHideUsersPage && nullNodeHideUsersPage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HideUsersPage = null;
+            if (parseNode.GetChildNode("secret_proxy_transport_configured") is null) { _explicitNullValueSecretProxyTransportConfigured = default!; _explicitNullProperties?.Remove("secret_proxy_transport_configured"); }
+            else if (parseNode.GetChildNode("secret_proxy_transport_configured") is { } nullNodeSecretProxyTransportConfigured && nullNodeSecretProxyTransportConfigured.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecretProxyTransportConfigured = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -106,6 +112,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The enable_agent_profiles_page property</summary>
         public bool? EnableAgentProfilesPage { get => _explicitNullValueEnableAgentProfilesPage; set { _explicitNullValueEnableAgentProfilesPage = value; AdditionalData?.Remove("enable_agent_profiles_page"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_agent_profiles_page"); else _explicitNullProperties?.Remove("enable_agent_profiles_page"); } }
         private bool? _explicitNullValueEnableAgentProfilesPage = default!;
+        /// <summary>The enable_audit_log property</summary>
+        public bool? EnableAuditLog { get => _explicitNullValueEnableAuditLog; set { _explicitNullValueEnableAuditLog = value; AdditionalData?.Remove("enable_audit_log"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_audit_log"); else _explicitNullProperties?.Remove("enable_audit_log"); } }
+        private bool? _explicitNullValueEnableAuditLog = default!;
         /// <summary>The enable_automations property</summary>
         public bool? EnableAutomations { get => _explicitNullValueEnableAutomations; set { _explicitNullValueEnableAutomations = value; AdditionalData?.Remove("enable_automations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_automations"); else _explicitNullProperties?.Remove("enable_automations"); } }
         private bool? _explicitNullValueEnableAutomations = default!;
@@ -154,6 +163,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The enable_sandbox_selector property</summary>
         public bool? EnableSandboxSelector { get => _explicitNullValueEnableSandboxSelector; set { _explicitNullValueEnableSandboxSelector = value; AdditionalData?.Remove("enable_sandbox_selector"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_sandbox_selector"); else _explicitNullProperties?.Remove("enable_sandbox_selector"); } }
         private bool? _explicitNullValueEnableSandboxSelector = default!;
+        /// <summary>The enable_secret_proxy property</summary>
+        public bool? EnableSecretProxy { get => _explicitNullValueEnableSecretProxy; set { _explicitNullValueEnableSecretProxy = value; AdditionalData?.Remove("enable_secret_proxy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_secret_proxy"); else _explicitNullProperties?.Remove("enable_secret_proxy"); } }
+        private bool? _explicitNullValueEnableSecretProxy = default!;
         /// <summary>The enable_service_accounts property</summary>
         public bool? EnableServiceAccounts { get => _explicitNullValueEnableServiceAccounts; set { _explicitNullValueEnableServiceAccounts = value; AdditionalData?.Remove("enable_service_accounts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_service_accounts"); else _explicitNullProperties?.Remove("enable_service_accounts"); } }
         private bool? _explicitNullValueEnableServiceAccounts = default!;
@@ -178,6 +190,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The hide_users_page property</summary>
         public bool? HideUsersPage { get => _explicitNullValueHideUsersPage; set { _explicitNullValueHideUsersPage = value; AdditionalData?.Remove("hide_users_page"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hide_users_page"); else _explicitNullProperties?.Remove("hide_users_page"); } }
         private bool? _explicitNullValueHideUsersPage = default!;
+        /// <summary>The secret_proxy_transport_configured property</summary>
+        public bool? SecretProxyTransportConfigured { get => _explicitNullValueSecretProxyTransportConfigured; set { _explicitNullValueSecretProxyTransportConfigured = value; AdditionalData?.Remove("secret_proxy_transport_configured"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret_proxy_transport_configured"); else _explicitNullProperties?.Remove("secret_proxy_transport_configured"); } }
+        private bool? _explicitNullValueSecretProxyTransportConfigured = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.WebClientFeatureFlags"/> and sets the default values.
         /// </summary>
@@ -189,6 +204,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             EnableAgentCanvasBanner = false;
             EnableAgentContextPage = false;
             EnableAgentProfilesPage = false;
+            EnableAuditLog = false;
             EnableAutomations = true;
             EnableBilling = false;
             EnableByorExport = false;
@@ -205,6 +221,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             EnableOrgMcpServers = false;
             EnableOrgSandboxSpecs = false;
             EnableSandboxSelector = false;
+            EnableSecretProxy = false;
             EnableServiceAccounts = false;
             EnableSuperAdmin = false;
             GithubScopeRepoSearchToInstallations = false;
@@ -213,6 +230,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             HideLlmSettings = false;
             HidePersonalWorkspaces = false;
             HideUsersPage = false;
+            SecretProxyTransportConfigured = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -230,7 +248,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(30)
+            return new Dictionary<string, Action<IParseNode>>(33)
             {
                 { "allow_user_llm_configuration", n => { AllowUserLlmConfiguration = n.GetBoolValue(); } },
                 { "deployment_mode", n => { DeploymentMode = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.WebClientFeatureFlagsDeploymentMode>(global::Soenneker.OpenHands.OpenApiClient.Models.WebClientFeatureFlagsDeploymentMode.CreateFromDiscriminatorValue); } },
@@ -238,6 +256,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "enable_agent_canvas_banner", n => { EnableAgentCanvasBanner = n.GetBoolValue(); } },
                 { "enable_agent_context_page", n => { EnableAgentContextPage = n.GetBoolValue(); } },
                 { "enable_agent_profiles_page", n => { EnableAgentProfilesPage = n.GetBoolValue(); } },
+                { "enable_audit_log", n => { EnableAuditLog = n.GetBoolValue(); } },
                 { "enable_automations", n => { EnableAutomations = n.GetBoolValue(); } },
                 { "enable_billing", n => { EnableBilling = n.GetBoolValue(); } },
                 { "enable_byor_export", n => { EnableByorExport = n.GetBoolValue(); } },
@@ -254,6 +273,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "enable_org_mcp_servers", n => { EnableOrgMcpServers = n.GetBoolValue(); } },
                 { "enable_org_sandbox_specs", n => { EnableOrgSandboxSpecs = n.GetBoolValue(); } },
                 { "enable_sandbox_selector", n => { EnableSandboxSelector = n.GetBoolValue(); } },
+                { "enable_secret_proxy", n => { EnableSecretProxy = n.GetBoolValue(); } },
                 { "enable_service_accounts", n => { EnableServiceAccounts = n.GetBoolValue(); } },
                 { "enable_super_admin", n => { EnableSuperAdmin = n.GetBoolValue(); } },
                 { "github_scope_repo_search_to_installations", n => { GithubScopeRepoSearchToInstallations = n.GetBoolValue(); } },
@@ -262,6 +282,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "hide_llm_settings", n => { HideLlmSettings = n.GetBoolValue(); } },
                 { "hide_personal_workspaces", n => { HidePersonalWorkspaces = n.GetBoolValue(); } },
                 { "hide_users_page", n => { HideUsersPage = n.GetBoolValue(); } },
+                { "secret_proxy_transport_configured", n => { SecretProxyTransportConfigured = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -277,6 +298,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("enable_agent_canvas_banner", EnableAgentCanvasBanner);
             writer.WriteBoolValue("enable_agent_context_page", EnableAgentContextPage);
             writer.WriteBoolValue("enable_agent_profiles_page", EnableAgentProfilesPage);
+            writer.WriteBoolValue("enable_audit_log", EnableAuditLog);
             writer.WriteBoolValue("enable_automations", EnableAutomations);
             writer.WriteBoolValue("enable_billing", EnableBilling);
             writer.WriteBoolValue("enable_byor_export", EnableByorExport);
@@ -293,6 +315,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("enable_org_mcp_servers", EnableOrgMcpServers);
             writer.WriteBoolValue("enable_org_sandbox_specs", EnableOrgSandboxSpecs);
             writer.WriteBoolValue("enable_sandbox_selector", EnableSandboxSelector);
+            writer.WriteBoolValue("enable_secret_proxy", EnableSecretProxy);
             writer.WriteBoolValue("enable_service_accounts", EnableServiceAccounts);
             writer.WriteBoolValue("enable_super_admin", EnableSuperAdmin);
             writer.WriteBoolValue("github_scope_repo_search_to_installations", GithubScopeRepoSearchToInstallations);
@@ -301,6 +324,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("hide_llm_settings", HideLlmSettings);
             writer.WriteBoolValue("hide_personal_workspaces", HidePersonalWorkspaces);
             writer.WriteBoolValue("hide_users_page", HideUsersPage);
+            writer.WriteBoolValue("secret_proxy_transport_configured", SecretProxyTransportConfigured);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

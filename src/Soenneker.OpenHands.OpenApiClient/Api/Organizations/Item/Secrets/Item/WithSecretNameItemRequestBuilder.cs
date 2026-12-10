@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.Item.Delivery;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.Item.Value;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.Item.VersionNamespace;
 using Soenneker.OpenHands.OpenApiClient.Models;
@@ -19,6 +20,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithSecretNameItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The delivery property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.Item.Delivery.DeliveryRequestBuilder Delivery
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.Item.Delivery.DeliveryRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The value property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.Item.Value.ValueRequestBuilder Value
         {

@@ -48,6 +48,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("revision") is { } nullNodeRevision && nullNodeRevision.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Revision = null;
             if (parseNode.GetChildNode("sandbox") is null) { _explicitNullValueSandbox = default!; _explicitNullProperties?.Remove("sandbox"); }
             else if (parseNode.GetChildNode("sandbox") is { } nullNodeSandbox && nullNodeSandbox.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sandbox = null;
+            if (parseNode.GetChildNode("sandbox_grouping_strategy") is null) { _explicitNullValueSandboxGroupingStrategy = default!; _explicitNullProperties?.Remove("sandbox_grouping_strategy"); }
+            else if (parseNode.GetChildNode("sandbox_grouping_strategy") is { } nullNodeSandboxGroupingStrategy && nullNodeSandboxGroupingStrategy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxGroupingStrategy = null;
             if (parseNode.GetChildNode("schema_version") is null) { _explicitNullValueSchemaVersion = default!; _explicitNullProperties?.Remove("schema_version"); }
             else if (parseNode.GetChildNode("schema_version") is { } nullNodeSchemaVersion && nullNodeSchemaVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SchemaVersion = null;
             if (parseNode.GetChildNode("secret_refs") is null) { _explicitNullValueSecretRefs = default!; _explicitNullProperties?.Remove("secret_refs"); }
@@ -162,6 +164,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox Sandbox { get => _explicitNullValueSandbox; set { _explicitNullValueSandbox = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox"); else _explicitNullProperties?.Remove("sandbox"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox _explicitNullValueSandbox = default!;
 #endif
+        /// <summary>How the host places a new conversation among the user&apos;s running sandboxes: in a new sandbox or in an existing one. The values are the host&apos;s own. null = the host&apos;s default strategy.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SandboxGroupingStrategy { get => _explicitNullValueSandboxGroupingStrategy; set { _explicitNullValueSandboxGroupingStrategy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_grouping_strategy"); else _explicitNullProperties?.Remove("sandbox_grouping_strategy"); } }
+        private string? _explicitNullValueSandboxGroupingStrategy = default!;
+#nullable restore
+#else
+        public string SandboxGroupingStrategy { get => _explicitNullValueSandboxGroupingStrategy; set { _explicitNullValueSandboxGroupingStrategy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_grouping_strategy"); else _explicitNullProperties?.Remove("sandbox_grouping_strategy"); } }
+        private string _explicitNullValueSandboxGroupingStrategy = default!;
+#endif
         /// <summary>The schema_version property</summary>
         public int? SchemaVersion { get => _explicitNullValueSchemaVersion; set { _explicitNullValueSchemaVersion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema_version"); else _explicitNullProperties?.Remove("schema_version"); } }
         private int? _explicitNullValueSchemaVersion = default!;
@@ -201,7 +213,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "acp_args", n => { AcpArgs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "acp_command", n => { AcpCommand = n.GetStringValue(); } },
@@ -218,6 +230,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
                 { "sandbox", n => { Sandbox = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox>(global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox.CreateFromDiscriminatorValue); } },
+                { "sandbox_grouping_strategy", n => { SandboxGroupingStrategy = n.GetStringValue(); } },
                 { "schema_version", n => { SchemaVersion = n.GetIntValue(); } },
                 { "secret_refs", n => { SecretRefs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -244,6 +257,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("revision", Revision);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AcpAgentProfileSandbox>("sandbox", Sandbox);
+            writer.WriteStringValue("sandbox_grouping_strategy", SandboxGroupingStrategy);
             writer.WriteIntValue("schema_version", SchemaVersion);
             writer.WriteCollectionOfPrimitiveValues<string>("secret_refs", SecretRefs);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

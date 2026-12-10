@@ -46,6 +46,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("remote_runtime_resource_factor") is null) { _explicitNullValueRemoteRuntimeResourceFactor = default!; _explicitNullProperties?.Remove("remote_runtime_resource_factor"); }
             else if (parseNode.GetChildNode("remote_runtime_resource_factor") is { } nullNodeRemoteRuntimeResourceFactor && nullNodeRemoteRuntimeResourceFactor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemoteRuntimeResourceFactor = null;
+            if (parseNode.GetChildNode("require_verification_confirmation") is null) { _explicitNullValueRequireVerificationConfirmation = default!; _explicitNullProperties?.Remove("require_verification_confirmation"); }
+            else if (parseNode.GetChildNode("require_verification_confirmation") is { } nullNodeRequireVerificationConfirmation && nullNodeRequireVerificationConfirmation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequireVerificationConfirmation = null;
             if (parseNode.GetChildNode("sandbox_api_key") is null) { _explicitNullValueSandboxApiKey = default!; _explicitNullProperties?.Remove("sandbox_api_key"); }
             else if (parseNode.GetChildNode("sandbox_api_key") is { } nullNodeSandboxApiKey && nullNodeSandboxApiKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxApiKey = null;
             if (parseNode.GetChildNode("sandbox_base_container_image") is null) { _explicitNullValueSandboxBaseContainerImage = default!; _explicitNullProperties?.Remove("sandbox_base_container_image"); }
@@ -151,6 +153,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The remote_runtime_resource_factor property</summary>
         public int? RemoteRuntimeResourceFactor { get => _explicitNullValueRemoteRuntimeResourceFactor; set { _explicitNullValueRemoteRuntimeResourceFactor = value; AdditionalData?.Remove("remote_runtime_resource_factor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remote_runtime_resource_factor"); else _explicitNullProperties?.Remove("remote_runtime_resource_factor"); } }
         private int? _explicitNullValueRemoteRuntimeResourceFactor = default!;
+        /// <summary>The require_verification_confirmation property</summary>
+        public bool? RequireVerificationConfirmation { get => _explicitNullValueRequireVerificationConfirmation; set { _explicitNullValueRequireVerificationConfirmation = value; AdditionalData?.Remove("require_verification_confirmation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("require_verification_confirmation"); else _explicitNullProperties?.Remove("require_verification_confirmation"); } }
+        private bool? _explicitNullValueRequireVerificationConfirmation = default!;
         /// <summary>The sandbox_api_key property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -217,7 +222,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(19)
+            return new Dictionary<string, Action<IParseNode>>(20)
             {
                 { "agent_settings_diff", n => { AgentSettingsDiff = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OrgUpdateAgentSettingsDiffProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.OrgUpdateAgentSettingsDiffProperty.CreateFromDiscriminatorValue); } },
                 { "billing_margin", n => { BillingMargin = n.GetDoubleValue(); } },
@@ -233,6 +238,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "max_budget_per_task", n => { MaxBudgetPerTask = n.GetDoubleValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "remote_runtime_resource_factor", n => { RemoteRuntimeResourceFactor = n.GetIntValue(); } },
+                { "require_verification_confirmation", n => { RequireVerificationConfirmation = n.GetBoolValue(); } },
                 { "sandbox_api_key", n => { SandboxApiKey = n.GetStringValue(); } },
                 { "sandbox_base_container_image", n => { SandboxBaseContainerImage = n.GetStringValue(); } },
                 { "sandbox_runtime_container_image", n => { SandboxRuntimeContainerImage = n.GetStringValue(); } },
@@ -261,6 +267,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteDoubleValue("max_budget_per_task", MaxBudgetPerTask);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("remote_runtime_resource_factor", RemoteRuntimeResourceFactor);
+            writer.WriteBoolValue("require_verification_confirmation", RequireVerificationConfirmation);
             writer.WriteStringValue("sandbox_api_key", SandboxApiKey);
             writer.WriteStringValue("sandbox_base_container_image", SandboxBaseContainerImage);
             writer.WriteStringValue("sandbox_runtime_container_image", SandboxRuntimeContainerImage);
