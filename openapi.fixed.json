@@ -3,7 +3,7 @@
   "info": {
     "title": "OpenHands",
     "description": "OpenHands: Code Less, Make More",
-    "version": "1.108.0"
+    "version": "1.112.0"
   },
   "paths": {
     "/api/v1/conversation/{conversationId}/events/search": {
@@ -748,7 +748,7 @@
           "Conversations"
         ],
         "summary": "Send Message To Conversation",
-        "description": "Send a follow-up message to an existing conversation.\n\nThis REST endpoint provides a simplified way to send messages to a running\nconversation without requiring a WebSocket connection.\n\n**Alternative Approaches:**\n\nThis endpoint is a convenience wrapper. You can also interact with the agent\nserver directly using:\n\n1. **WebSocket**: Connect to the agent server\u0027s WebSocket endpoint for\n   real-time bidirectional communication\n2. **Agent Server REST API**: Call the agent server\u0027s REST endpoints directly\n   using the \u0060conversation_url\u0060 from \u0060GET /api/v1/app-conversations/{id}\u0060\n\n**Design Note:**\n\nThis endpoint is intentionally a thin proxy that forwards messages to the\nagent server without additional processing logic. Any custom processing\n(validation, transformation, side effects) should be implemented via\nwebhook callbacks, not in this endpoint. This ensures that direct agent\nserver invocation and this convenience endpoint remain functionally equivalent.\n\n**Prerequisites:**\n\n- The sandbox must be in RUNNING state\n- If the sandbox is PAUSED, call \u0060POST /api/v1/sandboxes/{sandbox_id}/resume\u0060 first\n- If the sandbox is STARTING, wait for it to reach RUNNING state\n\n**Error responses:**\n\n- 404: Conversation or sandbox not found\n- 409: Sandbox exists but is not running (PAUSED, STARTING, STOPPING)\n- 410: Conversation is archived (sandbox no longer exists)\n- 503: Sandbox is in ERROR state or agent server is unavailable\n\nArgs:\n    conversation_id: The UUID of the conversation to send the message to\n    request: The message content and options\n\nReturns:\n    AppSendMessageResponse with success status and sandbox state",
+        "description": "Send a follow-up message to an existing conversation.\n\nThis REST endpoint provides a simplified way to send messages to a running\nconversation without requiring a WebSocket connection.\n\n**Alternative Approaches:**\n\nThis endpoint is a convenience wrapper. You can also interact with the agent\nserver directly using:\n\n1. **WebSocket**: Connect to the agent server\u0027s WebSocket endpoint for\n   real-time bidirectional communication\n2. **Agent Server REST API**: Call the agent server\u0027s REST endpoints directly\n   using the \u0060conversation_url\u0060 from \u0060GET /api/v1/app-conversations/{id}\u0060\n\n**Design Note:**\n\nThis endpoint is intentionally a thin proxy that forwards messages to the\nagent server without additional processing logic. Any custom processing\n(validation, transformation, side effects) should be implemented via\nwebhook callbacks, not in this endpoint. This ensures that direct agent\nserver invocation and this convenience endpoint remain functionally equivalent.\n\n**Prerequisites:**\n\n- The sandbox must be in RUNNING state\n- If the sandbox is PAUSED, call \u0060POST /api/v1/sandboxes/{sandbox_id}/resume\u0060 first\n- If the sandbox is STARTING, wait for it to reach RUNNING state\n\n**Error responses:**\n\n- 404: Conversation or sandbox not found\n- 409: Not saved. The sandbox exists but is not running (PAUSED, STARTING,\n  STOPPING), or the agent server refused the message\n- 410: Conversation is archived (sandbox no longer exists)\n- 502: Not saved. The agent server could not be reached or rejected the\n  message; retrying is safe\n- 503: Sandbox is in ERROR state or agent server is unavailable\n- 504: The message was forwarded but the agent server gave no definitive\n  answer, so it may have been saved. Check the conversation events before\n  sending it again\n\nArgs:\n    conversation_id: The UUID of the conversation to send the message to\n    request: The message content and options\n\nReturns:\n    AppSendMessageResponse with success status and sandbox state",
         "operationId": "SendMessageToConversationApiV1AppConversationsConversationIdSendMessagePost",
         "parameters": [
           {
@@ -787,13 +787,19 @@
             "description": "Conversation or sandbox not found"
           },
           "409": {
-            "description": "Sandbox is not running. Resume it first via POST /sandboxes/{id}/resume"
+            "description": "Not saved: the sandbox is not running (resume it first via POST /sandboxes/{id}/resume) or the agent server refused the message"
           },
           "410": {
             "description": "Conversation is archived (sandbox no longer exists)"
           },
+          "502": {
+            "description": "Not saved: the agent server could not be reached or rejected the message"
+          },
           "503": {
             "description": "Sandbox is in error state or agent server unavailable"
+          },
+          "504": {
+            "description": "The message may have been saved: the agent server gave no definitive answer"
           },
           "422": {
             "description": "Validation Error",
@@ -3671,7 +3677,7 @@
           "Webhooks"
         ],
         "summary": "Get Secret",
-        "description": "Given an access token, retrieve a user secret. The access token\nis limited by user and either an OAuth provider row (\u0060\u0060oauth_provider_id\u0060\u0060)\nor a provider type, and may include a timeout, limiting the damage in the\nevent that a token is ever leaked.\n\nA token from the secret-lookups service route also names an org\n(\u0060\u0060org_id\u0060\u0060): the secret is read as a member of that org, and it can name\none of that org\u0027s custom secrets (\u0060\u0060secret_name\u0060\u0060). Such a reference must\ncarry the \u0060\u0060SECRET_LOOKUP\u0060\u0060 audience and an expiry, and it resolves only\nwhile its principal is an active member of the org.",
+        "description": "Given an access token, retrieve a user secret. The access token\nis limited by user and either an OAuth provider row (\u0060\u0060oauth_provider_id\u0060\u0060)\nor a provider type, and may include a timeout, limiting the damage in the\nevent that a token is ever leaked.\n\nA token from the secret-lookups service route also names an org\n(\u0060\u0060org_id\u0060\u0060): the secret is read as a member of that org, and it can name\none of that org\u0027s custom secrets (\u0060\u0060secret_name\u0060\u0060). Such a reference must\ncarry the \u0060\u0060SECRET_LOOKUP\u0060\u0060 audience and an expiry, and it resolves only\nwhile its principal is an active member of the org.\n\nA GitLab provider reference may also name its redeemer (\u0060\u0060consumer\u0060\u0060,\nOHE-4328): the automations service proves itself with\n\u0060\u0060X-Service-API-Key\u0060\u0060, a sandbox with its own \u0060\u0060X-Session-API-Key\u0060\u0060.",
         "operationId": "GetSecretApiV1WebhooksSecretsGet",
         "responses": {
           "200": {
@@ -4866,6 +4872,182 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/gitlab-relay/availability": {
+      "get": {
+        "tags": [
+          "Git"
+        ],
+        "summary": "Get Gitlab Relay Availability",
+        "operationId": "GetGitlabRelayAvailabilityApiV1GitlabRelayAvailabilityGet",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitLabRelayAvailability"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/gitlab-relay/organizations": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List Gitlab Relay Organizations",
+        "operationId": "ListGitlabRelayOrganizationsApiAdminGitlabRelayOrganizationsGet",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitLabRelayTargetsModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/gitlab-relay/organizations/{orgId}": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Include Gitlab Relay Organization",
+        "operationId": "IncludeGitlabRelayOrganizationApiAdminGitlabRelayOrganizationsOrgIdPut",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitLabRelayTargetsModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Exclude Gitlab Relay Organization",
+        "operationId": "ExcludeGitlabRelayOrganizationApiAdminGitlabRelayOrganizationsOrgIdDelete",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitLabRelayTargetsModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
     "/api/keycloak/link-context": {
@@ -7945,7 +8127,7 @@
           "Service"
         ],
         "summary": "Create Secret Lookups",
-        "description": "Short-lived lookup references for a member\u0027s git tokens and custom secrets.\n\nThe automations service passes them to the SDK as \u0060\u0060LookupSecret\u0060\u0060s when it\nfetches a plugin from a private repository for the identity an automation\nruns as. Each reference is a JWS (audience \u0060\u0060SECRET_LOOKUP\u0060\u0060) that names\none secret of \u0060\u0060user_id\u0060\u0060 in \u0060\u0060org_id\u0060\u0060; \u0060\u0060GET /api/v1/webhooks/secrets\u0060\u0060\ntrades it for the current value until it expires. No value is returned.\n\nNames resolve as in a conversation of that principal in \u0060\u0060org_id\u0060\u0060: a\nlinked OAuth v2 provider\u0027s named secret, \u0060\u0060\u003CPROVIDER_TYPE\u003E_TOKEN\u0060\u0060 for a\nconnected provider, then the personal and org-shared custom secrets of the\norg. The sandbox\u0027s lowercase \u0060\u0060\u003Cprovider\u003E_token\u0060\u0060 also names the provider\ntoken, unless a custom secret has that exact name. Names that resolve to\nnothing are listed in \u0060\u0060missing\u0060\u0060.\n\nErrors:\n    401: the service key is missing or wrong.\n    404: the user does not exist or is disabled, or is not an active member\n        of the org.\n    503: service authentication is not configured, or sandboxes have no\n        URL to reach the lookup endpoint.",
+        "description": "Short-lived lookup references for a member\u0027s git tokens and custom secrets.\n\nThe automations service passes them to the SDK as \u0060\u0060LookupSecret\u0060\u0060s when it\nfetches a plugin from a private repository for the identity an automation\nruns as. Each reference is a JWS (audience \u0060\u0060SECRET_LOOKUP\u0060\u0060) that names\none secret of \u0060\u0060user_id\u0060\u0060 in \u0060\u0060org_id\u0060\u0060; \u0060\u0060GET /api/v1/webhooks/secrets\u0060\u0060\ntrades it for the current value until it expires. No value is returned.\n\nNames resolve as in a conversation of that principal in \u0060\u0060org_id\u0060\u0060: a\nlinked OAuth v2 provider\u0027s named secret, \u0060\u0060\u003CPROVIDER_TYPE\u003E_TOKEN\u0060\u0060 for a\nconnected provider, then the personal and org-shared custom secrets of the\norg. The sandbox\u0027s lowercase \u0060\u0060\u003Cprovider\u003E_token\u0060\u0060 also names the provider\ntoken, unless a custom secret has that exact name. Names that resolve to\nnothing are listed in \u0060\u0060missing\u0060\u0060.\n\nWith \u0060\u0060automation_consumer\u0060\u0060, each provider-backed GitLab reference (a\nGitLab provider type or a GitLab named OAuth secret) is also signed with\nits redeemer (OHE-4328): \u0060\u0060service\u0060\u0060 must present the service key when it\nredeems, \u0060\u0060sandbox\u0060\u0060 the session key of \u0060\u0060sandbox_id\u0060\u0060. Other references\nare signed as before.\n\nErrors:\n    401: the service key is missing or wrong.\n    404: the user does not exist or is disabled, or is not an active member\n        of the org.\n    503: service authentication is not configured, or sandboxes have no\n        URL to reach the lookup endpoint.",
         "operationId": "CreateSecretLookupsApiServiceUsersUserIdOrgsOrgIdSecretLookupsPost",
         "parameters": [
           {
@@ -9905,7 +10087,7 @@
           "Orgs"
         ],
         "summary": "Update Org App Settings",
-        "description": "Update organization app settings for the user\u0027s current organization.\n\nBase access requires MANAGE_APPLICATION_SETTINGS (all members). Editing\norg-wide \u0060\u0060registered_marketplaces\u0060\u0060 or \u0060\u0060agent_settings_diff\u0060\u0060\nadditionally requires EDIT_ORG_SETTINGS (admin/owner), since those defaults\napply to every member.\n\nArgs:\n    update_data: App settings update data\n    request: The incoming request (used to resolve the target org for the\n        org-wide permission checks)\n    service: OrgAppSettingsService (injected by dependency)\n    user_id: Authenticated user ID (injected by \u0060\u0060require_permission\u0060\u0060)\n\nReturns:\n    OrgAppSettingsResponse: The updated organization app settings\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks the required permission\n    HTTPException: 404 if current organization not found\n    HTTPException: 409 if a concurrent modification is detected\n    HTTPException: 400 if validation errors occur (e.g. duplicate names)\n    HTTPException: 500 if update fails",
+        "description": "Update organization app settings for the user\u0027s current organization.\n\nBase access requires MANAGE_APPLICATION_SETTINGS (all members). Editing\norg-wide \u0060\u0060registered_marketplaces\u0060\u0060 or \u0060\u0060agent_settings_diff\u0060\u0060\nadditionally requires EDIT_ORG_SETTINGS (admin/owner), since those defaults\napply to every member.\n\nArgs:\n    update_data: App settings update data\n    request: The incoming request (used to resolve the target org for the\n        org-wide permission checks)\n    service: OrgAppSettingsService (injected by dependency)\n    user_id: Authenticated user ID (injected by \u0060\u0060require_permission\u0060\u0060)\n\nReturns:\n    OrgAppSettingsResponse: The updated organization app settings\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks the required permission\n    HTTPException: 404 if current organization not found\n    HTTPException: 409 if a concurrent modification is detected\n    HTTPException: 422 if the default LLM is linked to a missing provider\n        connection\n    HTTPException: 400 if validation errors occur (e.g. duplicate names)\n    HTTPException: 500 if update fails",
         "operationId": "UpdateOrgAppSettingsApiOrganizationsAppPost",
         "parameters": [
           {
@@ -17150,6 +17332,57 @@
         ]
       }
     },
+    "/api/admin/warm-runtimes/egress-groups": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List Egress Groups",
+        "description": "The egress groups a sandbox spec may name, from runtime-api.",
+        "operationId": "ListEgressGroupsApiAdminWarmRuntimesEgressGroupsGet",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EgressGroupsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/admin/warm-runtimes": {
       "get": {
         "tags": [
@@ -18293,7 +18526,7 @@
           "Organization Profiles"
         ],
         "summary": "Delete Profile",
-        "description": "Delete an LLM profile.\n\nBlocked with 409 if any of the org\u0027s Agent Profiles still reference this LLM\nprofile by \u0060\u0060llm_profile_ref\u0060\u0060 (the SDK \u0060\u0060find_referrers\u0060\u0060 FK guard), or if\na Model Router names it as classifier or class target \u2014 all collections\nlive on the same org row, so the \u0060\u0060SELECT ... FOR UPDATE\u0060\u0060 lock makes the\nreferrer checks and the delete atomic. Members\u0027 personal Agent Profiles\n(\u0060\u0060org_member.agent_profiles\u0060\u0060) are checked the same way under their row\nlocks; the 409 reports only how many members reference it, since an admin\ncannot see or repoint their profiles.",
+        "description": "Delete an LLM profile.\n\nBlocked with 409 if any of the org\u0027s Agent Profiles still reference this LLM\nprofile by \u0060\u0060llm_profile_ref\u0060\u0060 (the SDK \u0060\u0060find_referrers\u0060\u0060 FK guard), or if\na Model Router names it as classifier or class target \u2014 all collections\nlive on the same org row, so the \u0060\u0060SELECT ... FOR UPDATE\u0060\u0060 lock makes the\nreferrer checks and the delete atomic. Members\u0027 personal Agent Profiles\n(\u0060\u0060org_member.agent_profiles\u0060\u0060) that reference it are moved, under their\nrow locks, to the organization\u0027s default LLM profile, since an admin cannot\nsee or repoint their profiles. With no other default to move them to, the\ndelete is refused with 409.",
         "operationId": "DeleteProfileApiOrganizationsOrgIdProfilesNameDelete",
         "parameters": [
           {
@@ -19122,7 +19355,7 @@
           "Organization Provider Connections"
         ],
         "summary": "Delete Provider Connection",
-        "description": "Delete a provider connection.\n\nBlocked with 409 if any LLM profile still references it by\n\u0060\u0060provider_connection_id\u0060\u0060. Both collections live on the same org row, so\nthe \u0060\u0060SELECT ... FOR UPDATE\u0060\u0060 lock makes the referrer check and the delete\natomic (no TOCTOU window).",
+        "description": "Delete a provider connection.\n\nBlocked with 409 if any LLM profile, or the organization\u0027s default LLM\n(\u0060\u0060org.agent_settings\u0060\u0060), still references it by\n\u0060\u0060provider_connection_id\u0060\u0060. All of them live on the same org row, so the\n\u0060\u0060SELECT ... FOR UPDATE\u0060\u0060 lock makes the referrer check and the delete\natomic (no TOCTOU window). References are never cleared here: the caller\nunlinks or replaces them first.",
         "operationId": "DeleteProviderConnectionApiOrganizationsOrgIdProviderConnectionsConnectionIdDelete",
         "parameters": [
           {
@@ -24368,6 +24601,13 @@
               "string"
             ],
             "format": "uuid"
+          },
+          "token_role": {
+            "title": "Token Role",
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -24427,6 +24667,11 @@
               "string"
             ],
             "format": "uuid"
+          },
+          "token_role": {
+            "title": "Token Role",
+            "type": "string",
+            "default": "full_access"
           },
           "key": {
             "title": "Key",
@@ -24489,6 +24734,11 @@
               "string"
             ],
             "format": "uuid"
+          },
+          "token_role": {
+            "title": "Token Role",
+            "type": "string",
+            "default": "full_access"
           }
         }
       },
@@ -24857,6 +25107,9 @@
             "description": "Fail the start when any additional repository cannot be cloned, instead of starting without it.",
             "default": false
           },
+          "gitlab_broker": {
+            "$ref": "#/components/schemas/AppConversationStartRequestInputGitlabBroker"
+          },
           "suggested_task": {
             "$ref": "#/components/schemas/AppConversationStartRequestInputSuggestedTask"
           },
@@ -25106,6 +25359,9 @@
             "type": "boolean",
             "description": "Fail the start when any additional repository cannot be cloned, instead of starting without it.",
             "default": false
+          },
+          "gitlab_broker": {
+            "$ref": "#/components/schemas/AppConversationStartRequestInputGitlabBroker"
           },
           "suggested_task": {
             "$ref": "#/components/schemas/AppConversationStartRequestInputSuggestedTask"
@@ -28228,6 +28484,15 @@
             },
             "description": "Names of image pull secrets in the sandbox namespace."
           },
+          "egress_group": {
+            "title": "Egress Group",
+            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Named egress group from the runtime-api catalog. Sandboxes of this config are started on a fresh pod labelled with it."
+          },
           "name": {
             "title": "Name",
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
@@ -28595,6 +28860,33 @@
           }
         },
         "description": "General response to an edit operation"
+      },
+      "EgressGroupsResponse": {
+        "title": "EgressGroupsResponse",
+        "required": [
+          "supported",
+          "groups"
+        ],
+        "type": "object",
+        "properties": {
+          "supported": {
+            "title": "Supported",
+            "type": "boolean",
+            "description": "False when runtime-api cannot label sandboxes by group."
+          },
+          "groups": {
+            "title": "Groups",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "label_key": {
+            "title": "Label Key",
+            "type": "string",
+            "default": "sandbox.openhands.dev/egress-group"
+          }
+        }
       },
       "EmailUpdate": {
         "title": "EmailUpdate",
@@ -29858,6 +30150,53 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "GitLabRelayAvailability": {
+        "title": "GitLabRelayAvailability",
+        "required": [
+          "available",
+          "broker_required"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "broker_required": {
+            "title": "Broker Required",
+            "type": "boolean"
+          },
+          "git_provider_id": {
+            "title": "Git Provider Id",
+            "type": [
+              "null",
+              "integer"
+            ]
+          }
+        },
+        "description": "\u0060\u0060available\u0060\u0060: offer the brokered GitLab opt-in, with\n\u0060\u0060git_provider_id\u0060\u0060 the connected GitLab provider a start would use.\n\u0060\u0060broker_required\u0060\u0060: the organization allows GitLab only through brokered\naccess."
+      },
+      "GitLabRelayTargetsModel": {
+        "title": "GitLabRelayTargetsModel",
+        "required": [
+          "enabled",
+          "org_ids"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "org_ids": {
+            "title": "Org Ids",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -37377,6 +37716,14 @@
               "boolean"
             ],
             "description": "Whether the sandbox was taken from a warm pool rather than newly created. Set only in the response to starting a sandbox, and only when the provider reports it."
+          },
+          "egress_group": {
+            "title": "Egress Group",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Named egress group the provider labelled this sandbox with when it was created (see RemoteSandboxSpecInfo.egress_group). None for an ungrouped sandbox and for providers that do not report one."
           }
         },
         "description": "Information about a sandbox."
@@ -37597,6 +37944,9 @@
               "string"
             ]
           },
+          "consumer": {
+            "$ref": "#/components/schemas/SecretLookupReferenceConsumer"
+          },
           "headers": {
             "$ref": "#/components/schemas/SecretLookupReferenceHeadersProperty"
           }
@@ -37641,6 +37991,18 @@
               "null",
               "string"
             ]
+          },
+          "automation_consumer": {
+            "$ref": "#/components/schemas/SecretLookupsRequestAutomationConsumer"
+          },
+          "sandbox_id": {
+            "title": "Sandbox Id",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ]
           }
         },
         "description": "Request body for \u0060\u0060POST .../secret-lookups\u0060\u0060."
@@ -37678,6 +38040,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "consumer_binding": {
+            "$ref": "#/components/schemas/SecretLookupsResponseConsumerBinding"
           }
         },
         "description": "Lookup references for the names that resolve; never a secret value."
@@ -38799,6 +39164,14 @@
               "boolean"
             ],
             "description": "Whether the sandbox was taken from a warm pool rather than newly created. Set only in the response to starting a sandbox, and only when the provider reports it."
+          },
+          "egress_group": {
+            "title": "Egress Group",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Named egress group the provider labelled this sandbox with when it was created (see RemoteSandboxSpecInfo.egress_group). None for an ungrouped sandbox and for providers that do not report one."
           },
           "agent_profile_id": {
             "title": "Agent Profile Id",
@@ -40807,6 +41180,15 @@
               "type": "string"
             },
             "description": "Names of image pull secrets in the sandbox namespace."
+          },
+          "egress_group": {
+            "title": "Egress Group",
+            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Named egress group from the runtime-api catalog. Sandboxes of this config are started on a fresh pod labelled with it."
           }
         }
       },
@@ -40927,6 +41309,15 @@
               "type": "string"
             },
             "description": "Names of image pull secrets in the sandbox namespace."
+          },
+          "egress_group": {
+            "title": "Egress Group",
+            "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Named egress group from the runtime-api catalog. Sandboxes of this config are started on a fresh pod labelled with it."
           },
           "name": {
             "title": "Name",
@@ -42899,6 +43290,40 @@
               "type": "null"
             }
           ]
+        }
+      },
+      "AppConversationStartRequestInputGitlabBroker": {
+        "title": "GitLabBrokerRequest",
+        "required": [
+          "project"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "project": {
+            "title": "Project",
+            "maxLength": 1024,
+            "minLength": 3,
+            "type": "string",
+            "description": "The project path with namespace, exactly as GitLab names it."
+          },
+          "access": {
+            "$ref": "#/components/schemas/GitLabBrokerRequestAccess"
+          }
+        },
+        "description": "Brokered GitLab access (beta, interactive only): the conversation starts in a new sandbox that reaches only this GitLab project, through the relay, and holds no GitLab credential. Refused unless the deployment supports it.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/GitLabBrokerRequest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Brokered GitLab access (beta, interactive only): the conversation starts in a new sandbox that reaches only this GitLab project, through the relay, and holds no GitLab credential. Refused unless the deployment supports it."
         }
       },
       "AppConversationStartRequestInputSuggestedTask": {
@@ -47371,6 +47796,14 @@
               "boolean"
             ],
             "description": "Whether the sandbox was taken from a warm pool rather than newly created. Set only in the response to starting a sandbox, and only when the provider reports it."
+          },
+          "egress_group": {
+            "title": "Egress Group",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Named egress group the provider labelled this sandbox with when it was created (see RemoteSandboxSpecInfo.egress_group). None for an ungrouped sandbox and for providers that do not report one."
           }
         },
         "description": "Information about a sandbox.",
@@ -50941,6 +51374,28 @@
           ]
         }
       },
+      "GitLabBrokerRequestAccess": {
+        "title": "Access",
+        "enum": [
+          "read",
+          "read_write"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GitLabBrokerRequestAccess",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "read",
+              "name": "Read"
+            },
+            {
+              "value": "read_write",
+              "name": "ReadWrite"
+            }
+          ]
+        }
+      },
       "GitProviderCheckResultStatus": {
         "title": "Status",
         "enum": [
@@ -53601,6 +54056,96 @@
             }
           ]
         }
+      },
+      "SecretLookupReferenceConsumer": {
+        "title": "Consumer",
+        "anyOf": [
+          {
+            "title": "Consumer",
+            "enum": [
+              "service",
+              "sandbox"
+            ],
+            "type": "string",
+            "x-ms-enum": {
+              "name": "SecretLookupReferenceConsumer",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "service",
+                  "name": "Service"
+                },
+                {
+                  "value": "sandbox",
+                  "name": "Sandbox"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "SecretLookupsRequestAutomationConsumer": {
+        "title": "Automation Consumer",
+        "anyOf": [
+          {
+            "title": "Automation Consumer",
+            "enum": [
+              "service",
+              "sandbox"
+            ],
+            "type": "string",
+            "x-ms-enum": {
+              "name": "SecretLookupsRequestAutomationConsumer",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "service",
+                  "name": "Service"
+                },
+                {
+                  "value": "sandbox",
+                  "name": "Sandbox"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "SecretLookupsResponseConsumerBinding": {
+        "title": "Consumer Binding",
+        "anyOf": [
+          {
+            "title": "Consumer Binding",
+            "enum": [
+              "service",
+              "sandbox"
+            ],
+            "type": "string",
+            "x-ms-enum": {
+              "name": "SecretLookupsResponseConsumerBinding",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "service",
+                  "name": "Service"
+                },
+                {
+                  "value": "sandbox",
+                  "name": "Sandbox"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "SecurityAnalysisEventSource": {
         "title": "Source",
@@ -57397,7 +57942,7 @@
                   "null",
                   "string"
                 ],
-                "description": "The directory (absolute path) to search in. Defaults to the current working directory."
+                "description": "Absolute path to a file or directory to search. A file path limits the search to that file. Defaults to the current working directory."
               },
               "include": {
                 "title": "Include",
@@ -62870,7 +63415,7 @@
               "search_path": {
                 "title": "Search Path",
                 "type": "string",
-                "description": "The directory that was searched"
+                "description": "The file or directory that was searched"
               },
               "include_pattern": {
                 "title": "Include Pattern",
@@ -71688,6 +72233,26 @@
         }
       }
     },
+    "GitLabBrokerRequest": {
+      "title": "GitLabBrokerRequest",
+      "required": [
+        "project"
+      ],
+      "type": "object",
+      "properties": {
+        "project": {
+          "title": "Project",
+          "maxLength": 1024,
+          "minLength": 3,
+          "type": "string",
+          "description": "The project path with namespace, exactly as GitLab names it."
+        },
+        "access": {
+          "$ref": "#/components/schemas/GitLabBrokerRequestAccess"
+        }
+      },
+      "description": "Opt in to brokered GitLab access for one exact private project (OHE-4328).\n\nThe sandbox then never holds a GitLab credential: its git reaches only\n\u0060\u0060project\u0060\u0060 through the GitLab relay, read-only unless \u0060\u0060access\u0060\u0060 is\n\u0060\u0060read_write\u0060\u0060."
+    },
     "GithubV1CallbackProcessorInput": {
       "title": "GithubV1CallbackProcessor",
       "type": "object",
@@ -71993,7 +72558,7 @@
             "null",
             "string"
           ],
-          "description": "The directory (absolute path) to search in. Defaults to the current working directory."
+          "description": "Absolute path to a file or directory to search. A file path limits the search to that file. Defaults to the current working directory."
         },
         "include": {
           "title": "Include",
@@ -72050,7 +72615,7 @@
         "search_path": {
           "title": "Search Path",
           "type": "string",
-          "description": "The directory that was searched"
+          "description": "The file or directory that was searched"
         },
         "include_pattern": {
           "title": "Include Pattern",
@@ -79386,6 +79951,40 @@
           "type": "null"
         }
       ]
+    },
+    "AppConversationStartRequestOutputGitlabBroker": {
+      "title": "GitLabBrokerRequest",
+      "required": [
+        "project"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "project": {
+          "title": "Project",
+          "maxLength": 1024,
+          "minLength": 3,
+          "type": "string",
+          "description": "The project path with namespace, exactly as GitLab names it."
+        },
+        "access": {
+          "$ref": "#/components/schemas/GitLabBrokerRequestAccess"
+        }
+      },
+      "description": "Brokered GitLab access (beta, interactive only): the conversation starts in a new sandbox that reaches only this GitLab project, through the relay, and holds no GitLab credential. Refused unless the deployment supports it.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/GitLabBrokerRequest"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Brokered GitLab access (beta, interactive only): the conversation starts in a new sandbox that reaches only this GitLab project, through the relay, and holds no GitLab credential. Refused unless the deployment supports it."
+      }
     },
     "AppConversationStartRequestOutputSuggestedTask": {
       "title": "SuggestedTask",
@@ -87274,6 +87873,14 @@
             "boolean"
           ],
           "description": "Whether the sandbox was taken from a warm pool rather than newly created. Set only in the response to starting a sandbox, and only when the provider reports it."
+        },
+        "egress_group": {
+          "title": "Egress Group",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Named egress group the provider labelled this sandbox with when it was created (see RemoteSandboxSpecInfo.egress_group). None for an ungrouped sandbox and for providers that do not report one."
         }
       },
       "description": "Information about a sandbox.",

@@ -33,6 +33,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("not_before") is { } nullNodeNotBefore && nullNodeNotBefore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NotBefore = null;
             if (parseNode.GetChildNode("org_id") is null) { _explicitNullValueOrgId = default!; _explicitNullProperties?.Remove("org_id"); }
             else if (parseNode.GetChildNode("org_id") is { } nullNodeOrgId && nullNodeOrgId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrgId = null;
+            if (parseNode.GetChildNode("token_role") is null) { _explicitNullValueTokenRole = default!; _explicitNullProperties?.Remove("token_role"); }
+            else if (parseNode.GetChildNode("token_role") is { } nullNodeTokenRole && nullNodeTokenRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenRole = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -75,12 +77,23 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The org_id property</summary>
         public Guid? OrgId { get => _explicitNullValueOrgId; set { _explicitNullValueOrgId = value; AdditionalData?.Remove("org_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("org_id"); else _explicitNullProperties?.Remove("org_id"); } }
         private Guid? _explicitNullValueOrgId = default!;
+        /// <summary>The token_role property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TokenRole { get => _explicitNullValueTokenRole; set { _explicitNullValueTokenRole = value; AdditionalData?.Remove("token_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_role"); else _explicitNullProperties?.Remove("token_role"); } }
+        private string? _explicitNullValueTokenRole = default!;
+#nullable restore
+#else
+        public string TokenRole { get => _explicitNullValueTokenRole; set { _explicitNullValueTokenRole = value; AdditionalData?.Remove("token_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_role"); else _explicitNullProperties?.Remove("token_role"); } }
+        private string _explicitNullValueTokenRole = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.ApiKeyCreateResponse"/> and sets the default values.
         /// </summary>
         public ApiKeyCreateResponse()
         {
             AdditionalData = new Dictionary<string, object>();
+            TokenRole = "full_access";
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -98,7 +111,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetDateTimeOffsetValue(); } },
@@ -108,6 +121,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "not_before", n => { NotBefore = n.GetDateTimeOffsetValue(); } },
                 { "org_id", n => { OrgId = n.GetGuidValue(); } },
+                { "token_role", n => { TokenRole = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -125,6 +139,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteDateTimeOffsetValue("not_before", NotBefore);
             writer.WriteGuidValue("org_id", OrgId);
+            writer.WriteStringValue("token_role", TokenRole);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -18,6 +18,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("consumer_binding") is null) { _explicitNullValueConsumerBinding = default!; _explicitNullProperties?.Remove("consumer_binding"); }
+            else if (parseNode.GetChildNode("consumer_binding") is { } nullNodeConsumerBinding && nullNodeConsumerBinding.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConsumerBinding = null;
             if (parseNode.GetChildNode("expires_at") is null) { _explicitNullValueExpiresAt = default!; _explicitNullProperties?.Remove("expires_at"); }
             else if (parseNode.GetChildNode("expires_at") is { } nullNodeExpiresAt && nullNodeExpiresAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpiresAt = null;
             if (parseNode.GetChildNode("lookup_path") is null) { _explicitNullValueLookupPath = default!; _explicitNullProperties?.Remove("lookup_path"); }
@@ -32,6 +34,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The consumer_binding property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.SecretLookupsResponseConsumerBinding? ConsumerBinding { get => _explicitNullValueConsumerBinding; set { _explicitNullValueConsumerBinding = value; AdditionalData?.Remove("consumer_binding"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("consumer_binding"); else _explicitNullProperties?.Remove("consumer_binding"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.SecretLookupsResponseConsumerBinding? _explicitNullValueConsumerBinding = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.SecretLookupsResponseConsumerBinding ConsumerBinding { get => _explicitNullValueConsumerBinding; set { _explicitNullValueConsumerBinding = value; AdditionalData?.Remove("consumer_binding"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("consumer_binding"); else _explicitNullProperties?.Remove("consumer_binding"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.SecretLookupsResponseConsumerBinding _explicitNullValueConsumerBinding = default!;
+#endif
         /// <summary>The expires_at property</summary>
         public DateTimeOffset? ExpiresAt { get => _explicitNullValueExpiresAt; set { _explicitNullValueExpiresAt = value; AdditionalData?.Remove("expires_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expires_at"); else _explicitNullProperties?.Remove("expires_at"); } }
         private DateTimeOffset? _explicitNullValueExpiresAt = default!;
@@ -98,8 +110,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "consumer_binding", n => { ConsumerBinding = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SecretLookupsResponseConsumerBinding>(global::Soenneker.OpenHands.OpenApiClient.Models.SecretLookupsResponseConsumerBinding.CreateFromDiscriminatorValue); } },
                 { "expires_at", n => { ExpiresAt = n.GetDateTimeOffsetValue(); } },
                 { "lookup_path", n => { LookupPath = n.GetStringValue(); } },
                 { "lookup_url", n => { LookupUrl = n.GetStringValue(); } },
@@ -114,6 +127,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SecretLookupsResponseConsumerBinding>("consumer_binding", ConsumerBinding);
             writer.WriteDateTimeOffsetValue("expires_at", ExpiresAt);
             writer.WriteStringValue("lookup_path", LookupPath);
             writer.WriteStringValue("lookup_url", LookupUrl);

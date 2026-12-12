@@ -26,6 +26,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("created_by_user_id") is { } nullNodeCreatedByUserId && nullNodeCreatedByUserId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedByUserId = null;
             if (parseNode.GetChildNode("credential_org_id") is null) { _explicitNullValueCredentialOrgId = default!; _explicitNullProperties?.Remove("credential_org_id"); }
             else if (parseNode.GetChildNode("credential_org_id") is { } nullNodeCredentialOrgId && nullNodeCredentialOrgId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CredentialOrgId = null;
+            if (parseNode.GetChildNode("egress_group") is null) { _explicitNullValueEgressGroup = default!; _explicitNullProperties?.Remove("egress_group"); }
+            else if (parseNode.GetChildNode("egress_group") is { } nullNodeEgressGroup && nullNodeEgressGroup.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EgressGroup = null;
             if (parseNode.GetChildNode("exposed_urls") is null) { _explicitNullValueExposedUrls = default!; _explicitNullProperties?.Remove("exposed_urls"); }
             else if (parseNode.GetChildNode("exposed_urls") is { } nullNodeExposedUrls && nullNodeExposedUrls.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExposedUrls = null;
             if (parseNode.GetChildNode("from_warm_pool") is null) { _explicitNullValueFromWarmPool = default!; _explicitNullProperties?.Remove("from_warm_pool"); }
@@ -76,6 +78,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The credential_org_id property</summary>
         public Guid? CredentialOrgId { get => _explicitNullValueCredentialOrgId; set { _explicitNullValueCredentialOrgId = value; AdditionalData?.Remove("credential_org_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credential_org_id"); else _explicitNullProperties?.Remove("credential_org_id"); } }
         private Guid? _explicitNullValueCredentialOrgId = default!;
+        /// <summary>Named egress group the provider labelled this sandbox with when it was created (see RemoteSandboxSpecInfo.egress_group). None for an ungrouped sandbox and for providers that do not report one.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EgressGroup { get => _explicitNullValueEgressGroup; set { _explicitNullValueEgressGroup = value; AdditionalData?.Remove("egress_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("egress_group"); else _explicitNullProperties?.Remove("egress_group"); } }
+        private string? _explicitNullValueEgressGroup = default!;
+#nullable restore
+#else
+        public string EgressGroup { get => _explicitNullValueEgressGroup; set { _explicitNullValueEgressGroup = value; AdditionalData?.Remove("egress_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("egress_group"); else _explicitNullProperties?.Remove("egress_group"); } }
+        private string _explicitNullValueEgressGroup = default!;
+#endif
         /// <summary>URLs exposed by the sandbox (App server, Vscode, etc...)Sandboxes with a status STARTING / PAUSED / ERROR may not return urls.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -178,12 +190,13 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "agent_profile_id", n => { AgentProfileId = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_by_user_id", n => { CreatedByUserId = n.GetStringValue(); } },
                 { "credential_org_id", n => { CredentialOrgId = n.GetGuidValue(); } },
+                { "egress_group", n => { EgressGroup = n.GetStringValue(); } },
                 { "exposed_urls", n => { ExposedUrls = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.ExposedUrl>(global::Soenneker.OpenHands.OpenApiClient.Models.ExposedUrl.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "from_warm_pool", n => { FromWarmPool = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -207,6 +220,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("created_by_user_id", CreatedByUserId);
             writer.WriteGuidValue("credential_org_id", CredentialOrgId);
+            writer.WriteStringValue("egress_group", EgressGroup);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.ExposedUrl>("exposed_urls", ExposedUrls);
             writer.WriteBoolValue("from_warm_pool", FromWarmPool);
             writer.WriteStringValue("id", Id);

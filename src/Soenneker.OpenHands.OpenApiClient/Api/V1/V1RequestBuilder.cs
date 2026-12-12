@@ -7,6 +7,7 @@ using Soenneker.OpenHands.OpenApiClient.Api.V1.Config;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Conversation;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Conversations;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Git;
+using Soenneker.OpenHands.OpenApiClient.Api.V1.GitlabRelay;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Mcp;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.Release;
 using Soenneker.OpenHands.OpenApiClient.Api.V1.SandboxSpecs;
@@ -53,6 +54,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1
         public global::Soenneker.OpenHands.OpenApiClient.Api.V1.Git.GitRequestBuilder Git
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.Git.GitRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The gitlabRelay property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.V1.GitlabRelay.GitlabRelayRequestBuilder GitlabRelay
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.V1.GitlabRelay.GitlabRelayRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The mcp property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.V1.Mcp.McpRequestBuilder Mcp

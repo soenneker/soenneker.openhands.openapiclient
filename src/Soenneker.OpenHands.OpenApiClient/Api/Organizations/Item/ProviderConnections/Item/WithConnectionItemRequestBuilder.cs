@@ -34,7 +34,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ProviderConne
         {
         }
         /// <summary>
-        /// Delete a provider connection.Blocked with 409 if any LLM profile still references it by``provider_connection_id``. Both collections live on the same org row, sothe ``SELECT ... FOR UPDATE`` lock makes the referrer check and the deleteatomic (no TOCTOU window).
+        /// Delete a provider connection.Blocked with 409 if any LLM profile, or the organization&apos;s default LLM(``org.agent_settings``), still references it by``provider_connection_id``. All of them live on the same org row, so the``SELECT ... FOR UPDATE`` lock makes the referrer check and the deleteatomic (no TOCTOU window). References are never cleared here: the callerunlinks or replaces them first.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.ProviderConnectionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -86,7 +86,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ProviderConne
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.ProviderConnectionResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.ProviderConnectionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a provider connection.Blocked with 409 if any LLM profile still references it by``provider_connection_id``. Both collections live on the same org row, sothe ``SELECT ... FOR UPDATE`` lock makes the referrer check and the deleteatomic (no TOCTOU window).
+        /// Delete a provider connection.Blocked with 409 if any LLM profile, or the organization&apos;s default LLM(``org.agent_settings``), still references it by``provider_connection_id``. All of them live on the same org row, so the``SELECT ... FOR UPDATE`` lock makes the referrer check and the deleteatomic (no TOCTOU window). References are never cleared here: the callerunlinks or replaces them first.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -37,7 +37,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string Include { get => _explicitNullValueInclude; set { _explicitNullValueInclude = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include"); else _explicitNullProperties?.Remove("include"); } }
         private string _explicitNullValueInclude = default!;
 #endif
-        /// <summary>The directory (absolute path) to search in. Defaults to the current working directory.</summary>
+        /// <summary>Absolute path to a file or directory to search. A file path limits the search to that file. Defaults to the current working directory.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }

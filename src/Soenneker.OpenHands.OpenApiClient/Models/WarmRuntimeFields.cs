@@ -23,6 +23,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("command") is { } nullNodeCommand && nullNodeCommand.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Command = null;
             if (parseNode.GetChildNode("count") is null) { _explicitNullValueCount = default!; _explicitNullProperties?.Remove("count"); }
             else if (parseNode.GetChildNode("count") is { } nullNodeCount && nullNodeCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Count = null;
+            if (parseNode.GetChildNode("egress_group") is null) { _explicitNullValueEgressGroup = default!; _explicitNullProperties?.Remove("egress_group"); }
+            else if (parseNode.GetChildNode("egress_group") is { } nullNodeEgressGroup && nullNodeEgressGroup.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EgressGroup = null;
             if (parseNode.GetChildNode("environment") is null) { _explicitNullValueEnvironment = default!; _explicitNullProperties?.Remove("environment"); }
             else if (parseNode.GetChildNode("environment") is { } nullNodeEnvironment && nullNodeEnvironment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Environment = null;
             if (parseNode.GetChildNode("fs_group") is null) { _explicitNullValueFsGroup = default!; _explicitNullProperties?.Remove("fs_group"); }
@@ -72,6 +74,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The count property</summary>
         public int? Count { get => _explicitNullValueCount; set { _explicitNullValueCount = value; AdditionalData?.Remove("count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("count"); else _explicitNullProperties?.Remove("count"); } }
         private int? _explicitNullValueCount = default!;
+        /// <summary>Named egress group from the runtime-api catalog. Sandboxes of this config are started on a fresh pod labelled with it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EgressGroup { get => _explicitNullValueEgressGroup; set { _explicitNullValueEgressGroup = value; AdditionalData?.Remove("egress_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("egress_group"); else _explicitNullProperties?.Remove("egress_group"); } }
+        private string? _explicitNullValueEgressGroup = default!;
+#nullable restore
+#else
+        public string EgressGroup { get => _explicitNullValueEgressGroup; set { _explicitNullValueEgressGroup = value; AdditionalData?.Remove("egress_group"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("egress_group"); else _explicitNullProperties?.Remove("egress_group"); } }
+        private string _explicitNullValueEgressGroup = default!;
+#endif
         /// <summary>The environment property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -170,11 +182,12 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "args", n => { Args = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "command", n => { Command = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "count", n => { Count = n.GetIntValue(); } },
+                { "egress_group", n => { EgressGroup = n.GetStringValue(); } },
                 { "environment", n => { Environment = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.WarmRuntimeFieldsEnvironmentProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.WarmRuntimeFieldsEnvironmentProperty.CreateFromDiscriminatorValue); } },
                 { "fs_group", n => { FsGroup = n.GetIntValue(); } },
                 { "fuse_s3_mount", n => { FuseS3Mount = n.GetBoolValue(); } },
@@ -198,6 +211,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("args", Args);
             writer.WriteCollectionOfPrimitiveValues<string>("command", Command);
             writer.WriteIntValue("count", Count);
+            writer.WriteStringValue("egress_group", EgressGroup);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.WarmRuntimeFieldsEnvironmentProperty>("environment", Environment);
             writer.WriteIntValue("fs_group", FsGroup);
             writer.WriteBoolValue("fuse_s3_mount", FuseS3Mount);

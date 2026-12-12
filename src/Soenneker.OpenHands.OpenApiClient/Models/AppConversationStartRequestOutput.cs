@@ -32,6 +32,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("disabled_skills") is { } nullNodeDisabledSkills && nullNodeDisabledSkills.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisabledSkills = null;
             if (parseNode.GetChildNode("generate_title_on_submit") is null) { _explicitNullValueGenerateTitleOnSubmit = default!; _explicitNullProperties?.Remove("generate_title_on_submit"); }
             else if (parseNode.GetChildNode("generate_title_on_submit") is { } nullNodeGenerateTitleOnSubmit && nullNodeGenerateTitleOnSubmit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GenerateTitleOnSubmit = null;
+            if (parseNode.GetChildNode("gitlab_broker") is null) { _explicitNullValueGitlabBroker = default!; _explicitNullProperties?.Remove("gitlab_broker"); }
+            else if (parseNode.GetChildNode("gitlab_broker") is { } nullNodeGitlabBroker && nullNodeGitlabBroker.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitlabBroker = null;
             if (parseNode.GetChildNode("git_provider") is null) { _explicitNullValueGitProvider = default!; _explicitNullProperties?.Remove("git_provider"); }
             else if (parseNode.GetChildNode("git_provider") is { } nullNodeGitProvider && nullNodeGitProvider.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitProvider = null;
             if (parseNode.GetChildNode("git_provider_id") is null) { _explicitNullValueGitProviderId = default!; _explicitNullProperties?.Remove("git_provider_id"); }
@@ -141,6 +143,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The generate_title_on_submit property</summary>
         public bool? GenerateTitleOnSubmit { get => _explicitNullValueGenerateTitleOnSubmit; set { _explicitNullValueGenerateTitleOnSubmit = value; AdditionalData?.Remove("generate_title_on_submit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("generate_title_on_submit"); else _explicitNullProperties?.Remove("generate_title_on_submit"); } }
         private bool? _explicitNullValueGenerateTitleOnSubmit = default!;
+        /// <summary>Brokered GitLab access (beta, interactive only): the conversation starts in a new sandbox that reaches only this GitLab project, through the relay, and holds no GitLab credential. Refused unless the deployment supports it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputGitlabBroker? GitlabBroker { get => _explicitNullValueGitlabBroker; set { _explicitNullValueGitlabBroker = value; AdditionalData?.Remove("gitlab_broker"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_broker"); else _explicitNullProperties?.Remove("gitlab_broker"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputGitlabBroker? _explicitNullValueGitlabBroker = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputGitlabBroker GitlabBroker { get => _explicitNullValueGitlabBroker; set { _explicitNullValueGitlabBroker = value; AdditionalData?.Remove("gitlab_broker"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlab_broker"); else _explicitNullProperties?.Remove("gitlab_broker"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputGitlabBroker _explicitNullValueGitlabBroker = default!;
+#endif
         /// <summary>The git_provider property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType? GitProvider { get => _explicitNullValueGitProvider; set { _explicitNullValueGitProvider = value; AdditionalData?.Remove("git_provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("git_provider"); else _explicitNullProperties?.Remove("git_provider"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType? _explicitNullValueGitProvider = default!;
@@ -398,7 +410,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(35)
+            return new Dictionary<string, Action<IParseNode>>(36)
             {
                 { "additional_repositories", n => { AdditionalRepositories = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.AdditionalRepositoryRequest>(global::Soenneker.OpenHands.OpenApiClient.Models.AdditionalRepositoryRequest.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "agent_profile_id", n => { AgentProfileId = n.GetStringValue(); } },
@@ -409,6 +421,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "generate_title_on_submit", n => { GenerateTitleOnSubmit = n.GetBoolValue(); } },
                 { "git_provider", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueGitProvider = default; _explicitNullProperties?.Remove("git_provider"); AdditionalData["git_provider"] = unknown; } else { GitProvider = parsed; AdditionalData.Remove("git_provider"); } } },
                 { "git_provider_id", n => { GitProviderId = n.GetIntValue(); } },
+                { "gitlab_broker", n => { GitlabBroker = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputGitlabBroker>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputGitlabBroker.CreateFromDiscriminatorValue); } },
                 { "initial_message", n => { InitialMessage = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputInitialMessage>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputInitialMessage.CreateFromDiscriminatorValue); } },
                 { "llm_model", n => { LlmModel = n.GetStringValue(); } },
                 { "llm_profile", n => { LlmProfile = n.GetStringValue(); } },
@@ -451,6 +464,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteGuidValue("conversation_id", ConversationId);
             writer.WriteCollectionOfPrimitiveValues<string>("disabled_skills", DisabledSkills);
             writer.WriteBoolValue("generate_title_on_submit", GenerateTitleOnSubmit);
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputGitlabBroker>("gitlab_broker", GitlabBroker);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ProviderType>("git_provider", GitProvider);
             writer.WriteIntValue("git_provider_id", GitProviderId);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestInputInitialMessage>("initial_message", InitialMessage);

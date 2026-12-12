@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.EgressGroups;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -18,6 +19,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WarmRuntimesRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The egressGroups property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.EgressGroups.EgressGroupsRequestBuilder EgressGroups
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.EgressGroups.EgressGroupsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.OpenHands.OpenApiClient.api.admin.warmRuntimes.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Admin.WarmRuntimes.Item.WithNameItemRequestBuilder"/></returns>

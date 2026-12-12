@@ -78,7 +78,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string Pattern { get => _explicitNullValuePattern; set { _explicitNullValuePattern = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pattern"); else _explicitNullProperties?.Remove("pattern"); } }
         private string _explicitNullValuePattern = default!;
 #endif
-        /// <summary>The directory that was searched</summary>
+        /// <summary>The file or directory that was searched</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SearchPath { get => _explicitNullValueSearchPath; set { _explicitNullValueSearchPath = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_path"); else _explicitNullProperties?.Remove("search_path"); } }

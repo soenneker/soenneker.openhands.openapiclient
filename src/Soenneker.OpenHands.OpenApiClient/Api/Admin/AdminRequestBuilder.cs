@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.DirectoryNamespace;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.FeatureFlags;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.GitlabRelay;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.InstanceSettings;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.ModelsRequests;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.OauthProviders;
@@ -37,6 +38,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.FeatureFlags.FeatureFlagsRequestBuilder FeatureFlags
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.FeatureFlags.FeatureFlagsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The gitlabRelay property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.GitlabRelay.GitlabRelayRequestBuilder GitlabRelay
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.GitlabRelay.GitlabRelayRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The instanceSettings property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.InstanceSettings.InstanceSettingsRequestBuilder InstanceSettings
