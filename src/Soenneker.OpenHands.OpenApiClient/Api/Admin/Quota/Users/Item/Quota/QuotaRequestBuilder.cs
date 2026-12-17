@@ -34,6 +34,31 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.Users.Item.Quota
         {
         }
         /// <summary>
+        /// Read the stored global override rather than the resolved effective limit.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.UserQuotaResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.OpenHands.OpenApiClient.Models.HttpValidationError">When receiving a 422 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.UserQuotaResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.Users.Item.Quota.QuotaRequestBuilder.QuotaRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.UserQuotaResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.Users.Item.Quota.QuotaRequestBuilder.QuotaRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "422", global::Soenneker.OpenHands.OpenApiClient.Models.HttpValidationError.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.UserQuotaResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.UserQuotaResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Set or clear a user&apos;s global override without a quota increase request.Requires instance superadmin permission and cookie or unbound API-keyauthentication: an org-bound key must not change a cross-org setting.This does not verify the user&apos;s work email or change request statuses.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.UserQuotaResponse"/></returns>
@@ -59,6 +84,25 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.Users.Item.Quota
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.UserQuotaResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.UserQuotaResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Read the stored global override rather than the resolved effective limit.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.Users.Item.Quota.QuotaRequestBuilder.QuotaRequestBuilderGetQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.Users.Item.Quota.QuotaRequestBuilder.QuotaRequestBuilderGetQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
         }
         /// <summary>
         /// Set or clear a user&apos;s global override without a quota increase request.Requires instance superadmin permission and cookie or unbound API-keyauthentication: an org-bound key must not change a cross-org setting.This does not verify the user&apos;s work email or change request statuses.
@@ -90,6 +134,17 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.Users.Item.Quota
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.Users.Item.Quota.QuotaRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota.Users.Item.Quota.QuotaRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Read the stored global override rather than the resolved effective limit.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class QuotaRequestBuilderGetQueryParameters 
+        {
+            #pragma warning disable CS1591
+            [QueryParameter("org_id")]
+            public Guid? OrgId { get; set; }
+            #pragma warning restore CS1591
         }
         /// <summary>
         /// Set or clear a user&apos;s global override without a quota increase request.Requires instance superadmin permission and cookie or unbound API-keyauthentication: an org-bound key must not change a cross-org setting.This does not verify the user&apos;s work email or change request statuses.

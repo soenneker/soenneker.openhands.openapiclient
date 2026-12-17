@@ -69,6 +69,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_service_accounts") is { } nullNodeEnableServiceAccounts && nullNodeEnableServiceAccounts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableServiceAccounts = null;
             if (parseNode.GetChildNode("enable_super_admin") is null) { _explicitNullValueEnableSuperAdmin = default!; _explicitNullProperties?.Remove("enable_super_admin"); }
             else if (parseNode.GetChildNode("enable_super_admin") is { } nullNodeEnableSuperAdmin && nullNodeEnableSuperAdmin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableSuperAdmin = null;
+            if (parseNode.GetChildNode("enable_unified_agent_profiles") is null) { _explicitNullValueEnableUnifiedAgentProfiles = default!; _explicitNullProperties?.Remove("enable_unified_agent_profiles"); }
+            else if (parseNode.GetChildNode("enable_unified_agent_profiles") is { } nullNodeEnableUnifiedAgentProfiles && nullNodeEnableUnifiedAgentProfiles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableUnifiedAgentProfiles = null;
             if (parseNode.GetChildNode("github_scope_repo_search_to_installations") is null) { _explicitNullValueGithubScopeRepoSearchToInstallations = default!; _explicitNullProperties?.Remove("github_scope_repo_search_to_installations"); }
             else if (parseNode.GetChildNode("github_scope_repo_search_to_installations") is { } nullNodeGithubScopeRepoSearchToInstallations && nullNodeGithubScopeRepoSearchToInstallations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GithubScopeRepoSearchToInstallations = null;
             if (parseNode.GetChildNode("hide_billing_page") is null) { _explicitNullValueHideBillingPage = default!; _explicitNullProperties?.Remove("hide_billing_page"); }
@@ -172,6 +174,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The enable_super_admin property</summary>
         public bool? EnableSuperAdmin { get => _explicitNullValueEnableSuperAdmin; set { _explicitNullValueEnableSuperAdmin = value; AdditionalData?.Remove("enable_super_admin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_super_admin"); else _explicitNullProperties?.Remove("enable_super_admin"); } }
         private bool? _explicitNullValueEnableSuperAdmin = default!;
+        /// <summary>The enable_unified_agent_profiles property</summary>
+        public bool? EnableUnifiedAgentProfiles { get => _explicitNullValueEnableUnifiedAgentProfiles; set { _explicitNullValueEnableUnifiedAgentProfiles = value; AdditionalData?.Remove("enable_unified_agent_profiles"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_unified_agent_profiles"); else _explicitNullProperties?.Remove("enable_unified_agent_profiles"); } }
+        private bool? _explicitNullValueEnableUnifiedAgentProfiles = default!;
         /// <summary>The github_scope_repo_search_to_installations property</summary>
         public bool? GithubScopeRepoSearchToInstallations { get => _explicitNullValueGithubScopeRepoSearchToInstallations; set { _explicitNullValueGithubScopeRepoSearchToInstallations = value; AdditionalData?.Remove("github_scope_repo_search_to_installations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("github_scope_repo_search_to_installations"); else _explicitNullProperties?.Remove("github_scope_repo_search_to_installations"); } }
         private bool? _explicitNullValueGithubScopeRepoSearchToInstallations = default!;
@@ -224,6 +229,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             EnableSecretProxy = false;
             EnableServiceAccounts = false;
             EnableSuperAdmin = false;
+            EnableUnifiedAgentProfiles = false;
             GithubScopeRepoSearchToInstallations = false;
             HideBillingPage = false;
             HideIntegrationsPage = false;
@@ -248,7 +254,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(33)
+            return new Dictionary<string, Action<IParseNode>>(34)
             {
                 { "allow_user_llm_configuration", n => { AllowUserLlmConfiguration = n.GetBoolValue(); } },
                 { "deployment_mode", n => { DeploymentMode = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.WebClientFeatureFlagsDeploymentMode>(global::Soenneker.OpenHands.OpenApiClient.Models.WebClientFeatureFlagsDeploymentMode.CreateFromDiscriminatorValue); } },
@@ -276,6 +282,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "enable_secret_proxy", n => { EnableSecretProxy = n.GetBoolValue(); } },
                 { "enable_service_accounts", n => { EnableServiceAccounts = n.GetBoolValue(); } },
                 { "enable_super_admin", n => { EnableSuperAdmin = n.GetBoolValue(); } },
+                { "enable_unified_agent_profiles", n => { EnableUnifiedAgentProfiles = n.GetBoolValue(); } },
                 { "github_scope_repo_search_to_installations", n => { GithubScopeRepoSearchToInstallations = n.GetBoolValue(); } },
                 { "hide_billing_page", n => { HideBillingPage = n.GetBoolValue(); } },
                 { "hide_integrations_page", n => { HideIntegrationsPage = n.GetBoolValue(); } },
@@ -318,6 +325,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("enable_secret_proxy", EnableSecretProxy);
             writer.WriteBoolValue("enable_service_accounts", EnableServiceAccounts);
             writer.WriteBoolValue("enable_super_admin", EnableSuperAdmin);
+            writer.WriteBoolValue("enable_unified_agent_profiles", EnableUnifiedAgentProfiles);
             writer.WriteBoolValue("github_scope_repo_search_to_installations", GithubScopeRepoSearchToInstallations);
             writer.WriteBoolValue("hide_billing_page", HideBillingPage);
             writer.WriteBoolValue("hide_integrations_page", HideIntegrationsPage);

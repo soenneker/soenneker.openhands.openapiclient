@@ -27,6 +27,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("container_memory") is { } nullNodeContainerMemory && nullNodeContainerMemory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContainerMemory = null;
             if (parseNode.GetChildNode("default_runtime") is null) { _explicitNullValueDefaultRuntime = default!; _explicitNullProperties?.Remove("default_runtime"); }
             else if (parseNode.GetChildNode("default_runtime") is { } nullNodeDefaultRuntime && nullNodeDefaultRuntime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultRuntime = null;
+            if (parseNode.GetChildNode("max_budget_per_run") is null) { _explicitNullValueMaxBudgetPerRun = default!; _explicitNullProperties?.Remove("max_budget_per_run"); }
+            else if (parseNode.GetChildNode("max_budget_per_run") is { } nullNodeMaxBudgetPerRun && nullNodeMaxBudgetPerRun.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxBudgetPerRun = null;
             if (parseNode.GetChildNode("max_iterations") is null) { _explicitNullValueMaxIterations = default!; _explicitNullProperties?.Remove("max_iterations"); }
             else if (parseNode.GetChildNode("max_iterations") is { } nullNodeMaxIterations && nullNodeMaxIterations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxIterations = null;
             if (parseNode.GetChildNode("schema_version") is null) { _explicitNullValueSchemaVersion = default!; _explicitNullProperties?.Remove("schema_version"); }
@@ -72,6 +74,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>Where new conversations run: in the workspace on the host, in a new git worktree of it, or in their own Docker container (which needs a server that offers it).</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsDefaultRuntime? DefaultRuntime { get => _explicitNullValueDefaultRuntime; set { _explicitNullValueDefaultRuntime = value; AdditionalData?.Remove("default_runtime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default_runtime"); else _explicitNullProperties?.Remove("default_runtime"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsDefaultRuntime? _explicitNullValueDefaultRuntime = default!;
+        /// <summary>Default maximum accumulated LLM cost, in USD, for new conversations. Each new conversation stops once its cost reaches it. Changing it does not affect existing conversations. Leave empty for no limit.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsMaxBudgetPerRun? MaxBudgetPerRun { get => _explicitNullValueMaxBudgetPerRun; set { _explicitNullValueMaxBudgetPerRun = value; AdditionalData?.Remove("max_budget_per_run"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_budget_per_run"); else _explicitNullProperties?.Remove("max_budget_per_run"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsMaxBudgetPerRun? _explicitNullValueMaxBudgetPerRun = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsMaxBudgetPerRun MaxBudgetPerRun { get => _explicitNullValueMaxBudgetPerRun; set { _explicitNullValueMaxBudgetPerRun = value; AdditionalData?.Remove("max_budget_per_run"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_budget_per_run"); else _explicitNullProperties?.Remove("max_budget_per_run"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsMaxBudgetPerRun _explicitNullValueMaxBudgetPerRun = default!;
+#endif
         /// <summary>Maximum number of iterations the conversation will run before stopping.</summary>
         public int? MaxIterations { get => _explicitNullValueMaxIterations; set { _explicitNullValueMaxIterations = value; AdditionalData?.Remove("max_iterations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_iterations"); else _explicitNullProperties?.Remove("max_iterations"); } }
         private int? _explicitNullValueMaxIterations = default!;
@@ -132,13 +144,14 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "confirmation_mode", n => { ConfirmationMode = n.GetBoolValue(); } },
                 { "container_browser", n => { ContainerBrowser = n.GetBoolValue(); } },
                 { "container_cpus", n => { ContainerCpus = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsContainerCpus>(global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsContainerCpus.CreateFromDiscriminatorValue); } },
                 { "container_memory", n => { ContainerMemory = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsContainerMemory>(global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsContainerMemory.CreateFromDiscriminatorValue); } },
                 { "default_runtime", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsDefaultRuntime>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDefaultRuntime = default; _explicitNullProperties?.Remove("default_runtime"); AdditionalData["default_runtime"] = unknown; } else { DefaultRuntime = parsed; AdditionalData.Remove("default_runtime"); } } },
+                { "max_budget_per_run", n => { MaxBudgetPerRun = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsMaxBudgetPerRun>(global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsMaxBudgetPerRun.CreateFromDiscriminatorValue); } },
                 { "max_iterations", n => { MaxIterations = n.GetIntValue(); } },
                 { "schema_version", n => { SchemaVersion = n.GetIntValue(); } },
                 { "security_analyzer", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsSecurityAnalyzerAnyOf1>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSecurityAnalyzer = default; _explicitNullProperties?.Remove("security_analyzer"); AdditionalData["security_analyzer"] = unknown; } else { SecurityAnalyzer = parsed; AdditionalData.Remove("security_analyzer"); } } },
@@ -159,6 +172,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsContainerCpus>("container_cpus", ContainerCpus);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsContainerMemory>("container_memory", ContainerMemory);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsDefaultRuntime>("default_runtime", DefaultRuntime);
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsMaxBudgetPerRun>("max_budget_per_run", MaxBudgetPerRun);
             writer.WriteIntValue("max_iterations", MaxIterations);
             writer.WriteIntValue("schema_version", SchemaVersion);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationSettingsSecurityAnalyzerAnyOf1>("security_analyzer", SecurityAnalyzer);

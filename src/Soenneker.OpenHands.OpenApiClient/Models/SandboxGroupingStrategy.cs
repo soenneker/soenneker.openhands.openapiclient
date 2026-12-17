@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenHands.OpenApiClient.Models
 {
-    /// <summary>Strategy for grouping conversations within sandboxes.</summary>
+    /// <summary>Where a new conversation starts: a sandbox of its own, or a running one.There are two options. ``NO_GROUPING`` is &quot;New sandbox&quot;, the default.``GROUP_BY_NEWEST`` is &quot;New workspace in an existing sandbox&quot;. The otherthree members are earlier ways of choosing a sandbox to share; they stay sostored values and deployment settings still load, and they mean``GROUP_BY_NEWEST`` (see ``canonical_sandbox_grouping_strategy``).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SandboxGroupingStrategy
     {

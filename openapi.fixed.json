@@ -3,7 +3,7 @@
   "info": {
     "title": "OpenHands",
     "description": "OpenHands: Code Less, Make More",
-    "version": "1.112.0"
+    "version": "1.115.0"
   },
   "paths": {
     "/api/v1/conversation/{conversationId}/events/search": {
@@ -1408,7 +1408,7 @@
           "Conversations"
         ],
         "summary": "Read Conversation File",
-        "description": "Read a file from a specific conversation\u0027s sandbox workspace.\n\nReturns the content of the file at the specified path if it exists, otherwise returns an empty string.\n\nArgs:\n    conversation_id: The UUID of the conversation\n    file_path: Path to the file to read within the sandbox workspace\n    repository: Folder name of the repository the path is relative to;\n        the primary repository by default\n\nReturns:\n    The content of the file or an empty string if the file doesn\u0027t exist",
+        "description": "Read a file from a specific conversation\u0027s sandbox workspace.\n\nReturns the content of the file at the specified path if it exists,\notherwise returns an empty string. A path outside the conversation\nworkspace is a 404 rather than an empty string.\n\nArgs:\n    conversation_id: The UUID of the conversation\n    file_path: Path to the file to read within the sandbox workspace; an\n        empty value defaults to the resolved plan artifact (see\n        \u0060\u0060get_conversation_plan\u0060\u0060)\n    repository: Folder name of the repository the path is relative to;\n        the primary repository by default. Ignored when \u0060\u0060file_path\u0060\u0060 is\n        empty, since the planner is only ever given the default root\u0027s\n        plan path.\n\nReturns:\n    The content of the file, or an empty string if the file doesn\u0027t exist.",
         "operationId": "ReadConversationFileApiV1AppConversationsConversationIdFileGet",
         "parameters": [
           {
@@ -1425,9 +1425,9 @@
             "name": "file_path",
             "in": "query",
             "schema": {
-              "title": "Path to the file to read within the sandbox workspace",
+              "title": "Path to the file to read within the sandbox workspace; an empty value reads the conversation plan artifact",
               "type": "string",
-              "default": "/workspace/project/PLAN.md"
+              "default": ""
             }
           },
           {
@@ -1451,6 +1451,55 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ResponseReadConversationFileApiV1AppConversationsConversationIdFileGetSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/app-conversations/{conversationId}/plan": {
+      "get": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Get Conversation Plan",
+        "description": "Resolve and read the conversation\u0027s PLAN.md plan artifact.\n\nThe path is computed exactly as the planner computed it at launch \u2014 the\nprimary repository\u0027s folder (or the working folder when there is none)\nresolved from the launch-pinned working directory, joined with the\nprovider-specific plan config directory \u2014 so Preview and Build read the\nfile the planner wrote rather than a guessed location. The planner is\nonly ever given one plan path (the default root\u0027s), so this endpoint\ntakes no \u0060\u0060repository\u0060\u0060 parameter: one would resolve\n\u0060\u0060{that folder}/.../PLAN.md\u0060\u0060, a path the planner never writes. Returns\n\u0060\u0060exists=False\u0060\u0060 and \u0060\u0060content=\u0022\u0022\u0060\u0060 when the runtime reports no plan file;\nany other runtime failure is a 502.",
+        "operationId": "GetConversationPlanApiV1AppConversationsConversationIdPlanGet",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationPlanArtifact"
                 }
               }
             }
@@ -2119,7 +2168,7 @@
           "Sandbox"
         ],
         "summary": "Start Sandbox With Agent Profile",
-        "description": "Start a sandbox on an Agent Profile\u0027s sandbox spec.\n\nThe profile resolves as a conversation launch with it would in the\ncaller\u0027s effective organization, so a profile that cannot launch is\nrefused here, before anything is allocated. A profile without a sandbox\nspec gets the organization\u0027s default, then the deployment\u0027s. With Agent\nProfiles off, the sandbox starts as \u0060\u0060POST \u0027\u0027\u0060\u0060 would and\n\u0060\u0060agent_profile_id\u0060\u0060 is None.",
+        "description": "Start a sandbox on an Agent Profile\u0027s sandbox spec.\n\nThe profile resolves as a conversation launch with it would in the\ncaller\u0027s effective organization, so a profile that cannot launch is\nrefused here, before anything is allocated. A profile without a sandbox\nspec gets the organization\u0027s default, then the deployment\u0027s. With Agent\nProfiles off, the sandbox starts as \u0060\u0060POST \u0027\u0027\u0060\u0060 would and\n\u0060\u0060agent_profile_id\u0060\u0060 is None.\n\nWith \u0060\u0060allow_shared_sandbox\u0060\u0060 the profile\u0027s sandbox option applies as it\ndoes to a conversation launch. A profile set to \u0022New workspace in an\nexisting sandbox\u0022 gets the newest running sandbox that was started with\nit (\u0060\u0060reused\u0060\u0060), or a new one that later launches may join. Either is\n\u0060\u0060shared\u0060\u0060. Without the flag, or for a \u0022New sandbox\u0022 profile, the caller\ngets a sandbox of its own, as before.",
         "operationId": "StartSandboxWithAgentProfileApiV1SandboxesStartWithAgentProfilePost",
         "requestBody": {
           "content": {
@@ -2212,7 +2261,7 @@
           "Sandbox"
         ],
         "summary": "Resume Sandbox",
-        "description": "Resume a paused sandbox.\n\nIdempotent: a sandbox that is already STARTING or RUNNING returns 200\nwithout calling the runtime resume endpoint and without returning or\nrotating its session key.",
+        "description": "Resume a paused sandbox.\n\nIdempotent: a sandbox that is already STARTING or RUNNING returns 200\nwithout calling the runtime resume endpoint and without returning or\nrotating its session key, and without waiting for anything.\n\nA request that replaced a Remote Runtime API pod answers once the new\npod\u0027s credentials and LLM profiles are restored, or after \u0060\u0060_RESUME_RESTORE_WAIT_SECONDS\u0060\u0060,\nwhichever is first; the restoration goes on either way.",
         "operationId": "ResumeSandboxApiV1SandboxesSandboxIdResumePost",
         "parameters": [
           {
@@ -3074,7 +3123,7 @@
           "Secrets"
         ],
         "summary": "Search Custom Secrets",
-        "description": "Search / List custom secrets.\n\nRetrieves the names and descriptions of custom secrets for the authenticated user.\nResults are paginated and can be filtered by name.\n\nIn SaaS mode, includes the system-generated OPENHANDS_API_KEY which cannot be deleted.\nIn SaaS mode, also includes org-shared secrets (scope=organization), with suffix\ndeduplication applied so that a personal secret and an org-shared secret with the\nsame base name are both listed as distinct entries.\n\nReturns:\n    CustomSecretPage: Paginated list of custom secrets (without values)",
+        "description": "Search / List custom secrets.\n\nRetrieves the names and descriptions of custom secrets for the authenticated user.\nResults are paginated and can be filtered by name.\n\nIn SaaS mode, also includes org-shared secrets (scope=organization), with suffix\ndeduplication applied so that a personal secret and an org-shared secret with the\nsame base name are both listed as distinct entries.\n\nReturns:\n    CustomSecretPage: Paginated list of custom secrets (without values)",
         "operationId": "SearchCustomSecretsApiV1SecretsSearchGet",
         "parameters": [
           {
@@ -3677,7 +3726,7 @@
           "Webhooks"
         ],
         "summary": "Get Secret",
-        "description": "Given an access token, retrieve a user secret. The access token\nis limited by user and either an OAuth provider row (\u0060\u0060oauth_provider_id\u0060\u0060)\nor a provider type, and may include a timeout, limiting the damage in the\nevent that a token is ever leaked.\n\nA token from the secret-lookups service route also names an org\n(\u0060\u0060org_id\u0060\u0060): the secret is read as a member of that org, and it can name\none of that org\u0027s custom secrets (\u0060\u0060secret_name\u0060\u0060). Such a reference must\ncarry the \u0060\u0060SECRET_LOOKUP\u0060\u0060 audience and an expiry, and it resolves only\nwhile its principal is an active member of the org.\n\nA GitLab provider reference may also name its redeemer (\u0060\u0060consumer\u0060\u0060,\nOHE-4328): the automations service proves itself with\n\u0060\u0060X-Service-API-Key\u0060\u0060, a sandbox with its own \u0060\u0060X-Session-API-Key\u0060\u0060.",
+        "description": "Given an access token, retrieve a user secret. The access token\nis limited by user and either an OAuth provider row (\u0060\u0060oauth_provider_id\u0060\u0060)\nor a provider type, and may include a timeout, limiting the damage in the\nevent that a token is ever leaked.\n\nA token from the secret-lookups service route also names an org\n(\u0060\u0060org_id\u0060\u0060): the secret is read as a member of that org, and it can name\none of that org\u0027s custom secrets (\u0060\u0060secret_name\u0060\u0060). Such a reference must\ncarry the \u0060\u0060SECRET_LOOKUP\u0060\u0060 audience and an expiry, and it resolves only\nwhile its principal is an active member of the org.\n\nA GitLab provider reference may also name its redeemer (\u0060\u0060consumer\u0060\u0060,\nOHE-4328): the automations service proves itself with\n\u0060\u0060X-Service-API-Key\u0060\u0060, a sandbox with its own \u0060\u0060X-Callback-Key\u0060\u0060 (a sandbox\nwithout a callback key, with its \u0060\u0060X-Session-API-Key\u0060\u0060).",
         "operationId": "GetSecretApiV1WebhooksSecretsGet",
         "responses": {
           "200": {
@@ -7888,6 +7937,50 @@
         ]
       }
     },
+    "/api/service/automation/runtime-policy": {
+      "get": {
+        "tags": [
+          "Service"
+        ],
+        "summary": "Get Automation Runtime Policy",
+        "operationId": "GetAutomationRuntimePolicyApiServiceAutomationRuntimePolicyGet",
+        "parameters": [
+          {
+            "name": "X-Service-API-Key",
+            "in": "header",
+            "schema": {
+              "title": "X-Service-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationPolicy"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/service/health": {
       "get": {
         "tags": [
@@ -8127,7 +8220,7 @@
           "Service"
         ],
         "summary": "Create Secret Lookups",
-        "description": "Short-lived lookup references for a member\u0027s git tokens and custom secrets.\n\nThe automations service passes them to the SDK as \u0060\u0060LookupSecret\u0060\u0060s when it\nfetches a plugin from a private repository for the identity an automation\nruns as. Each reference is a JWS (audience \u0060\u0060SECRET_LOOKUP\u0060\u0060) that names\none secret of \u0060\u0060user_id\u0060\u0060 in \u0060\u0060org_id\u0060\u0060; \u0060\u0060GET /api/v1/webhooks/secrets\u0060\u0060\ntrades it for the current value until it expires. No value is returned.\n\nNames resolve as in a conversation of that principal in \u0060\u0060org_id\u0060\u0060: a\nlinked OAuth v2 provider\u0027s named secret, \u0060\u0060\u003CPROVIDER_TYPE\u003E_TOKEN\u0060\u0060 for a\nconnected provider, then the personal and org-shared custom secrets of the\norg. The sandbox\u0027s lowercase \u0060\u0060\u003Cprovider\u003E_token\u0060\u0060 also names the provider\ntoken, unless a custom secret has that exact name. Names that resolve to\nnothing are listed in \u0060\u0060missing\u0060\u0060.\n\nWith \u0060\u0060automation_consumer\u0060\u0060, each provider-backed GitLab reference (a\nGitLab provider type or a GitLab named OAuth secret) is also signed with\nits redeemer (OHE-4328): \u0060\u0060service\u0060\u0060 must present the service key when it\nredeems, \u0060\u0060sandbox\u0060\u0060 the session key of \u0060\u0060sandbox_id\u0060\u0060. Other references\nare signed as before.\n\nErrors:\n    401: the service key is missing or wrong.\n    404: the user does not exist or is disabled, or is not an active member\n        of the org.\n    503: service authentication is not configured, or sandboxes have no\n        URL to reach the lookup endpoint.",
+        "description": "Short-lived lookup references for a member\u0027s git tokens and custom secrets.\n\nThe automations service passes them to the SDK as \u0060\u0060LookupSecret\u0060\u0060s when it\nfetches a plugin from a private repository for the identity an automation\nruns as. Each reference is a JWS (audience \u0060\u0060SECRET_LOOKUP\u0060\u0060) that names\none secret of \u0060\u0060user_id\u0060\u0060 in \u0060\u0060org_id\u0060\u0060; \u0060\u0060GET /api/v1/webhooks/secrets\u0060\u0060\ntrades it for the current value until it expires. No value is returned.\n\nNames resolve as in a conversation of that principal in \u0060\u0060org_id\u0060\u0060: a\nlinked OAuth v2 provider\u0027s named secret, \u0060\u0060\u003CPROVIDER_TYPE\u003E_TOKEN\u0060\u0060 for a\nconnected provider, then the personal and org-shared custom secrets of the\norg. The sandbox\u0027s lowercase \u0060\u0060\u003Cprovider\u003E_token\u0060\u0060 also names the provider\ntoken, unless a custom secret has that exact name. Names that resolve to\nnothing are listed in \u0060\u0060missing\u0060\u0060.\n\nWith \u0060\u0060automation_consumer\u0060\u0060, each provider-backed GitLab reference (a\nGitLab provider type or a GitLab named OAuth secret) is also signed with\nits redeemer (OHE-4328): \u0060\u0060service\u0060\u0060 must present the service key when it\nredeems, \u0060\u0060sandbox\u0060\u0060 the callback key of \u0060\u0060sandbox_id\u0060\u0060 (its session key if\nthe sandbox has no callback key). Other references are signed as before.\n\nErrors:\n    401: the service key is missing or wrong.\n    404: the user does not exist or is disabled, or is not an active member\n        of the org.\n    503: service authentication is not configured, or sandboxes have no\n        URL to reach the lookup endpoint.",
         "operationId": "CreateSecretLookupsApiServiceUsersUserIdOrgsOrgIdSecretLookupsPost",
         "parameters": [
           {
@@ -9676,7 +9769,7 @@
           "Orgs"
         ],
         "summary": "Create Org",
-        "description": "Create a new organization.\n\nThis endpoint allows authenticated users that hold the\n\u0060\u0060CREATE_ORGANIZATION\u0060\u0060 permission to create a new organization. In\npractice this permission is only granted via the \u0060\u0060superadmin\u0060\u0060\nrole; no regular,\norg-scoped role carries it. When \u0060\u0060owner_user_id\u0060\u0060 is given, that user\n(the caller or an existing user) becomes the organization\u0027s owner.\nOtherwise the creator is not automatically added as a member; a\nsuperadmin can provision the initial org users separately.\n\nArgs:\n    org_data: Organization creation data\n    user_id: Authenticated user ID (injected by \u0060\u0060require_permission\u0060\u0060)\n\nReturns:\n    OrgResponse: The created organization details\n\nRaises:\n    HTTPException: 401 if the user is not authenticated\n    HTTPException: 403 if the user lacks \u0060\u0060CREATE_ORGANIZATION\u0060\u0060\n    HTTPException: 403 if the install has reached its licensed number of\n        organizations\n    HTTPException: 404 if \u0060\u0060owner_user_id\u0060\u0060 does not match an existing user\n    HTTPException: 409 if organization name already exists\n    HTTPException: 500 if creation fails",
+        "description": "Create a new organization.\n\nThis endpoint allows authenticated users that hold the\n\u0060\u0060CREATE_ORGANIZATION\u0060\u0060 permission to create a new organization. In\npractice this permission is only granted via the \u0060\u0060superadmin\u0060\u0060\nrole; no regular,\norg-scoped role carries it. When \u0060\u0060owner_user_id\u0060\u0060 is given, that user\n(the caller or an existing user) becomes the organization\u0027s owner.\nOtherwise the creator is not automatically added as a member; a\nsuperadmin can provision the initial org users separately.\n\nArgs:\n    request: The incoming request (recorded in the audit log)\n    org_data: Organization creation data\n    user_id: Authenticated user ID (injected by \u0060\u0060require_permission\u0060\u0060)\n\nReturns:\n    OrgResponse: The created organization details\n\nRaises:\n    HTTPException: 401 if the user is not authenticated\n    HTTPException: 403 if the user lacks \u0060\u0060CREATE_ORGANIZATION\u0060\u0060\n    HTTPException: 403 if the install has reached its licensed number of\n        organizations\n    HTTPException: 404 if \u0060\u0060owner_user_id\u0060\u0060 does not match an existing user\n    HTTPException: 409 if organization name already exists\n    HTTPException: 500 if creation fails",
         "operationId": "CreateOrgApiOrganizationsPost",
         "parameters": [
           {
@@ -10087,7 +10180,7 @@
           "Orgs"
         ],
         "summary": "Update Org App Settings",
-        "description": "Update organization app settings for the user\u0027s current organization.\n\nBase access requires MANAGE_APPLICATION_SETTINGS (all members). Editing\norg-wide \u0060\u0060registered_marketplaces\u0060\u0060 or \u0060\u0060agent_settings_diff\u0060\u0060\nadditionally requires EDIT_ORG_SETTINGS (admin/owner), since those defaults\napply to every member.\n\nArgs:\n    update_data: App settings update data\n    request: The incoming request (used to resolve the target org for the\n        org-wide permission checks)\n    service: OrgAppSettingsService (injected by dependency)\n    user_id: Authenticated user ID (injected by \u0060\u0060require_permission\u0060\u0060)\n\nReturns:\n    OrgAppSettingsResponse: The updated organization app settings\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks the required permission\n    HTTPException: 404 if current organization not found\n    HTTPException: 409 if a concurrent modification is detected\n    HTTPException: 422 if the default LLM is linked to a missing provider\n        connection\n    HTTPException: 400 if validation errors occur (e.g. duplicate names)\n    HTTPException: 500 if update fails",
+        "description": "Update organization app settings for the user\u0027s current organization.\n\nBase access requires MANAGE_APPLICATION_SETTINGS (all members). Editing\norg-wide \u0060\u0060registered_marketplaces\u0060\u0060 or \u0060\u0060agent_settings_diff\u0060\u0060\nadditionally requires EDIT_ORG_SETTINGS (admin/owner), since those defaults\napply to every member.\n\nArgs:\n    update_data: App settings update data\n    request: The incoming request (used to resolve the target org for the\n        org-wide permission checks, and recorded in the audit log)\n    service: OrgAppSettingsService (injected by dependency)\n    user_id: Authenticated user ID (injected by \u0060\u0060require_permission\u0060\u0060)\n\nReturns:\n    OrgAppSettingsResponse: The updated organization app settings\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks the required permission\n    HTTPException: 404 if current organization not found\n    HTTPException: 409 if a concurrent modification is detected\n    HTTPException: 422 if the default LLM is linked to a missing provider\n        connection\n    HTTPException: 400 if validation errors occur (e.g. duplicate names)\n    HTTPException: 500 if update fails",
         "operationId": "UpdateOrgAppSettingsApiOrganizationsAppPost",
         "parameters": [
           {
@@ -10221,7 +10314,7 @@
           "Orgs"
         ],
         "summary": "Delete Org",
-        "description": "Delete an organization.\n\nThis endpoint permanently deletes an organization and all associated data including\norganization members, conversations, billing data, and external LiteLLM team resources.\nAccess requires the DELETE_ORGANIZATION permission, which is granted only to owners.\n\nArgs:\n    org_id: Organization ID to delete (UUID)\n    user_id: Authenticated user ID (injected by require_permission dependency)\n\nReturns:\n    dict: Confirmation message with deleted organization details\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks DELETE_ORGANIZATION permission\n    HTTPException: 404 if organization not found\n    HTTPException: 500 if deletion fails",
+        "description": "Delete an organization.\n\nThis endpoint permanently deletes an organization and all associated data including\norganization members, conversations, billing data, and external LiteLLM team resources.\nAccess requires the DELETE_ORGANIZATION permission, which is granted only to owners.\n\nArgs:\n    request: The incoming request (recorded in the audit log)\n    org_id: Organization ID to delete (UUID)\n    user_id: Authenticated user ID (injected by require_permission dependency)\n\nReturns:\n    dict: Confirmation message with deleted organization details\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks DELETE_ORGANIZATION permission\n    HTTPException: 404 if organization not found\n    HTTPException: 500 if deletion fails",
         "operationId": "DeleteOrgApiOrganizationsOrgIdDelete",
         "parameters": [
           {
@@ -10282,7 +10375,7 @@
           "Orgs"
         ],
         "summary": "Update Org",
-        "description": "Update an existing organization.\n\nThis endpoint updates organization settings. Access requires the EDIT_ORG_SETTINGS\npermission, which is granted to admin and owner roles.\n\nArgs:\n    org_id: Organization ID to update (UUID)\n    update_data: Organization update data\n    user_id: Authenticated user ID (injected by require_permission dependency)\n\nReturns:\n    OrgResponse: The updated organization details\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks EDIT_ORG_SETTINGS permission\n    HTTPException: 404 if organization not found\n    HTTPException: 409 if organization name already exists\n    HTTPException: 422 if validation errors occur (handled by FastAPI)\n    HTTPException: 500 if update fails",
+        "description": "Update an existing organization.\n\nThis endpoint updates organization settings. Access requires the EDIT_ORG_SETTINGS\npermission, which is granted to admin and owner roles.\n\nArgs:\n    request: The incoming request (recorded in the audit log)\n    org_id: Organization ID to update (UUID)\n    update_data: Organization update data\n    user_id: Authenticated user ID (injected by require_permission dependency)\n\nReturns:\n    OrgResponse: The updated organization details\n\nRaises:\n    HTTPException: 401 if user is not authenticated\n    HTTPException: 403 if user lacks EDIT_ORG_SETTINGS permission\n    HTTPException: 404 if organization not found\n    HTTPException: 409 if organization name already exists\n    HTTPException: 422 if validation errors occur (handled by FastAPI)\n    HTTPException: 500 if update fails",
         "operationId": "UpdateOrgApiOrganizationsOrgIdPatch",
         "parameters": [
           {
@@ -11461,7 +11554,7 @@
           "Orgs"
         ],
         "summary": "Claim Git Organization",
-        "description": "Claim a Git organization for an OpenHands organization.\n\nOnly admin and owner roles can claim Git organizations.\nA Git organization can only be claimed by one OpenHands organization at a time.\n\nArgs:\n    org_id: OpenHands organization UUID\n    request: Claim request with provider and git_organization\n    user_id: Authenticated user ID (injected by permission check)\n\nReturns:\n    GitOrgClaimResponse with the created claim details\n\nRaises:\n    HTTPException 409: If the Git organization is already claimed\n    HTTPException 403: If user lacks permission",
+        "description": "Claim a Git organization for an OpenHands organization.\n\nOnly admin and owner roles can claim Git organizations.\nA Git organization can only be claimed by one OpenHands organization at a time.\n\nArgs:\n    http_request: The incoming request (recorded in the audit log)\n    org_id: OpenHands organization UUID\n    request: Claim request with provider and git_organization\n    user_id: Authenticated user ID (injected by permission check)\n\nReturns:\n    GitOrgClaimResponse with the created claim details\n\nRaises:\n    HTTPException 409: If the Git organization is already claimed\n    HTTPException 403: If user lacks permission",
         "operationId": "ClaimGitOrganizationApiOrganizationsOrgIdGitClaimsPost",
         "parameters": [
           {
@@ -11545,7 +11638,7 @@
           "Orgs"
         ],
         "summary": "Disconnect Git Organization",
-        "description": "Remove a Git organization claim from an OpenHands organization.\n\nOnly admin and owner roles can disconnect Git organization claims.\n\nArgs:\n    org_id: OpenHands organization UUID\n    claim_id: Claim UUID to remove\n    user_id: Authenticated user ID (injected by permission check)\n\nReturns:\n    dict: Confirmation message on successful deletion\n\nRaises:\n    HTTPException 404: If the claim is not found for this organization\n    HTTPException 403: If user lacks permission",
+        "description": "Remove a Git organization claim from an OpenHands organization.\n\nOnly admin and owner roles can disconnect Git organization claims.\n\nArgs:\n    request: The incoming request (recorded in the audit log)\n    org_id: OpenHands organization UUID\n    claim_id: Claim UUID to remove\n    user_id: Authenticated user ID (injected by permission check)\n\nReturns:\n    dict: Confirmation message on successful deletion\n\nRaises:\n    HTTPException 404: If the claim is not found for this organization\n    HTTPException 403: If user lacks permission",
         "operationId": "DisconnectGitOrganizationApiOrganizationsOrgIdGitClaimsClaimIdDelete",
         "parameters": [
           {
@@ -12955,6 +13048,107 @@
             }
           },
           {
+            "name": "occurred_at__gte",
+            "in": "query",
+            "schema": {
+              "title": "Only the events at or after this time",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "occurred_at__lt",
+            "in": "query",
+            "schema": {
+              "title": "Only the events before this time",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "title": "Only the events in this category",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this action",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this outcome",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "actor_email",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor has this email address",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor email or target name contains this text",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "target_type",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this target type",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this target ID",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
             "name": "X-Org-Id",
             "in": "header",
             "schema": {
@@ -12973,6 +13167,286 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AuditEventPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/audit-events": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List Instance Audit Events",
+        "description": "List the audit events of every organization and of the instance, newest\nfirst. Requires \u0060\u0060MANAGE_SUPER_ADMINS\u0060\u0060.\n\n\u0060\u0060VIEW_AUDIT_LOG\u0060\u0060 is not the check here: on a route with no organization\nin its path, an Admin or Owner holds it through their own organization.",
+        "operationId": "ListInstanceAuditEventsApiAdminAuditEventsGet",
+        "parameters": [
+          {
+            "name": "page_id",
+            "in": "query",
+            "schema": {
+              "title": "The next_page_id of the previous page",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "title": "The max number of results in the page",
+              "maximum": 100,
+              "exclusiveMinimum": 0,
+              "type": "integer",
+              "default": 50
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_only",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with no organization",
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "actor_role",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor had this role",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "occurred_at__gte",
+            "in": "query",
+            "schema": {
+              "title": "Only the events at or after this time",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "occurred_at__lt",
+            "in": "query",
+            "schema": {
+              "title": "Only the events before this time",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "title": "Only the events in this category",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this action",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this outcome",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "actor_email",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor has this email address",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor email or target name contains this text",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "target_type",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this target type",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this target ID",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAuditEventPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/audit-log-retention": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get Audit Log Retention",
+        "description": "Return the retention. Any signed-in user can read it.",
+        "operationId": "GetAuditLogRetentionApiAdminAuditLogRetentionGet",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditLogRetention"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Update Audit Log Retention",
+        "description": "Set the retention. Requires \u0060\u0060MANAGE_SUPER_ADMINS\u0060\u0060.",
+        "operationId": "UpdateAuditLogRetentionApiAdminAuditLogRetentionPut",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditLogRetention"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditLogRetention"
                 }
               }
             }
@@ -13672,7 +14146,7 @@
           "Org Canvas Apps"
         ],
         "summary": "Get Org Canvas App Bundle",
-        "description": "Serve an approved app\u0027s stored entrypoint. Available to all org members.",
+        "description": "Serve an approved app\u0027s stored entrypoint. Available to all org members.\n\nThe URL names no revision, so it is revalidated by ETag, never \u0060\u0060immutable\u0060\u0060.\nAn app approved before its source left the allowlist is not served.",
         "operationId": "GetOrgCanvasAppBundleApiOrganizationsOrgIdCanvasExtensionsInstalledNameBundleGet",
         "parameters": [
           {
@@ -13698,6 +14172,17 @@
             }
           },
           {
+            "name": "if-none-match",
+            "in": "header",
+            "schema": {
+              "title": "If-None-Match",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
             "name": "X-Org-Id",
             "in": "header",
             "schema": {
@@ -13716,6 +14201,358 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetOrgCanvasAppBundleApiOrganizationsOrgIdCanvasExtensionsInstalledNameBundleGet200ResponseSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/canvas-extensions/installed/{name}/storage": {
+      "get": {
+        "tags": [
+          "Org Canvas Apps"
+        ],
+        "summary": "List Org Canvas App Storage",
+        "description": "List the app\u0027s keys that start with \u0060\u0060prefix\u0060\u0060. Any org member.",
+        "operationId": "ListOrgCanvasAppStorageApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageGet",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ListOrgCanvasAppStorageApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageGetScopeParameter"
+            }
+          },
+          {
+            "name": "prefix",
+            "in": "query",
+            "schema": {
+              "title": "Prefix",
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasAppStorageKeysResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/canvas-extensions/installed/{name}/storage/{key}": {
+      "get": {
+        "tags": [
+          "Org Canvas Apps"
+        ],
+        "summary": "Get Org Canvas App Storage Value",
+        "description": "Read the value the app stored under \u0060\u0060key\u0060\u0060. Any org member.",
+        "operationId": "GetOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyGet",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/GetOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyGetScopeParameter"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasAppStorageValue"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Org Canvas Apps"
+        ],
+        "summary": "Put Org Canvas App Storage Value",
+        "description": "Store a JSON value under \u0060\u0060key\u0060\u0060.",
+        "operationId": "PutOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyPut",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PutOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyPutScopeParameter"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CanvasAppStorageValue"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasAppStorageKeyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Org Canvas Apps"
+        ],
+        "summary": "Delete Org Canvas App Storage Value",
+        "description": "Remove \u0060\u0060key\u0060\u0060 from the app\u0027s storage.",
+        "operationId": "DeleteOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyDelete",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DeleteOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyDeleteScopeParameter"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanvasAppStorageKeyResponse"
                 }
               }
             }
@@ -15274,6 +16111,51 @@
         ]
       }
     },
+    "/api/admin/organizations/{orgId}/sandbox-access": {
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Reset Admin Organization Sandbox Access",
+        "description": "Remove a team\u0027s saved sandbox policy, even when org editing is disabled.",
+        "operationId": "ResetAdminOrganizationSandboxAccessApiAdminOrganizationsOrgIdSandboxAccessDelete",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/admin/directory/users": {
       "get": {
         "tags": [
@@ -15693,6 +16575,114 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/InstanceSettingsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/operational-settings": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get Operational Settings",
+        "operationId": "GetOperationalSettingsApiAdminOperationalSettingsGet",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceOperationalSettings"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Patch Operational Settings",
+        "operationId": "PatchOperationalSettingsApiAdminOperationalSettingsPatch",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstanceOperationalSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceOperationalSettings"
                 }
               }
             }
@@ -17942,17 +18932,18 @@
         ]
       }
     },
-    "/api/admin/org-sandbox-spec-limits": {
+    "/api/organizations/{orgId}/sandbox-access": {
       "get": {
         "tags": [
-          "Admin"
+          "Org Sandbox Access"
         ],
-        "summary": "Get Org Sandbox Spec Limits",
-        "operationId": "GetOrgSandboxSpecLimitsApiAdminOrgSandboxSpecLimitsGet",
+        "summary": "Get Org Sandbox Access",
+        "operationId": "GetOrgSandboxAccessApiOrganizationsOrgIdSandboxAccessGet",
         "parameters": [
           {
-            "name": "org_id",
-            "in": "query",
+            "name": "orgId",
+            "in": "path",
+            "required": true,
             "schema": {
               "title": "Org Id",
               "type": [
@@ -17960,6 +18951,17 @@
                 "string"
               ],
               "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
             }
           }
         ],
@@ -17969,7 +18971,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OrgSandboxSpecLimits"
+                  "$ref": "#/components/schemas/SandboxAccessResponse"
                 }
               }
             }
@@ -17993,130 +18995,11 @@
       },
       "put": {
         "tags": [
-          "Admin"
+          "Org Sandbox Access"
         ],
-        "summary": "Update Org Sandbox Spec Limits",
-        "operationId": "UpdateOrgSandboxSpecLimitsApiAdminOrgSandboxSpecLimitsPut",
-        "parameters": [
-          {
-            "name": "org_id",
-            "in": "query",
-            "schema": {
-              "title": "Org Id",
-              "type": [
-                "null",
-                "string"
-              ],
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/OrgSandboxSpecLimits"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrgSandboxSpecLimits"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "APIKeyHeader": []
-          }
-        ]
-      }
-    },
-    "/api/organizations/{orgId}/sandbox-specs": {
-      "get": {
-        "tags": [
-          "Org Sandbox Specs"
-        ],
-        "summary": "List Org Sandbox Specs",
-        "operationId": "ListOrgSandboxSpecsApiOrganizationsOrgIdSandboxSpecsGet",
-        "parameters": [
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "title": "Org Id",
-              "type": [
-                "null",
-                "string"
-              ],
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "X-Org-Id",
-            "in": "header",
-            "schema": {
-              "title": "X-Org-Id",
-              "type": [
-                "null",
-                "string"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrgSandboxSpecListResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "APIKeyHeader": []
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "Org Sandbox Specs"
-        ],
-        "summary": "Create Org Sandbox Spec",
-        "operationId": "CreateOrgSandboxSpecApiOrganizationsOrgIdSandboxSpecsPost",
+        "summary": "Update Org Sandbox Access",
+        "description": "Save the allowed specs and the default together, or neither.\n\n422 for a spec the deployment does not offer or the org is not granted\n(a private spec of another org included), an empty allowlist, or a\ndefault outside the allowlist.",
+        "operationId": "UpdateOrgSandboxAccessApiOrganizationsOrgIdSandboxAccessPut",
         "parameters": [
           {
             "name": "orgId",
@@ -18147,100 +19030,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateOrgSandboxSpecRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WarmRuntimeResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WarmRuntimeResponse"
-                }
-              }
-            },
-            "x-client-success-response-status": "201"
-          }
-        },
-        "security": [
-          {
-            "APIKeyHeader": []
-          }
-        ]
-      }
-    },
-    "/api/organizations/{orgId}/sandbox-specs/{name}": {
-      "put": {
-        "tags": [
-          "Org Sandbox Specs"
-        ],
-        "summary": "Update Org Sandbox Spec",
-        "operationId": "UpdateOrgSandboxSpecApiOrganizationsOrgIdSandboxSpecsNamePut",
-        "parameters": [
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "title": "Org Id",
-              "type": [
-                "null",
-                "string"
-              ],
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "title": "Name",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "X-Org-Id",
-            "in": "header",
-            "schema": {
-              "title": "X-Org-Id",
-              "type": [
-                "null",
-                "string"
-              ]
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/OrgSandboxSpecFields"
+                "$ref": "#/components/schemas/SandboxAccessUpdate"
               }
             }
           },
@@ -18252,73 +19042,10 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WarmRuntimeResponse"
+                  "$ref": "#/components/schemas/SandboxAccessResponse"
                 }
               }
             }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "APIKeyHeader": []
-          }
-        ]
-      },
-      "delete": {
-        "tags": [
-          "Org Sandbox Specs"
-        ],
-        "summary": "Delete Org Sandbox Spec",
-        "operationId": "DeleteOrgSandboxSpecApiOrganizationsOrgIdSandboxSpecsNameDelete",
-        "parameters": [
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "title": "Org Id",
-              "type": [
-                "null",
-                "string"
-              ],
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "title": "Name",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "X-Org-Id",
-            "in": "header",
-            "schema": {
-              "title": "X-Org-Id",
-              "type": [
-                "null",
-                "string"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successful Response"
           },
           "422": {
             "description": "Validation Error",
@@ -19412,6 +20139,57 @@
         ]
       }
     },
+    "/api/agent-profiles/launch-options": {
+      "get": {
+        "tags": [
+          "Agent Profiles"
+        ],
+        "summary": "Get Agent Profile Launch Options",
+        "description": "Return the resources a personal Agent Profile may reference at launch.\n\nAgent Canvas owns personal Agent Profiles, but those profiles can launch\nwith configuration inherited from the organization. This endpoint gives the\neditor the same personal \u002B org view the launch path can resolve, with scope\ntags so inherited resources can be selectable but read-only.",
+        "operationId": "GetAgentProfileLaunchOptionsApiAgentProfilesLaunchOptionsGet",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentProfileLaunchOptionsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/agent-profiles": {
       "get": {
         "tags": [
@@ -19538,7 +20316,7 @@
           "Agent Profiles"
         ],
         "summary": "Save Agent Profile",
-        "description": "Create or update an agent profile under \u0060\u0060name\u0060\u0060 (path name is authoritative).\n\nServer-managed id/revision: overwrite keeps the namesake\u0027s id and bumps\nrevision; create mints a fresh id (\u0060\u0060save_profile_preserving_identity\u0060\u0060).\nReturns 422 on invalid payloads (secret-safe detail) and, for \u0060\u0060scope=org\u0060\u0060,\non a profile that breaks the org-scope constraints (ACP kind, MCP server\nreferences, secrets that are not org-shared). 409 when creating a new\nprofile would exceed \u0060\u0060MAX_AGENT_PROFILES\u0060\u0060 (per collection) or when the\nother side already owns \u0060\u0060name\u0060\u0060 (the org collection for a personal save; a\nmember\u0027s personal collection for an org save). 422 when \u0060\u0060sandbox.spec_id\u0060\u0060\nnames a sandbox spec this deployment does not offer, or when\n\u0060\u0060sandbox_grouping_strategy\u0060\u0060 is not a \u0060\u0060SandboxGroupingStrategy\u0060\u0060 value.",
+        "description": "Create or update an agent profile under \u0060\u0060name\u0060\u0060 (path name is authoritative).\n\nServer-managed id/revision: overwrite keeps the namesake\u0027s id and bumps\nrevision; create mints a fresh id (\u0060\u0060save_profile_preserving_identity\u0060\u0060).\nReturns 422 on invalid payloads (secret-safe detail) and, for \u0060\u0060scope=org\u0060\u0060,\non a profile that breaks the org-scope constraints (ACP kind, MCP server\nreferences, secrets that are not org-shared). 409 when creating a new\nprofile would exceed \u0060\u0060MAX_AGENT_PROFILES\u0060\u0060 (per collection) or when the\nother side already owns \u0060\u0060name\u0060\u0060 (the org collection for a personal save; a\nmember\u0027s personal collection for an org save). 422 when \u0060\u0060sandbox.spec_id\u0060\u0060\nnames a sandbox spec this deployment does not offer, or when\n\u0060\u0060sandbox_grouping_strategy\u0060\u0060 is not a \u0060\u0060SandboxGroupingStrategy\u0060\u0060 value, or\nwhen \u0060\u0060sandbox_permission_level\u0060\u0060 is neither \u0060\u0060full_access\u0060\u0060 nor an access\nlevel. A retired sharing strategy is saved as \u0060\u0060GROUP_BY_NEWEST\u0060\u0060.",
         "operationId": "SaveAgentProfileApiAgentProfilesNamePost",
         "parameters": [
           {
@@ -20640,6 +21418,17 @@
                 "string"
               ]
             }
+          },
+          {
+            "name": "sec-gpc",
+            "in": "header",
+            "schema": {
+              "title": "Sec-Gpc",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
           }
         ],
         "responses": {
@@ -20779,7 +21568,7 @@
       },
       "post": {
         "summary": "Accept Invitation",
-        "description": "Accept an organization invitation via authenticated POST request.\n\nThis endpoint is called by the frontend after displaying the acceptance modal.\nRequires authentication - cookies are sent because this is a same-origin request.\n\nArgs:\n    request_data: Contains the invitation token\n    user_id: Authenticated user ID (from dependency)\n\nReturns:\n    AcceptInvitationResponse: Success response with organization details\n\nRaises:\n    HTTPException 400: Invalid or expired token\n    HTTPException 403: Email mismatch\n    HTTPException 409: User already a member",
+        "description": "Accept an organization invitation via authenticated POST request.\n\nThis endpoint is called by the frontend after displaying the acceptance modal.\nRequires authentication - cookies are sent because this is a same-origin request.\n\nArgs:\n    request: FastAPI request\n    request_data: Contains the invitation token\n    user_id: Authenticated user ID (from dependency)\n\nReturns:\n    AcceptInvitationResponse: Success response with organization details\n\nRaises:\n    HTTPException 400: Invalid or expired token\n    HTTPException 403: Email mismatch\n    HTTPException 409: User already a member",
         "operationId": "AcceptInvitationApiOrganizationsMembersInviteAcceptPost",
         "requestBody": {
           "content": {
@@ -22115,6 +22904,57 @@
         ]
       }
     },
+    "/api/license/refresh": {
+      "post": {
+        "tags": [
+          "License"
+        ],
+        "summary": "Refresh License",
+        "description": "Check the license with Customer Center now, without waiting for the next\nscheduled check. Requires \u0060\u0060MANAGE_SUPER_ADMINS\u0060\u0060.\n\nA check that fails is not an HTTP error. The answer has\n\u0060\u0060last_check_succeeded\u0060\u0060 false, and the install keeps its last trusted\nanswer. The answer shows the check that just ran, never an older stored\none. \u0060\u0060last_check_recorded\u0060\u0060 is false when the check could not be written\nto the database. This refreshes the replica that gets the request. The\nother replicas keep their own answers until their next check.",
+        "operationId": "RefreshLicenseApiLicenseRefreshPost",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguredLicenseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
     "/api/admin/quota/requests": {
       "get": {
         "tags": [
@@ -22393,6 +23233,76 @@
       }
     },
     "/api/admin/quota/users/{userId}/quota": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get User Quota",
+        "description": "Read the stored global override rather than the resolved effective limit.",
+        "operationId": "GetUserQuotaApiAdminQuotaUsersUserIdQuotaGet",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserQuotaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
       "put": {
         "tags": [
           "Admin"
@@ -22632,6 +23542,15 @@
             ],
             "description": "How the host places a new conversation among the user\u0027s running sandboxes: in a new sandbox or in an existing one. The values are the host\u0027s own. null = the host\u0027s default strategy."
           },
+          "sandbox_permission_level": {
+            "title": "Sandbox Permission Level",
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "How much of the host\u0027s API the credentials inside a new sandbox may use. The values are the host\u0027s own. null = the host\u0027s default level."
+          },
           "acp_server": {
             "$ref": "#/components/schemas/AcpAgentProfileAcpServer"
           },
@@ -22704,7 +23623,7 @@
             "title": "Schema Version",
             "minimum": 1.0,
             "type": "integer",
-            "default": 10
+            "default": 11
           },
           "agent_kind": {
             "$ref": "#/components/schemas/AcpAgentSettingsAgentKind"
@@ -23783,6 +24702,11 @@
             "type": "boolean",
             "default": false
           },
+          "has_sandbox_access_policy": {
+            "title": "Has Sandbox Access Policy",
+            "type": "boolean",
+            "default": false
+          },
           "status": {
             "$ref": "#/components/schemas/AdminOrgResponseStatus"
           }
@@ -24278,6 +25202,80 @@
         },
         "description": "Summary projection of a stored profile (no secret instantiation)."
       },
+      "AgentProfileLaunchOptionsCapabilities": {
+        "title": "AgentProfileLaunchOptionsCapabilities",
+        "type": "object",
+        "properties": {
+          "agent_profile_scope": {
+            "$ref": "#/components/schemas/AgentProfileLaunchOptionsCapabilitiesAgentProfileScope"
+          },
+          "can_reference_org_llm_profiles": {
+            "title": "Can Reference Org Llm Profiles",
+            "type": "boolean",
+            "default": true
+          },
+          "can_reference_org_mcp_servers": {
+            "title": "Can Reference Org Mcp Servers",
+            "type": "boolean",
+            "default": true
+          },
+          "can_reference_org_secrets": {
+            "title": "Can Reference Org Secrets",
+            "type": "boolean",
+            "default": true
+          },
+          "can_create_personal_llm_profiles": {
+            "title": "Can Create Personal Llm Profiles",
+            "type": "boolean",
+            "default": true
+          },
+          "can_create_personal_mcp_servers": {
+            "title": "Can Create Personal Mcp Servers",
+            "type": "boolean",
+            "default": true
+          },
+          "can_create_personal_secrets": {
+            "title": "Can Create Personal Secrets",
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "AgentProfileLaunchOptionsResponse": {
+        "title": "AgentProfileLaunchOptionsResponse",
+        "required": [
+          "llm_profiles",
+          "mcp_servers",
+          "secrets"
+        ],
+        "type": "object",
+        "properties": {
+          "llm_profiles": {
+            "title": "Llm Profiles",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LaunchLlmProfileOption"
+            }
+          },
+          "mcp_servers": {
+            "title": "Mcp Servers",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LaunchMcpServerOption"
+            }
+          },
+          "secrets": {
+            "title": "Secrets",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LaunchSecretOption"
+            }
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/AgentProfileLaunchOptionsCapabilities"
+          }
+        }
+      },
       "AgentProfileListResponse": {
         "title": "AgentProfileListResponse",
         "required": [
@@ -24338,6 +25336,12 @@
             "minLength": 1,
             "type": "string",
             "description": "Start the sandbox on this Agent Profile\u0027s sandbox spec, or on the organization\u0027s default when the profile names none."
+          },
+          "allow_shared_sandbox": {
+            "title": "Allow Shared Sandbox",
+            "type": "boolean",
+            "description": "Follow the profile\u0027s sandbox option as a conversation launch does. When the profile says \u0022New workspace in an existing sandbox\u0022, the answer may be a sandbox that is already running and that other conversations use. The caller must then never pause it, and may delete it only if this call started it and it never became ready. False always starts a sandbox of its own.",
+            "default": false
           }
         }
       },
@@ -25525,6 +26529,14 @@
             ],
             "description": "Whether the sandbox this task started was taken from a warm pool rather than newly created. None when the task reused a sandbox or the provider does not report it."
           },
+          "sandbox_reuse_fallback": {
+            "title": "Sandbox Reuse Fallback",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Set when the launch asked for a new workspace in an existing sandbox. True when no running sandbox was compatible and a new one was started; False when it joined one. None when the launch did not ask to share a sandbox."
+          },
           "agent_server_url": {
             "title": "Agent Server Url",
             "type": [
@@ -25842,6 +26854,7 @@
           "metadata",
           "ip",
           "user_agent",
+          "request_id",
           "source"
         ],
         "type": "object",
@@ -25946,6 +26959,13 @@
               "string"
             ]
           },
+          "request_id": {
+            "title": "Request Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "source": {
             "title": "Source",
             "type": "string"
@@ -25975,6 +26995,22 @@
           }
         },
         "description": "One page of an organization\u0027s audit events, newest first."
+      },
+      "AuditLogRetention": {
+        "title": "AuditLogRetention",
+        "required": [
+          "retention_days"
+        ],
+        "type": "object",
+        "properties": {
+          "retention_days": {
+            "title": "Retention Days",
+            "maximum": 3650.0,
+            "minimum": 1.0,
+            "type": "integer"
+          }
+        },
+        "description": "How many days audit events are kept before the retention job deletes them."
       },
       "AuthProviderDetailsInput": {
         "x-client-original-discriminator": {
@@ -26239,6 +27275,31 @@
           }
         },
         "description": "One \u0060\u0060auth_provider_users\u0060\u0060 row, joined with the linked \u0060\u0060User\u0060\u0060.\n\nBacks the admin \u0022User Links\u0022 table (\u0060\u0060GET /{provider_id}/users\u0060\u0060).\n\u0060\u0060user_name\u0060\u0060 is the linked account\u0027s display name, so a super admin\npicking the right account to re-point at sees a name rather than only a\nUUID."
+      },
+      "AutomationPolicy": {
+        "title": "AutomationPolicy",
+        "type": "object",
+        "properties": {
+          "max_run_duration": {
+            "title": "Max Run Duration",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "default_run_duration": {
+            "title": "Default Run Duration",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "type": [
+              "null",
+              "integer"
+            ]
+          }
+        },
+        "additionalProperties": false
       },
       "AzureDevOpsOrganizations": {
         "title": "AzureDevOpsOrganizations",
@@ -26956,6 +28017,47 @@
           }
         }
       },
+      "CanvasAppStorageKeyResponse": {
+        "title": "CanvasAppStorageKeyResponse",
+        "required": [
+          "key"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        }
+      },
+      "CanvasAppStorageKeysResponse": {
+        "title": "CanvasAppStorageKeysResponse",
+        "required": [
+          "keys"
+        ],
+        "type": "object",
+        "properties": {
+          "keys": {
+            "title": "Keys",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CanvasAppStorageValue": {
+        "title": "CanvasAppStorageValue",
+        "required": [
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "title": "Value"
+          }
+        }
+      },
       "CanvasExtensionBackendArtifact": {
         "title": "CanvasExtensionBackendArtifact",
         "required": [
@@ -27252,6 +28354,49 @@
               "null",
               "string"
             ]
+          },
+          "last_checked_at": {
+            "title": "Last Checked At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "last_check_succeeded": {
+            "title": "Last Check Succeeded",
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "last_check_recorded": {
+            "title": "Last Check Recorded",
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "type": {
+            "title": "Type",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "license_ends_at": {
+            "title": "License Ends At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "features": {
+            "$ref": "#/components/schemas/ConfiguredLicenseResponseFeatures"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/ConfiguredLicenseResponseLimits"
           }
         },
         "description": "The license this install uses, without its secret parts."
@@ -27501,6 +28646,15 @@
             "type": "string",
             "format": "date-time"
           },
+          "archived_at": {
+            "title": "Archived At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "UTC datetime the conversation was archived, if applicable.",
+            "format": "date-time"
+          },
           "forked_from_conversation_id": {
             "title": "Forked From Conversation Id",
             "type": [
@@ -27561,7 +28715,7 @@
               "null",
               "string"
             ],
-            "description": "Reasoning effort the ACP session reports for its current model (the server\u0027s own default when none was requested). \u0060\u0060None\u0060\u0060 when the model offers no effort setting, the server doesn\u0027t report one, or the agent is not ACP."
+            "description": "Reasoning effort currently applied to the conversation. For ACP agents this is reported by the ACP session. For native OpenHands agents this is the conversation LLM\u0027s \u0060\u0060reasoning_effort\u0060\u0060 when the SDK reports that the active model supports configurable effort. \u0060\u0060None\u0060\u0060 when the current model offers no effort setting or the server does not report one."
           },
           "available_efforts": {
             "title": "Available Efforts",
@@ -27569,7 +28723,7 @@
             "items": {
               "$ref": "#/components/schemas/AcpEffortOption"
             },
-            "description": "Reasoning-effort levels the ACP session offers for its current model, verbatim from the server. Pass a \u0060\u0060value\u0060\u0060 to \u0060\u0060switch_acp_effort\u0060\u0060. Empty when the model offers none."
+            "description": "Reasoning-effort levels the current conversation model offers. For ACP agents these come from the ACP server; for native OpenHands agents the SDK reports them. Pass a \u0060\u0060value\u0060\u0060 to \u0060\u0060switch_reasoning_effort\u0060\u0060. Empty when the model offers none."
           },
           "supports_runtime_model_switch": {
             "title": "Supports Runtime Model Switch",
@@ -27600,6 +28754,30 @@
           }
         },
         "description": "Information about a conversation running locally without a Runtime sandbox."
+      },
+      "ConversationPlanArtifact": {
+        "title": "ConversationPlanArtifact",
+        "required": [
+          "path",
+          "exists",
+          "content"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "exists": {
+            "title": "Exists",
+            "type": "boolean"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          }
+        },
+        "description": "The resolved plan artifact for a conversation\u0027s Preview\u2192Build flow.\n\n\u0060\u0060path\u0060\u0060 is the absolute PLAN.md path the planner wrote at launch \u2014\nprovider-aware (\u0060\u0060.agents_tmp\u0060\u0060 vs \u0060\u0060agents-tmp-config\u0060\u0060) and anchored on\nthe launch-resolved project root, so it is correct under every grouping\nstrategy. \u0060\u0060content\u0060\u0060 is the file\u0027s text, or \u0060\u0060\u0022\u0022\u0060\u0060 when no plan exists\nyet. \u0060\u0060exists\u0060\u0060 is \u0060\u0060False\u0060\u0060 only when the runtime reports the file as not\nfound; read failures are returned as a 502 so the caller can tell \u0022no plan\nwritten\u0022 apart from \u0022plan unreadable\u0022. This is the authoritative typed\ncontract the frontend and Build consume instead of reconstructing the path\nfrom a sandbox base \u002B repo name."
       },
       "ConversationPullRequest": {
         "title": "ConversationPullRequest",
@@ -27744,6 +28922,9 @@
               "label": "Max iterations",
               "prominence": "major"
             }
+          },
+          "max_budget_per_run": {
+            "$ref": "#/components/schemas/ConversationSettingsMaxBudgetPerRun"
           },
           "confirmation_mode": {
             "title": "Confirmation Mode",
@@ -28061,6 +29242,13 @@
           "timestamp": {
             "title": "Timestamp",
             "type": "number"
+          },
+          "source": {
+            "title": "Source",
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -28172,67 +29360,6 @@
             "default": false
           }
         }
-      },
-      "CreateOrgSandboxSpecRequest": {
-        "title": "CreateOrgSandboxSpecRequest",
-        "required": [
-          "image",
-          "working_dir",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "image": {
-            "title": "Image",
-            "minLength": 1,
-            "type": "string"
-          },
-          "working_dir": {
-            "title": "Working Dir",
-            "minLength": 1,
-            "type": "string"
-          },
-          "command": {
-            "title": "Command",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "args": {
-            "title": "Args",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "environment": {
-            "$ref": "#/components/schemas/CreateOrgSandboxSpecRequestEnvironmentProperty"
-          },
-          "resources": {
-            "$ref": "#/components/schemas/CreateOrgSandboxSpecRequestResources"
-          },
-          "idle_seconds": {
-            "title": "Idle Seconds",
-            "exclusiveMinimum": 0.0,
-            "type": [
-              "null",
-              "integer"
-            ]
-          },
-          "count": {
-            "title": "Count",
-            "minimum": 0.0,
-            "type": "integer",
-            "default": 0
-          },
-          "name": {
-            "title": "Name",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
       },
       "CreatePasswordUserRequest": {
         "title": "CreatePasswordUserRequest",
@@ -30089,6 +31216,13 @@
           "active_agent_profile_sandbox_grouping_strategy": {
             "$ref": "#/components/schemas/GetSettingsModelActiveAgentProfileSandboxGroupingStrategy"
           },
+          "active_agent_profile_sandbox_permission_level": {
+            "title": "Active Agent Profile Sandbox Permission Level",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "org_user_managed_mcp_server_names": {
             "title": "Org User Managed Mcp Server Names",
             "type": [
@@ -30801,6 +31935,235 @@
         },
         "description": "Response containing the list of installed canvas extensions."
       },
+      "InstanceAuditEventItem": {
+        "title": "InstanceAuditEventItem",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "action",
+          "category",
+          "outcome",
+          "actor_type",
+          "actor_user_id",
+          "actor_email",
+          "actor_role",
+          "auth_method",
+          "target_type",
+          "target_id",
+          "target_name",
+          "changes",
+          "metadata",
+          "ip",
+          "user_agent",
+          "request_id",
+          "source",
+          "org_id",
+          "org_name"
+        ],
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "title": "Event Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurred_at": {
+            "title": "Occurred At",
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "actor_type": {
+            "title": "Actor Type",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "title": "Actor User Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "actor_email": {
+            "title": "Actor Email",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "actor_role": {
+            "title": "Actor Role",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "auth_method": {
+            "title": "Auth Method",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target_type": {
+            "title": "Target Type",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target_name": {
+            "title": "Target Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "changes": {
+            "title": "Changes",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceAuditEventItemChangesItemProperty"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/InstanceAuditEventItemMetadataProperty"
+          },
+          "ip": {
+            "title": "Ip",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "user_agent": {
+            "title": "User Agent",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "org_id": {
+            "title": "Org Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "org_name": {
+            "title": "Org Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "InstanceAuditEventPage": {
+        "title": "InstanceAuditEventPage",
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "title": "Items",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceAuditEventItem"
+            }
+          },
+          "next_page_id": {
+            "title": "Next Page Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "One page of the instance\u0027s audit events, newest first."
+      },
+      "InstanceOperationalSettings": {
+        "title": "InstanceOperationalSettings",
+        "type": "object",
+        "properties": {
+          "max_run_duration": {
+            "title": "Max Run Duration",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "default_run_duration": {
+            "title": "Default Run Duration",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "concurrent_sandboxes": {
+            "title": "Concurrent Sandboxes",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "daily_sandbox_quota": {
+            "title": "Daily Sandbox Quota",
+            "maximum": 2147483647.0,
+            "minimum": -1.0,
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "allow_public_skills": {
+            "title": "Allow Public Skills",
+            "type": [
+              "null",
+              "boolean"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
       "InstanceSettingsResponse": {
         "title": "InstanceSettingsResponse",
         "type": "object",
@@ -31356,17 +32719,6 @@
               "prominence": "minor"
             }
           },
-          "log_completions": {
-            "title": "Log Completions",
-            "type": "boolean",
-            "description": "Deprecated alias for log_completions_to_file. Deprecated since v1.63.0 and scheduled for removal in v1.68.0.",
-            "default": false,
-            "deprecated": true,
-            "openhands_settings": {
-              "depends_on": [],
-              "prominence": "minor"
-            }
-          },
           "log_completions_folder": {
             "title": "Log Completions Folder",
             "type": "string",
@@ -31656,17 +33008,6 @@
               "prominence": "minor"
             }
           },
-          "log_completions": {
-            "title": "Log Completions",
-            "type": "boolean",
-            "description": "Deprecated alias for log_completions_to_file. Deprecated since v1.63.0 and scheduled for removal in v1.68.0.",
-            "default": false,
-            "deprecated": true,
-            "openhands_settings": {
-              "depends_on": [],
-              "prominence": "minor"
-            }
-          },
           "log_completions_folder": {
             "title": "Log Completions Folder",
             "type": "string",
@@ -31751,7 +33092,7 @@
             "title": "Schema Version",
             "minimum": 1.0,
             "type": "integer",
-            "default": 10
+            "default": 11
           },
           "agent_kind": {
             "$ref": "#/components/schemas/LlmAgentKind"
@@ -32025,6 +33366,153 @@
           }
         },
         "description": "Settings for the default LLM summarizing condenser."
+      },
+      "LaunchLlmProfileOption": {
+        "title": "LaunchLlmProfileOption",
+        "required": [
+          "id",
+          "name",
+          "scope",
+          "editable"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/LaunchLlmProfileOptionScope"
+          },
+          "editable": {
+            "title": "Editable",
+            "type": "boolean"
+          },
+          "model": {
+            "title": "Model",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "base_url": {
+            "title": "Base Url",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "api_key_set": {
+            "title": "Api Key Set",
+            "type": "boolean",
+            "default": false
+          },
+          "provider_connection_id": {
+            "title": "Provider Connection Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "provider_connection_broken": {
+            "title": "Provider Connection Broken",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "LaunchMcpServerOption": {
+        "title": "LaunchMcpServerOption",
+        "required": [
+          "id",
+          "name",
+          "scope",
+          "editable"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/LaunchMcpServerOptionScope"
+          },
+          "editable": {
+            "title": "Editable",
+            "type": "boolean"
+          },
+          "type": {
+            "title": "Type",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "description": {
+            "title": "Description",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "managed_by": {
+            "title": "Managed By",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "connected": {
+            "title": "Connected",
+            "type": [
+              "null",
+              "boolean"
+            ]
+          }
+        }
+      },
+      "LaunchSecretOption": {
+        "title": "LaunchSecretOption",
+        "required": [
+          "id",
+          "name",
+          "scope",
+          "editable"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/LaunchSecretOptionScope"
+          },
+          "editable": {
+            "title": "Editable",
+            "type": "boolean"
+          },
+          "description": {
+            "title": "Description",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
       },
       "LicenseFeaturesResponse": {
         "title": "LicenseFeaturesResponse",
@@ -32746,6 +34234,9 @@
           },
           "layout": {
             "$ref": "#/components/schemas/MarketplaceCheckResponseLayout"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/MarketplaceCheckResponseVisibility"
           }
         },
         "description": "Whether a marketplace will load in conversations, checked before saving."
@@ -32935,6 +34426,14 @@
               "$ref": "#/components/schemas/AppSendMessageRequestContentItem"
             }
           },
+          "attempt_id": {
+            "title": "Attempt Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Local SDK attempt ID, omitted from model requests."
+          },
           "tool_calls": {
             "title": "Tool Calls",
             "type": [
@@ -33007,6 +34506,14 @@
             "title": "Id",
             "type": "string",
             "description": "Canonical tool call id"
+          },
+          "attempt_id": {
+            "title": "Attempt Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Local SDK attempt ID, omitted from model requests."
           },
           "responses_item_id": {
             "title": "Responses Item Id",
@@ -33223,6 +34730,9 @@
           },
           "accumulated_token_usage": {
             "$ref": "#/components/schemas/MetricsAccumulatedTokenUsage"
+          },
+          "cost_by_currency": {
+            "$ref": "#/components/schemas/MetricsCostByCurrencyProperty"
           },
           "costs": {
             "title": "Costs",
@@ -33776,6 +35286,15 @@
             ],
             "description": "How the host places a new conversation among the user\u0027s running sandboxes: in a new sandbox or in an existing one. The values are the host\u0027s own. null = the host\u0027s default strategy."
           },
+          "sandbox_permission_level": {
+            "title": "Sandbox Permission Level",
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "How much of the host\u0027s API the credentials inside a new sandbox may use. The values are the host\u0027s own. null = the host\u0027s default level."
+          },
           "llm_profile_ref": {
             "title": "Llm Profile Ref",
             "minLength": 1,
@@ -33880,7 +35399,7 @@
             "title": "Schema Version",
             "minimum": 1.0,
             "type": "integer",
-            "default": 10
+            "default": 11
           },
           "agent_kind": {
             "$ref": "#/components/schemas/OpenHandsAgentSettingsAgentKind"
@@ -35624,131 +37143,6 @@
         },
         "description": "Response model for organization."
       },
-      "OrgSandboxSpecFields": {
-        "title": "OrgSandboxSpecFields",
-        "required": [
-          "image",
-          "working_dir"
-        ],
-        "type": "object",
-        "properties": {
-          "image": {
-            "title": "Image",
-            "minLength": 1,
-            "type": "string"
-          },
-          "working_dir": {
-            "title": "Working Dir",
-            "minLength": 1,
-            "type": "string"
-          },
-          "command": {
-            "title": "Command",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "args": {
-            "title": "Args",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "environment": {
-            "$ref": "#/components/schemas/OrgSandboxSpecFieldsEnvironmentProperty"
-          },
-          "resources": {
-            "$ref": "#/components/schemas/CreateOrgSandboxSpecRequestResources"
-          },
-          "idle_seconds": {
-            "title": "Idle Seconds",
-            "exclusiveMinimum": 0.0,
-            "type": [
-              "null",
-              "integer"
-            ]
-          },
-          "count": {
-            "title": "Count",
-            "minimum": 0.0,
-            "type": "integer",
-            "default": 0
-          }
-        },
-        "additionalProperties": false,
-        "description": "The settings an Org Admin can change."
-      },
-      "OrgSandboxSpecLimits": {
-        "title": "OrgSandboxSpecLimits",
-        "type": "object",
-        "properties": {
-          "max_specs": {
-            "title": "Max Specs",
-            "minimum": 0.0,
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Sandbox specs one organization may own."
-          },
-          "max_warm_instances": {
-            "title": "Max Warm Instances",
-            "minimum": 0.0,
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Warm instances of one sandbox spec."
-          },
-          "max_cpu": {
-            "title": "Max Cpu",
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "max_memory": {
-            "title": "Max Memory",
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "max_idle_seconds": {
-            "title": "Max Idle Seconds",
-            "exclusiveMinimum": 0.0,
-            "type": [
-              "null",
-              "integer"
-            ]
-          }
-        },
-        "additionalProperties": false,
-        "description": "What a Super Admin lets Org Admins set. A missing value is not limited."
-      },
-      "OrgSandboxSpecListResponse": {
-        "title": "OrgSandboxSpecListResponse",
-        "required": [
-          "configs",
-          "limits"
-        ],
-        "type": "object",
-        "properties": {
-          "configs": {
-            "title": "Configs",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WarmRuntimeResponse"
-            }
-          },
-          "limits": {
-            "description": "What a Super Admin lets Org Admins set. A missing value is not limited.",
-            "$ref": "#/components/schemas/OrgSandboxSpecLimits"
-          }
-        }
-      },
       "OrgSecretCreate": {
         "title": "OrgSecretCreate",
         "required": [
@@ -37455,6 +38849,13 @@
           "active_agent_profile_sandbox_grouping_strategy": {
             "$ref": "#/components/schemas/GetSettingsModelActiveAgentProfileSandboxGroupingStrategy"
           },
+          "active_agent_profile_sandbox_permission_level": {
+            "title": "Active Agent Profile Sandbox Permission Level",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "org_user_managed_mcp_server_names": {
             "title": "Org User Managed Mcp Server Names",
             "type": [
@@ -37588,6 +38989,109 @@
           }
         }
       },
+      "SandboxAccessResponse": {
+        "title": "SandboxAccessResponse",
+        "required": [
+          "restricted",
+          "default_sandbox_spec_name",
+          "specs"
+        ],
+        "type": "object",
+        "properties": {
+          "restricted": {
+            "title": "Restricted",
+            "type": "boolean",
+            "description": "False until an Org Admin saves an allowlist: every granted spec is allowed."
+          },
+          "default_sandbox_spec_name": {
+            "title": "Default Sandbox Spec Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "specs": {
+            "title": "Specs",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SandboxAccessSpec"
+            },
+            "description": "Every spec the org is granted, allowed or not."
+          }
+        }
+      },
+      "SandboxAccessSpec": {
+        "title": "SandboxAccessSpec",
+        "required": [
+          "id",
+          "display_name",
+          "allowed",
+          "is_default"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "cpu": {
+            "title": "Cpu",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "memory": {
+            "title": "Memory",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "allowed": {
+            "title": "Allowed",
+            "type": "boolean"
+          },
+          "is_default": {
+            "title": "Is Default",
+            "type": "boolean"
+          }
+        }
+      },
+      "SandboxAccessUpdate": {
+        "title": "SandboxAccessUpdate",
+        "required": [
+          "allowed_sandbox_spec_names"
+        ],
+        "type": "object",
+        "properties": {
+          "allowed_sandbox_spec_names": {
+            "title": "Allowed Sandbox Spec Names",
+            "maxItems": 500,
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The granted specs to allow. null removes the allowlist."
+          },
+          "default_sandbox_spec_name": {
+            "title": "Default Sandbox Spec Name",
+            "maxLength": 255,
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
       "SandboxGroupingStrategy": {
         "title": "SandboxGroupingStrategy",
         "enum": [
@@ -37598,7 +39102,7 @@
           "ADD_TO_ANY"
         ],
         "type": "string",
-        "description": "Strategy for grouping conversations within sandboxes.",
+        "description": "Where a new conversation starts: a sandbox of its own, or a running one.\n\nThere are two options. \u0060\u0060NO_GROUPING\u0060\u0060 is \u0022New sandbox\u0022, the default.\n\u0060\u0060GROUP_BY_NEWEST\u0060\u0060 is \u0022New workspace in an existing sandbox\u0022. The other\nthree members are earlier ways of choosing a sandbox to share; they stay so\nstored values and deployment settings still load, and they mean\n\u0060\u0060GROUP_BY_NEWEST\u0060\u0060 (see \u0060\u0060canonical_sandbox_grouping_strategy\u0060\u0060).",
         "x-ms-enum": {
           "name": "SandboxGroupingStrategy",
           "modelAsString": false,
@@ -37658,6 +39162,22 @@
           },
           "started_by": {
             "$ref": "#/components/schemas/SandboxInfoStartedBy"
+          },
+          "agent_profile_id": {
+            "title": "Agent Profile Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The Agent Profile the sandbox was started with. None when the start resolved no profile, or for a sandbox that predates this record."
+          },
+          "sandbox_permission_level": {
+            "title": "Sandbox Permission Level",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The access level of the credentials the sandbox holds, fixed when it was started. None means full access."
           },
           "sandbox_spec_id": {
             "title": "Sandbox Spec Id",
@@ -37827,7 +39347,7 @@
           "SANDBOX_API"
         ],
         "type": "string",
-        "description": "What started a sandbox, recorded on it when it starts.\n\nLater conversations are grouped only into sandboxes the app server\nstarted for a conversation. A sandbox started through the sandbox API\nbelongs to the client that started it (an automation run, the SDK),\nwhich may delete it at any time.",
+        "description": "What started a sandbox, recorded on it when it starts.\n\nLater conversations are grouped only into sandboxes the app server\nstarted for a conversation. A sandbox started through the sandbox API\nbelongs to the client that started it (an automation run, the SDK),\nwhich may delete it at any time.\n\nA client that starts a sandbox to share\n(\u0060\u0060AgentProfileSandboxStartRequest.allow_shared_sandbox\u0060\u0060) gives that up:\nthe sandbox is recorded as \u0060\u0060APP_CONVERSATION\u0060\u0060, so later launches can\njoin it.",
         "x-ms-enum": {
           "name": "SandboxStartedBy",
           "modelAsString": false,
@@ -39107,6 +40627,22 @@
           "started_by": {
             "$ref": "#/components/schemas/SandboxInfoStartedBy"
           },
+          "agent_profile_id": {
+            "title": "Agent Profile Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The Agent Profile the sandbox was started with. None when the start resolved no profile, or for a sandbox that predates this record."
+          },
+          "sandbox_permission_level": {
+            "title": "Sandbox Permission Level",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The access level of the credentials the sandbox holds, fixed when it was started. None means full access."
+          },
           "sandbox_spec_id": {
             "title": "Sandbox Spec Id",
             "type": "string"
@@ -39173,16 +40709,20 @@
             ],
             "description": "Named egress group the provider labelled this sandbox with when it was created (see RemoteSandboxSpecInfo.egress_group). None for an ungrouped sandbox and for providers that do not report one."
           },
-          "agent_profile_id": {
-            "title": "Agent Profile Id",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The Agent Profile whose sandbox spec rule chose the sandbox spec. None when Agent Profiles are off, in which case the sandbox was started on the usual spec."
+          "shared": {
+            "title": "Shared",
+            "type": "boolean",
+            "description": "Other conversations may use this sandbox, now or later: the request allowed a shared sandbox and the profile asks for one.",
+            "default": false
+          },
+          "reused": {
+            "title": "Reused",
+            "type": "boolean",
+            "description": "A sandbox that was already running was returned, rather than a new one started. Implies \u0060\u0060shared\u0060\u0060.",
+            "default": false
           }
         },
-        "description": "A sandbox started for an Agent Profile."
+        "description": "A sandbox started, or chosen, for an Agent Profile.\n\n\u0060\u0060agent_profile_id\u0060\u0060 is the profile whose sandbox spec rule chose the\nsandbox spec. It is None when Agent Profiles are off, in which case the\nsandbox was started on the usual spec."
       },
       "StaticSecretInput": {
         "title": "StaticSecret",
@@ -39700,6 +41240,13 @@
             "title": "Response Id",
             "type": "string",
             "default": ""
+          },
+          "attempt_id": {
+            "title": "Attempt Id",
+            "type": [
+              "null",
+              "string"
+            ]
           }
         },
         "description": "Metric tracking detailed token usage per completion call."
@@ -41650,6 +43197,11 @@
             "type": "boolean",
             "default": false
           },
+          "enable_unified_agent_profiles": {
+            "title": "Enable Unified Agent Profiles",
+            "type": "boolean",
+            "default": false
+          },
           "enable_org_agent_profiles": {
             "title": "Enable Org Agent Profiles",
             "type": "boolean",
@@ -42348,6 +43900,11 @@
           },
           "preserve_existing_api_key": {
             "title": "Preserve Existing Api Key",
+            "type": "boolean",
+            "default": false
+          },
+          "preserve_existing_extra_headers": {
+            "title": "Preserve Existing Extra Headers",
             "type": "boolean",
             "default": false
           }
@@ -43153,6 +44710,9 @@
           },
           "accumulated_token_usage": {
             "$ref": "#/components/schemas/MetricsAccumulatedTokenUsage"
+          },
+          "cost_by_currency": {
+            "$ref": "#/components/schemas/MetricsSnapshotCostByCurrencyProperty"
           }
         },
         "description": "A snapshot of metrics at a point in time.\n\nDoes not include lists of individual costs, latencies, or token usages.",
@@ -43539,6 +45099,9 @@
           "artifacts": {
             "$ref": "#/components/schemas/CanvasExtensionBackendArtifactsProperty"
           },
+          "additional_artifacts": {
+            "$ref": "#/components/schemas/CanvasExtensionBackendAdditionalArtifactsProperty"
+          },
           "argv": {
             "title": "Argv",
             "minItems": 1,
@@ -43683,6 +45246,84 @@
             }
           ],
           "description": "Optional MCP-style annotations for the tool. When omitted, the tool is treated conservatively (not read-only), so the agent is asked to predict a security risk before calling it."
+        }
+      },
+      "ConfiguredLicenseResponseFeatures": {
+        "title": "LicenseFeaturesResponse",
+        "required": [
+          "sso",
+          "worklogs"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "sso": {
+            "title": "Sso",
+            "type": "boolean"
+          },
+          "worklogs": {
+            "title": "Worklogs",
+            "type": "boolean"
+          }
+        },
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/LicenseFeaturesResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "ConfiguredLicenseResponseLimits": {
+        "title": "LicenseLimitsResponse",
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "users": {
+            "title": "Users",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "orgs": {
+            "title": "Orgs",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "conversations": {
+            "title": "Conversations",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "sandboxes": {
+            "title": "Sandboxes",
+            "type": [
+              "null",
+              "integer"
+            ]
+          }
+        },
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/LicenseLimitsResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "ConversationInfoSecurityAnalyzer": {
@@ -43901,6 +45542,24 @@
           ]
         }
       },
+      "ConversationSettingsMaxBudgetPerRun": {
+        "title": "Max Budget Per Run",
+        "anyOf": [
+          {
+            "exclusiveMinimum": 0.0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Default maximum accumulated LLM cost, in USD, for new conversations. Each new conversation stops once its cost reaches it. Changing it does not affect existing conversations. Leave empty for no limit.",
+        "openhands_settings": {
+          "depends_on": [],
+          "label": "Default budget per conversation (USD)",
+          "prominence": "major"
+        }
+      },
       "ConversationSettingsSecurityAnalyzer": {
         "title": "Security Analyzer",
         "anyOf": [
@@ -43995,32 +45654,6 @@
         "openhands_settings_section": {
           "key": "runtime",
           "label": "Runtime"
-        }
-      },
-      "CreateOrgSandboxSpecRequestResources": {
-        "title": "OrgResourceRequirements",
-        "type": [
-          "object",
-          "null"
-        ],
-        "properties": {
-          "requests": {
-            "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
-          },
-          "limits": {
-            "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
-          }
-        },
-        "additionalProperties": false,
-        "x-client-original-nullable-union": {
-          "anyOf": [
-            {
-              "$ref": "#/components/schemas/OrgResourceRequirements"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       },
       "CreateWarmRuntimeRequestResources": {
@@ -45663,6 +47296,13 @@
             "title": "Response Id",
             "type": "string",
             "default": ""
+          },
+          "attempt_id": {
+            "title": "Attempt Id",
+            "type": [
+              "null",
+              "string"
+            ]
           }
         },
         "description": "Accumulated token usage across all calls",
@@ -45729,40 +47369,6 @@
             "llm": "#/components/schemas/LlmAgentSettings",
             "acp": "#/components/schemas/AcpAgentSettings"
           }
-        }
-      },
-      "OrgResourceRequirementsLimits": {
-        "title": "OrgResourceValues",
-        "type": [
-          "object",
-          "null"
-        ],
-        "properties": {
-          "cpu": {
-            "title": "Cpu",
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "memory": {
-            "title": "Memory",
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        },
-        "additionalProperties": false,
-        "x-client-original-nullable-union": {
-          "anyOf": [
-            {
-              "$ref": "#/components/schemas/OrgResourceValues"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       },
       "PostProviderModelMcpConfig": {
@@ -46553,17 +48159,6 @@
             "type": "boolean",
             "description": "Enable completion JSON logging to log_completions_folder or a configured completion-log callback. OpenTelemetry tracing is configured separately and can export LLM message content while completion logging is disabled.",
             "default": false,
-            "openhands_settings": {
-              "depends_on": [],
-              "prominence": "minor"
-            }
-          },
-          "log_completions": {
-            "title": "Log Completions",
-            "type": "boolean",
-            "description": "Deprecated alias for log_completions_to_file. Deprecated since v1.63.0 and scheduled for removal in v1.68.0.",
-            "default": false,
-            "deprecated": true,
             "openhands_settings": {
               "depends_on": [],
               "prominence": "minor"
@@ -47658,6 +49253,14 @@
             ],
             "description": "Whether the sandbox this task started was taken from a warm pool rather than newly created. None when the task reused a sandbox or the provider does not report it."
           },
+          "sandbox_reuse_fallback": {
+            "title": "Sandbox Reuse Fallback",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Set when the launch asked for a new workspace in an existing sandbox. True when no running sandbox was compatible and a new one was started; False when it joined one. None when the launch did not ask to share a sandbox."
+          },
           "agent_server_url": {
             "title": "Agent Server Url",
             "type": [
@@ -47738,6 +49341,22 @@
           },
           "started_by": {
             "$ref": "#/components/schemas/SandboxInfoStartedBy"
+          },
+          "agent_profile_id": {
+            "title": "Agent Profile Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The Agent Profile the sandbox was started with. None when the start resolved no profile, or for a sandbox that predates this record."
+          },
+          "sandbox_permission_level": {
+            "title": "Sandbox Permission Level",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The access level of the credentials the sandbox holds, fixed when it was started. None means full access."
           },
           "sandbox_spec_id": {
             "title": "Sandbox Spec Id",
@@ -48374,6 +49993,14 @@
           "$ref": "#/components/schemas/CanvasExtensionBackendArtifact"
         }
       },
+      "CanvasExtensionBackendAdditionalArtifactsProperty": {
+        "title": "Additional Artifacts",
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/CanvasExtensionBackendArtifact"
+        },
+        "description": "Additional platform artifacts; unknown platforms are ignored."
+      },
       "ClassifyAndSwitchLlmToolMetaProperty": {
         "title": "Meta",
         "type": [
@@ -48454,13 +50081,6 @@
           "$ref": "#/components/schemas/Metrics"
         },
         "description": "Active usage metrics tracked by the registry."
-      },
-      "CreateOrgSandboxSpecRequestEnvironmentProperty": {
-        "title": "Environment",
-        "type": "object",
-        "additionalProperties": {
-          "type": "string"
-        }
       },
       "CreateWarmRuntimeRequestEnvironmentProperty": {
         "title": "Environment",
@@ -48571,6 +50191,13 @@
           "object"
         ],
         "description": "The input data that was passed to the hook"
+      },
+      "InstanceAuditEventItemChangesItemProperty": {
+        "type": "object"
+      },
+      "InstanceAuditEventItemMetadataProperty": {
+        "title": "Metadata",
+        "type": "object"
       },
       "InvokeSkillToolMetaProperty": {
         "title": "Meta",
@@ -48829,6 +50456,22 @@
           "object"
         ]
       },
+      "MetricsCostByCurrencyProperty": {
+        "title": "Cost By Currency",
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        },
+        "description": "\u0060accumulated_cost\u0060 split by ISO 4217 currency code. Costs priced by the SDK are US dollars; an ACP agent reports its own currency. With more than one entry, \u0060accumulated_cost\u0060 adds up amounts in different currencies and has no unit: read this instead."
+      },
+      "MetricsSnapshotCostByCurrencyProperty": {
+        "title": "Cost By Currency",
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        },
+        "description": "\u0060accumulated_cost\u0060 split by ISO 4217 currency code. Costs priced by the SDK are US dollars; an ACP agent reports its own currency. With more than one entry, \u0060accumulated_cost\u0060 adds up amounts in different currencies and has no unit: read this instead."
+      },
       "OAuthProviderDetailsInputAttributeMappingProperty": {
         "title": "Attribute Mapping",
         "type": "object",
@@ -48893,13 +50536,6 @@
           "null",
           "object"
         ]
-      },
-      "OrgSandboxSpecFieldsEnvironmentProperty": {
-        "title": "Environment",
-        "type": "object",
-        "additionalProperties": {
-          "type": "string"
-        }
       },
       "OrgUpdateAgentSettingsDiffProperty": {
         "title": "Agent Settings Diff",
@@ -49938,6 +51574,28 @@
         "type": "string",
         "x-ms-enum": {
           "name": "AgentProfileInfoScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "personal",
+              "name": "Personal"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "AgentProfileLaunchOptionsCapabilitiesAgentProfileScope": {
+        "title": "Agent Profile Scope",
+        "enum": [
+          "personal",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AgentProfileLaunchOptionsCapabilitiesAgentProfileScope",
           "modelAsString": false,
           "values": [
             {
@@ -51881,6 +53539,72 @@
           ]
         }
       },
+      "LaunchLlmProfileOptionScope": {
+        "title": "Scope",
+        "enum": [
+          "personal",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LaunchLlmProfileOptionScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "personal",
+              "name": "Personal"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "LaunchMcpServerOptionScope": {
+        "title": "Scope",
+        "enum": [
+          "personal",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LaunchMcpServerOptionScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "personal",
+              "name": "Personal"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "LaunchSecretOptionScope": {
+        "title": "Scope",
+        "enum": [
+          "personal",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LaunchSecretOptionScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "personal",
+              "name": "Personal"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
       "LicenseStatusResponseState": {
         "title": "State",
         "enum": [
@@ -52699,6 +54423,36 @@
                 {
                   "value": "plugin",
                   "name": "Plugin"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "MarketplaceCheckResponseVisibility": {
+        "title": "Visibility",
+        "anyOf": [
+          {
+            "title": "Visibility",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "type": "string",
+            "x-ms-enum": {
+              "name": "MarketplaceCheckResponseVisibility",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "public",
+                  "name": "PublicValue"
+                },
+                {
+                  "value": "private",
+                  "name": "PrivateValue"
                 }
               ]
             }
@@ -53923,6 +55677,29 @@
             "type": "null"
           }
         ]
+      },
+      "RemoteWorkspaceAuthScheme": {
+        "title": "Auth Scheme",
+        "enum": [
+          "session_api_key",
+          "bearer"
+        ],
+        "type": "string",
+        "description": "How the credential is sent: \u0027session_api_key\u0027 sends X-Session-API-Key, \u0027bearer\u0027 sends Authorization: Bearer.",
+        "x-ms-enum": {
+          "name": "RemoteWorkspaceAuthScheme",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "session_api_key",
+              "name": "SessionApiKey"
+            },
+            {
+              "value": "bearer",
+              "name": "Bearer"
+            }
+          ]
+        }
       },
       "ResolveConversationActionKind": {
         "title": "Kind",
@@ -56136,6 +57913,94 @@
             {
               "value": "desc",
               "name": "Desc"
+            }
+          ]
+        }
+      },
+      "ListOrgCanvasAppStorageApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageGetScopeParameter": {
+        "title": "Scope",
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListOrgCanvasAppStorageApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageGetScopeParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "GetOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyGetScopeParameter": {
+        "title": "Scope",
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyGetScopeParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "PutOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyPutScopeParameter": {
+        "title": "Scope",
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PutOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyPutScopeParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "DeleteOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyDeleteScopeParameter": {
+        "title": "Scope",
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteOrgCanvasAppStorageValueApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageKeyDeleteScopeParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
             }
           ]
         }
@@ -59447,6 +61312,9 @@
                 ],
                 "description": "API key for authenticating with the remote host."
               },
+              "auth_scheme": {
+                "$ref": "#/components/schemas/RemoteWorkspaceAuthScheme"
+              },
               "read_timeout": {
                 "title": "Read Timeout",
                 "type": "number",
@@ -60762,7 +62630,7 @@
               "llm_response_id": {
                 "title": "Llm Response Id",
                 "type": "string",
-                "description": "Completion or Response ID of the LLM response that generated this eventE.g., Can be used to group related actions from same LLM response. This helps in tracking and managing results of parallel function calling from the same LLM response."
+                "description": "Response ID returned by the LLM adapter. Providers may reuse IDs."
               },
               "security_risk": {
                 "description": "The LLM\u0027s assessment of the safety risk of this action.",
@@ -68591,7 +70459,7 @@
         "llm_response_id": {
           "title": "Llm Response Id",
           "type": "string",
-          "description": "Completion or Response ID of the LLM response that generated this eventE.g., Can be used to group related actions from same LLM response. This helps in tracking and managing results of parallel function calling from the same LLM response."
+          "description": "Response ID returned by the LLM adapter. Providers may reuse IDs."
         },
         "security_risk": {
           "description": "The LLM\u0027s assessment of the safety risk of this action.",
@@ -70620,6 +72488,9 @@
         },
         "artifacts": {
           "$ref": "#/components/schemas/CanvasExtensionBackendArtifactsProperty"
+        },
+        "additional_artifacts": {
+          "$ref": "#/components/schemas/CanvasExtensionBackendAdditionalArtifactsProperty"
         },
         "argv": {
           "title": "Argv",
@@ -73406,6 +75277,40 @@
       },
       "description": "Provenance snapshot recorded when an agent profile launches a conversation.\n\nStored on \u0060\u0060StoredConversation\u0060\u0060 and projected onto \u0060\u0060ConversationInfo\u0060\u0060 so\nts-client \u0060\u0060deriveSwitchPlan\u0060\u0060 can identify which agent profile is current\nwithout fragile settings-comparison. See #3720."
     },
+    "LicenseLimitsResponse": {
+      "title": "LicenseLimitsResponse",
+      "type": "object",
+      "properties": {
+        "users": {
+          "title": "Users",
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "orgs": {
+          "title": "Orgs",
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "conversations": {
+          "title": "Conversations",
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "sandboxes": {
+          "title": "Sandboxes",
+          "type": [
+            "null",
+            "integer"
+          ]
+        }
+      }
+    },
     "ListArtifactsAction": {
       "title": "ListArtifactsAction",
       "required": [
@@ -74645,6 +76550,9 @@
         },
         "accumulated_token_usage": {
           "$ref": "#/components/schemas/MetricsAccumulatedTokenUsage"
+        },
+        "cost_by_currency": {
+          "$ref": "#/components/schemas/MetricsSnapshotCostByCurrencyProperty"
         }
       },
       "description": "A snapshot of metrics at a point in time.\n\nDoes not include lists of individual costs, latencies, or token usages."
@@ -74920,40 +76828,6 @@
         },
         "kind": {
           "$ref": "#/components/schemas/ObservationEventKind"
-        }
-      },
-      "additionalProperties": false
-    },
-    "OrgResourceRequirements": {
-      "title": "OrgResourceRequirements",
-      "type": "object",
-      "properties": {
-        "requests": {
-          "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
-        },
-        "limits": {
-          "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
-        }
-      },
-      "additionalProperties": false
-    },
-    "OrgResourceValues": {
-      "title": "OrgResourceValues",
-      "type": "object",
-      "properties": {
-        "cpu": {
-          "title": "Cpu",
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "memory": {
-          "title": "Memory",
-          "type": [
-            "null",
-            "string"
-          ]
         }
       },
       "additionalProperties": false
@@ -76248,6 +78122,9 @@
           ],
           "description": "API key for authenticating with the remote host."
         },
+        "auth_scheme": {
+          "$ref": "#/components/schemas/RemoteWorkspaceAuthScheme"
+        },
         "read_timeout": {
           "title": "Read Timeout",
           "type": "number",
@@ -77455,17 +79332,6 @@
           "type": "boolean",
           "description": "Enable completion JSON logging to log_completions_folder or a configured completion-log callback. OpenTelemetry tracing is configured separately and can export LLM message content while completion logging is disabled.",
           "default": false,
-          "openhands_settings": {
-            "depends_on": [],
-            "prominence": "minor"
-          }
-        },
-        "log_completions": {
-          "title": "Log Completions",
-          "type": "boolean",
-          "description": "Deprecated alias for log_completions_to_file. Deprecated since v1.63.0 and scheduled for removal in v1.68.0.",
-          "default": false,
-          "deprecated": true,
           "openhands_settings": {
             "depends_on": [],
             "prominence": "minor"
@@ -81199,6 +83065,9 @@
         },
         "accumulated_token_usage": {
           "$ref": "#/components/schemas/MetricsAccumulatedTokenUsage"
+        },
+        "cost_by_currency": {
+          "$ref": "#/components/schemas/MetricsSnapshotCostByCurrencyProperty"
         }
       },
       "description": "A snapshot of metrics at a point in time.\n\nDoes not include lists of individual costs, latencies, or token usages.",
@@ -82777,6 +84646,13 @@
           "title": "Response Id",
           "type": "string",
           "default": ""
+        },
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": [
+            "null",
+            "string"
+          ]
         }
       },
       "description": "Accumulated token usage across all calls",
@@ -82949,40 +84825,6 @@
         }
       }
     },
-    "OrgResourceRequirementsRequests": {
-      "title": "OrgResourceValues",
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "cpu": {
-          "title": "Cpu",
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "memory": {
-          "title": "Memory",
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "additionalProperties": false,
-      "x-client-original-nullable-union": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/OrgResourceValues"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
-    },
     "OrgResponseAgentSettings": {
       "title": "Agent Settings",
       "oneOf": [
@@ -83003,32 +84845,6 @@
           "llm": "#/components/schemas/LlmAgentSettings",
           "acp": "#/components/schemas/AcpAgentSettings"
         }
-      }
-    },
-    "OrgSandboxSpecFieldsResources": {
-      "title": "OrgResourceRequirements",
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "requests": {
-          "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
-        },
-        "limits": {
-          "$ref": "#/components/schemas/OrgResourceRequirementsLimits"
-        }
-      },
-      "additionalProperties": false,
-      "x-client-original-nullable-union": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/OrgResourceRequirements"
-          },
-          {
-            "type": "null"
-          }
-        ]
       }
     },
     "PassCriticIterativeRefinement": {
@@ -85562,17 +87378,6 @@
             "prominence": "minor"
           }
         },
-        "log_completions": {
-          "title": "Log Completions",
-          "type": "boolean",
-          "description": "Deprecated alias for log_completions_to_file. Deprecated since v1.63.0 and scheduled for removal in v1.68.0.",
-          "default": false,
-          "deprecated": true,
-          "openhands_settings": {
-            "depends_on": [],
-            "prominence": "minor"
-          }
-        },
         "log_completions_folder": {
           "title": "Log Completions Folder",
           "type": "string",
@@ -86075,6 +87880,14 @@
         "$ref": "#/components/schemas/CanvasExtensionBackendArtifact"
       }
     },
+    "CanvasExtensionBackendAdditionalArtifacts": {
+      "title": "Additional Artifacts",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/CanvasExtensionBackendArtifact"
+      },
+      "description": "Additional platform artifacts; unknown platforms are ignored."
+    },
     "ClassifyAndSwitchLlmToolMeta": {
       "title": "Meta",
       "type": [
@@ -86155,13 +87968,6 @@
         "$ref": "#/components/schemas/Metrics"
       },
       "description": "Active usage metrics tracked by the registry."
-    },
-    "CreateOrgSandboxSpecRequestEnvironment": {
-      "title": "Environment",
-      "type": "object",
-      "additionalProperties": {
-        "type": "string"
-      }
     },
     "CreateWarmRuntimeRequestEnvironment": {
       "title": "Environment",
@@ -86269,6 +88075,13 @@
         "object"
       ],
       "description": "The input data that was passed to the hook"
+    },
+    "InstanceAuditEventItemChangesItem": {
+      "type": "object"
+    },
+    "InstanceAuditEventItemMetadata": {
+      "title": "Metadata",
+      "type": "object"
     },
     "InvokeSkillToolMeta": {
       "title": "Meta",
@@ -86534,6 +88347,22 @@
         "object"
       ]
     },
+    "MetricsCostByCurrency": {
+      "title": "Cost By Currency",
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "\u0060accumulated_cost\u0060 split by ISO 4217 currency code. Costs priced by the SDK are US dollars; an ACP agent reports its own currency. With more than one entry, \u0060accumulated_cost\u0060 adds up amounts in different currencies and has no unit: read this instead."
+    },
+    "MetricsSnapshotCostByCurrency": {
+      "title": "Cost By Currency",
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "\u0060accumulated_cost\u0060 split by ISO 4217 currency code. Costs priced by the SDK are US dollars; an ACP agent reports its own currency. With more than one entry, \u0060accumulated_cost\u0060 adds up amounts in different currencies and has no unit: read this instead."
+    },
     "OAuthProviderDetailsInputAttributeMapping": {
       "title": "Attribute Mapping",
       "type": "object",
@@ -86598,13 +88427,6 @@
         "null",
         "object"
       ]
-    },
-    "OrgSandboxSpecFieldsEnvironment": {
-      "title": "Environment",
-      "type": "object",
-      "additionalProperties": {
-        "type": "string"
-      }
     },
     "OrgUpdateAgentSettingsDiff": {
       "title": "Agent Settings Diff",
@@ -87735,6 +89557,14 @@
           ],
           "description": "Whether the sandbox this task started was taken from a warm pool rather than newly created. None when the task reused a sandbox or the provider does not report it."
         },
+        "sandbox_reuse_fallback": {
+          "title": "Sandbox Reuse Fallback",
+          "type": [
+            "null",
+            "boolean"
+          ],
+          "description": "Set when the launch asked for a new workspace in an existing sandbox. True when no running sandbox was compatible and a new one was started; False when it joined one. None when the launch did not ask to share a sandbox."
+        },
         "agent_server_url": {
           "title": "Agent Server Url",
           "type": [
@@ -87815,6 +89645,22 @@
         },
         "started_by": {
           "$ref": "#/components/schemas/SandboxInfoStartedBy"
+        },
+        "agent_profile_id": {
+          "title": "Agent Profile Id",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The Agent Profile the sandbox was started with. None when the start resolved no profile, or for a sandbox that predates this record."
+        },
+        "sandbox_permission_level": {
+          "title": "Sandbox Permission Level",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The access level of the credentials the sandbox holds, fixed when it was started. None means full access."
         },
         "sandbox_spec_id": {
           "title": "Sandbox Spec Id",
@@ -89268,6 +91114,9 @@
             "string"
           ],
           "description": "API key for authenticating with the remote host."
+        },
+        "auth_scheme": {
+          "$ref": "#/components/schemas/RemoteWorkspaceAuthScheme"
         },
         "read_timeout": {
           "title": "Read Timeout",

@@ -2,13 +2,15 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditEvents;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditLogRetention;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.DirectoryNamespace;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.FeatureFlags;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.GitlabRelay;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.InstanceSettings;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.ModelsRequests;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.OauthProviders;
-using Soenneker.OpenHands.OpenApiClient.Api.Admin.OrgSandboxSpecLimits;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.OperationalSettings;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.Organizations;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.ProxyAllowlist;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.Quota;
@@ -29,6 +31,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AdminRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The auditEvents property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditEvents.AuditEventsRequestBuilder AuditEvents
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditEvents.AuditEventsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The auditLogRetention property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditLogRetention.AuditLogRetentionRequestBuilder AuditLogRetention
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditLogRetention.AuditLogRetentionRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The directory property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.DirectoryNamespace.DirectoryRequestBuilder Directory
         {
@@ -59,15 +71,15 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.OauthProviders.OauthProvidersRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The operationalSettings property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.OperationalSettings.OperationalSettingsRequestBuilder OperationalSettings
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.OperationalSettings.OperationalSettingsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The organizations property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Organizations.OrganizationsRequestBuilder Organizations
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.Organizations.OrganizationsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The orgSandboxSpecLimits property</summary>
-        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.OrgSandboxSpecLimits.OrgSandboxSpecLimitsRequestBuilder OrgSandboxSpecLimits
-        {
-            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.OrgSandboxSpecLimits.OrgSandboxSpecLimitsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The proxyAllowlist property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.ProxyAllowlist.ProxyAllowlistRequestBuilder ProxyAllowlist

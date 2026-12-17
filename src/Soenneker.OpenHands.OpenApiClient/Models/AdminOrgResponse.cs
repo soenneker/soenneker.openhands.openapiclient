@@ -22,6 +22,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("contact_email") is { } nullNodeContactEmail && nullNodeContactEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContactEmail = null;
             if (parseNode.GetChildNode("contact_name") is null) { _explicitNullValueContactName = default!; _explicitNullProperties?.Remove("contact_name"); }
             else if (parseNode.GetChildNode("contact_name") is { } nullNodeContactName && nullNodeContactName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContactName = null;
+            if (parseNode.GetChildNode("has_sandbox_access_policy") is null) { _explicitNullValueHasSandboxAccessPolicy = default!; _explicitNullProperties?.Remove("has_sandbox_access_policy"); }
+            else if (parseNode.GetChildNode("has_sandbox_access_policy") is { } nullNodeHasSandboxAccessPolicy && nullNodeHasSandboxAccessPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasSandboxAccessPolicy = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("is_personal") is null) { _explicitNullValueIsPersonal = default!; _explicitNullProperties?.Remove("is_personal"); }
@@ -56,6 +58,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string ContactName { get => _explicitNullValueContactName; set { _explicitNullValueContactName = value; AdditionalData?.Remove("contact_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contact_name"); else _explicitNullProperties?.Remove("contact_name"); } }
         private string _explicitNullValueContactName = default!;
 #endif
+        /// <summary>The has_sandbox_access_policy property</summary>
+        public bool? HasSandboxAccessPolicy { get => _explicitNullValueHasSandboxAccessPolicy; set { _explicitNullValueHasSandboxAccessPolicy = value; AdditionalData?.Remove("has_sandbox_access_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_sandbox_access_policy"); else _explicitNullProperties?.Remove("has_sandbox_access_policy"); } }
+        private bool? _explicitNullValueHasSandboxAccessPolicy = default!;
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -91,6 +96,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public AdminOrgResponse()
         {
             AdditionalData = new Dictionary<string, object>();
+            HasSandboxAccessPolicy = false;
             IsPersonal = false;
             MemberCount = 0;
         }
@@ -110,10 +116,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "contact_email", n => { ContactEmail = n.GetStringValue(); } },
                 { "contact_name", n => { ContactName = n.GetStringValue(); } },
+                { "has_sandbox_access_policy", n => { HasSandboxAccessPolicy = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "is_personal", n => { IsPersonal = n.GetBoolValue(); } },
                 { "member_count", n => { MemberCount = n.GetIntValue(); } },
@@ -130,6 +137,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("contact_email", ContactEmail);
             writer.WriteStringValue("contact_name", ContactName);
+            writer.WriteBoolValue("has_sandbox_access_policy", HasSandboxAccessPolicy);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("is_personal", IsPersonal);
             writer.WriteIntValue("member_count", MemberCount);

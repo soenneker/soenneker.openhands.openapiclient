@@ -182,7 +182,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             AdditionalData = new Dictionary<string, object>();
             Agent = "CodeActAgent";
             EnableClassifyAndSwitchLlmTool = false;
-            SchemaVersion = 10;
+            SchemaVersion = 11;
             ToolConcurrencyLimit = 1;
         }
         /// <summary>

@@ -24,6 +24,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("llm") is { } nullNodeLlm && nullNodeLlm.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Llm = null;
             if (parseNode.GetChildNode("preserve_existing_api_key") is null) { _explicitNullValuePreserveExistingApiKey = default!; _explicitNullProperties?.Remove("preserve_existing_api_key"); }
             else if (parseNode.GetChildNode("preserve_existing_api_key") is { } nullNodePreserveExistingApiKey && nullNodePreserveExistingApiKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreserveExistingApiKey = null;
+            if (parseNode.GetChildNode("preserve_existing_extra_headers") is null) { _explicitNullValuePreserveExistingExtraHeaders = default!; _explicitNullProperties?.Remove("preserve_existing_extra_headers"); }
+            else if (parseNode.GetChildNode("preserve_existing_extra_headers") is { } nullNodePreserveExistingExtraHeaders && nullNodePreserveExistingExtraHeaders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreserveExistingExtraHeaders = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -44,6 +46,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The preserve_existing_api_key property</summary>
         public bool? PreserveExistingApiKey { get => _explicitNullValuePreserveExistingApiKey; set { _explicitNullValuePreserveExistingApiKey = value; AdditionalData?.Remove("preserve_existing_api_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preserve_existing_api_key"); else _explicitNullProperties?.Remove("preserve_existing_api_key"); } }
         private bool? _explicitNullValuePreserveExistingApiKey = default!;
+        /// <summary>The preserve_existing_extra_headers property</summary>
+        public bool? PreserveExistingExtraHeaders { get => _explicitNullValuePreserveExistingExtraHeaders; set { _explicitNullValuePreserveExistingExtraHeaders = value; AdditionalData?.Remove("preserve_existing_extra_headers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preserve_existing_extra_headers"); else _explicitNullProperties?.Remove("preserve_existing_extra_headers"); } }
+        private bool? _explicitNullValuePreserveExistingExtraHeaders = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.ServerRoutesOrgProfilesSaveProfileRequest"/> and sets the default values.
         /// </summary>
@@ -52,6 +57,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             AdditionalData = new Dictionary<string, object>();
             IncludeSecrets = true;
             PreserveExistingApiKey = false;
+            PreserveExistingExtraHeaders = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -69,11 +75,12 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "include_secrets", n => { IncludeSecrets = n.GetBoolValue(); } },
                 { "llm", n => { Llm = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAppServerSettingsSettingsRouterSaveProfileRequestLlm>(global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAppServerSettingsSettingsRouterSaveProfileRequestLlm.CreateFromDiscriminatorValue); } },
                 { "preserve_existing_api_key", n => { PreserveExistingApiKey = n.GetBoolValue(); } },
+                { "preserve_existing_extra_headers", n => { PreserveExistingExtraHeaders = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -86,6 +93,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("include_secrets", IncludeSecrets);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.OpenhandsAppServerSettingsSettingsRouterSaveProfileRequestLlm>("llm", Llm);
             writer.WriteBoolValue("preserve_existing_api_key", PreserveExistingApiKey);
+            writer.WriteBoolValue("preserve_existing_extra_headers", PreserveExistingExtraHeaders);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

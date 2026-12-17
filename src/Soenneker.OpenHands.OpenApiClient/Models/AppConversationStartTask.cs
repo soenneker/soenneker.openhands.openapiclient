@@ -38,6 +38,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("sandbox_from_warm_pool") is { } nullNodeSandboxFromWarmPool && nullNodeSandboxFromWarmPool.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxFromWarmPool = null;
             if (parseNode.GetChildNode("sandbox_id") is null) { _explicitNullValueSandboxId = default!; _explicitNullProperties?.Remove("sandbox_id"); }
             else if (parseNode.GetChildNode("sandbox_id") is { } nullNodeSandboxId && nullNodeSandboxId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxId = null;
+            if (parseNode.GetChildNode("sandbox_reuse_fallback") is null) { _explicitNullValueSandboxReuseFallback = default!; _explicitNullProperties?.Remove("sandbox_reuse_fallback"); }
+            else if (parseNode.GetChildNode("sandbox_reuse_fallback") is { } nullNodeSandboxReuseFallback && nullNodeSandboxReuseFallback.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxReuseFallback = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("title_generation") is null) { _explicitNullValueTitleGeneration = default!; _explicitNullProperties?.Remove("title_generation"); }
@@ -127,6 +129,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string SandboxId { get => _explicitNullValueSandboxId; set { _explicitNullValueSandboxId = value; AdditionalData?.Remove("sandbox_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_id"); else _explicitNullProperties?.Remove("sandbox_id"); } }
         private string _explicitNullValueSandboxId = default!;
 #endif
+        /// <summary>Set when the launch asked for a new workspace in an existing sandbox. True when no running sandbox was compatible and a new one was started; False when it joined one. None when the launch did not ask to share a sandbox.</summary>
+        public bool? SandboxReuseFallback { get => _explicitNullValueSandboxReuseFallback; set { _explicitNullValueSandboxReuseFallback = value; AdditionalData?.Remove("sandbox_reuse_fallback"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_reuse_fallback"); else _explicitNullProperties?.Remove("sandbox_reuse_fallback"); } }
+        private bool? _explicitNullValueSandboxReuseFallback = default!;
         /// <summary>The status property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskStatus? _explicitNullValueStatus = default!;
@@ -167,7 +172,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "agent_server_url", n => { AgentServerUrl = n.GetStringValue(); } },
                 { "app_conversation_id", n => { AppConversationId = n.GetStringValue(); } },
@@ -179,6 +184,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "request", n => { Request = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutput>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutput.CreateFromDiscriminatorValue); } },
                 { "sandbox_from_warm_pool", n => { SandboxFromWarmPool = n.GetBoolValue(); } },
                 { "sandbox_id", n => { SandboxId = n.GetStringValue(); } },
+                { "sandbox_reuse_fallback", n => { SandboxReuseFallback = n.GetBoolValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "title_generation", n => { TitleGeneration = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskTitleGeneration>(global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskTitleGeneration.CreateFromDiscriminatorValue); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
@@ -201,6 +207,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartRequestOutput>("request", Request);
             writer.WriteBoolValue("sandbox_from_warm_pool", SandboxFromWarmPool);
             writer.WriteStringValue("sandbox_id", SandboxId);
+            writer.WriteBoolValue("sandbox_reuse_fallback", SandboxReuseFallback);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskStatus>("status", Status);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AppConversationStartTaskTitleGeneration>("title_generation", TitleGeneration);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);

@@ -24,6 +24,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("active_agent_profile_revision") is { } nullNodeActiveAgentProfileRevision && nullNodeActiveAgentProfileRevision.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActiveAgentProfileRevision = null;
             if (parseNode.GetChildNode("active_agent_profile_sandbox_grouping_strategy") is null) { _explicitNullValueActiveAgentProfileSandboxGroupingStrategy = default!; _explicitNullProperties?.Remove("active_agent_profile_sandbox_grouping_strategy"); }
             else if (parseNode.GetChildNode("active_agent_profile_sandbox_grouping_strategy") is { } nullNodeActiveAgentProfileSandboxGroupingStrategy && nullNodeActiveAgentProfileSandboxGroupingStrategy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActiveAgentProfileSandboxGroupingStrategy = null;
+            if (parseNode.GetChildNode("active_agent_profile_sandbox_permission_level") is null) { _explicitNullValueActiveAgentProfileSandboxPermissionLevel = default!; _explicitNullProperties?.Remove("active_agent_profile_sandbox_permission_level"); }
+            else if (parseNode.GetChildNode("active_agent_profile_sandbox_permission_level") is { } nullNodeActiveAgentProfileSandboxPermissionLevel && nullNodeActiveAgentProfileSandboxPermissionLevel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActiveAgentProfileSandboxPermissionLevel = null;
             if (parseNode.GetChildNode("active_agent_profile_sandbox_spec_id") is null) { _explicitNullValueActiveAgentProfileSandboxSpecId = default!; _explicitNullProperties?.Remove("active_agent_profile_sandbox_spec_id"); }
             else if (parseNode.GetChildNode("active_agent_profile_sandbox_spec_id") is { } nullNodeActiveAgentProfileSandboxSpecId && nullNodeActiveAgentProfileSandboxSpecId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActiveAgentProfileSandboxSpecId = null;
             if (parseNode.GetChildNode("active_agent_profile_scope") is null) { _explicitNullValueActiveAgentProfileScope = default!; _explicitNullProperties?.Remove("active_agent_profile_scope"); }
@@ -120,6 +122,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The active_agent_profile_sandbox_grouping_strategy property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Models.SandboxGroupingStrategy? ActiveAgentProfileSandboxGroupingStrategy { get => _explicitNullValueActiveAgentProfileSandboxGroupingStrategy; set { _explicitNullValueActiveAgentProfileSandboxGroupingStrategy = value; AdditionalData?.Remove("active_agent_profile_sandbox_grouping_strategy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("active_agent_profile_sandbox_grouping_strategy"); else _explicitNullProperties?.Remove("active_agent_profile_sandbox_grouping_strategy"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.SandboxGroupingStrategy? _explicitNullValueActiveAgentProfileSandboxGroupingStrategy = default!;
+        /// <summary>The active_agent_profile_sandbox_permission_level property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ActiveAgentProfileSandboxPermissionLevel { get => _explicitNullValueActiveAgentProfileSandboxPermissionLevel; set { _explicitNullValueActiveAgentProfileSandboxPermissionLevel = value; AdditionalData?.Remove("active_agent_profile_sandbox_permission_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("active_agent_profile_sandbox_permission_level"); else _explicitNullProperties?.Remove("active_agent_profile_sandbox_permission_level"); } }
+        private string? _explicitNullValueActiveAgentProfileSandboxPermissionLevel = default!;
+#nullable restore
+#else
+        public string ActiveAgentProfileSandboxPermissionLevel { get => _explicitNullValueActiveAgentProfileSandboxPermissionLevel; set { _explicitNullValueActiveAgentProfileSandboxPermissionLevel = value; AdditionalData?.Remove("active_agent_profile_sandbox_permission_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("active_agent_profile_sandbox_permission_level"); else _explicitNullProperties?.Remove("active_agent_profile_sandbox_permission_level"); } }
+        private string _explicitNullValueActiveAgentProfileSandboxPermissionLevel = default!;
+#endif
         /// <summary>The active_agent_profile_sandbox_spec_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -463,11 +475,12 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(42)
+            return new Dictionary<string, Action<IParseNode>>(43)
             {
                 { "active_agent_profile_id", n => { ActiveAgentProfileId = n.GetStringValue(); } },
                 { "active_agent_profile_revision", n => { ActiveAgentProfileRevision = n.GetIntValue(); } },
                 { "active_agent_profile_sandbox_grouping_strategy", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxGroupingStrategy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueActiveAgentProfileSandboxGroupingStrategy = default; _explicitNullProperties?.Remove("active_agent_profile_sandbox_grouping_strategy"); AdditionalData["active_agent_profile_sandbox_grouping_strategy"] = unknown; } else { ActiveAgentProfileSandboxGroupingStrategy = parsed; AdditionalData.Remove("active_agent_profile_sandbox_grouping_strategy"); } } },
+                { "active_agent_profile_sandbox_permission_level", n => { ActiveAgentProfileSandboxPermissionLevel = n.GetStringValue(); } },
                 { "active_agent_profile_sandbox_spec_id", n => { ActiveAgentProfileSandboxSpecId = n.GetStringValue(); } },
                 { "active_agent_profile_scope", n => { ActiveAgentProfileScope = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SaasUserInfoActiveAgentProfileScope>(global::Soenneker.OpenHands.OpenApiClient.Models.SaasUserInfoActiveAgentProfileScope.CreateFromDiscriminatorValue); } },
                 { "active_agent_profile_secret_refs", n => { ActiveAgentProfileSecretRefs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -519,6 +532,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteStringValue("active_agent_profile_id", ActiveAgentProfileId);
             writer.WriteIntValue("active_agent_profile_revision", ActiveAgentProfileRevision);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxGroupingStrategy>("active_agent_profile_sandbox_grouping_strategy", ActiveAgentProfileSandboxGroupingStrategy);
+            writer.WriteStringValue("active_agent_profile_sandbox_permission_level", ActiveAgentProfileSandboxPermissionLevel);
             writer.WriteStringValue("active_agent_profile_sandbox_spec_id", ActiveAgentProfileSandboxSpecId);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SaasUserInfoActiveAgentProfileScope>("active_agent_profile_scope", ActiveAgentProfileScope);
             writer.WriteCollectionOfPrimitiveValues<string>("active_agent_profile_secret_refs", ActiveAgentProfileSecretRefs);

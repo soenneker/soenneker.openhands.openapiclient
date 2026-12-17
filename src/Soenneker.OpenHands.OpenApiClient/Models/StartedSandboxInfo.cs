@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.OpenHands.OpenApiClient.Models
 {
     /// <summary>
-    /// A sandbox started for an Agent Profile.
+    /// A sandbox started, or chosen, for an Agent Profile.``agent_profile_id`` is the profile whose sandbox spec rule chose thesandbox spec. It is None when Agent Profiles are off, in which case thesandbox was started on the usual spec.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class StartedSandboxInfo : IAdditionalDataHolder, IParsable
@@ -36,12 +36,18 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("last_termination") is null) { _explicitNullValueLastTermination = default!; _explicitNullProperties?.Remove("last_termination"); }
             else if (parseNode.GetChildNode("last_termination") is { } nullNodeLastTermination && nullNodeLastTermination.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastTermination = null;
+            if (parseNode.GetChildNode("reused") is null) { _explicitNullValueReused = default!; _explicitNullProperties?.Remove("reused"); }
+            else if (parseNode.GetChildNode("reused") is { } nullNodeReused && nullNodeReused.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reused = null;
             if (parseNode.GetChildNode("sandbox_image") is null) { _explicitNullValueSandboxImage = default!; _explicitNullProperties?.Remove("sandbox_image"); }
             else if (parseNode.GetChildNode("sandbox_image") is { } nullNodeSandboxImage && nullNodeSandboxImage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxImage = null;
+            if (parseNode.GetChildNode("sandbox_permission_level") is null) { _explicitNullValueSandboxPermissionLevel = default!; _explicitNullProperties?.Remove("sandbox_permission_level"); }
+            else if (parseNode.GetChildNode("sandbox_permission_level") is { } nullNodeSandboxPermissionLevel && nullNodeSandboxPermissionLevel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxPermissionLevel = null;
             if (parseNode.GetChildNode("sandbox_spec_id") is null) { _explicitNullValueSandboxSpecId = default!; _explicitNullProperties?.Remove("sandbox_spec_id"); }
             else if (parseNode.GetChildNode("sandbox_spec_id") is { } nullNodeSandboxSpecId && nullNodeSandboxSpecId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxSpecId = null;
             if (parseNode.GetChildNode("session_api_key") is null) { _explicitNullValueSessionApiKey = default!; _explicitNullProperties?.Remove("session_api_key"); }
             else if (parseNode.GetChildNode("session_api_key") is { } nullNodeSessionApiKey && nullNodeSessionApiKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionApiKey = null;
+            if (parseNode.GetChildNode("shared") is null) { _explicitNullValueShared = default!; _explicitNullProperties?.Remove("shared"); }
+            else if (parseNode.GetChildNode("shared") is { } nullNodeShared && nullNodeShared.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Shared = null;
             if (parseNode.GetChildNode("started_by") is null) { _explicitNullValueStartedBy = default!; _explicitNullProperties?.Remove("started_by"); }
             else if (parseNode.GetChildNode("started_by") is { } nullNodeStartedBy && nullNodeStartedBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartedBy = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -52,7 +58,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The Agent Profile whose sandbox spec rule chose the sandbox spec. None when Agent Profiles are off, in which case the sandbox was started on the usual spec.</summary>
+        /// <summary>The Agent Profile the sandbox was started with. None when the start resolved no profile, or for a sandbox that predates this record.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AgentProfileId { get => _explicitNullValueAgentProfileId; set { _explicitNullValueAgentProfileId = value; AdditionalData?.Remove("agent_profile_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_profile_id"); else _explicitNullProperties?.Remove("agent_profile_id"); } }
@@ -121,6 +127,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination LastTermination { get => _explicitNullValueLastTermination; set { _explicitNullValueLastTermination = value; AdditionalData?.Remove("last_termination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_termination"); else _explicitNullProperties?.Remove("last_termination"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination _explicitNullValueLastTermination = default!;
 #endif
+        /// <summary>A sandbox that was already running was returned, rather than a new one started. Implies ``shared``.</summary>
+        public bool? Reused { get => _explicitNullValueReused; set { _explicitNullValueReused = value; AdditionalData?.Remove("reused"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reused"); else _explicitNullProperties?.Remove("reused"); } }
+        private bool? _explicitNullValueReused = default!;
         /// <summary>Image the sandbox was launched with, when its spec ID does not name the image. None otherwise.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,6 +139,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public string SandboxImage { get => _explicitNullValueSandboxImage; set { _explicitNullValueSandboxImage = value; AdditionalData?.Remove("sandbox_image"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_image"); else _explicitNullProperties?.Remove("sandbox_image"); } }
         private string _explicitNullValueSandboxImage = default!;
+#endif
+        /// <summary>The access level of the credentials the sandbox holds, fixed when it was started. None means full access.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SandboxPermissionLevel { get => _explicitNullValueSandboxPermissionLevel; set { _explicitNullValueSandboxPermissionLevel = value; AdditionalData?.Remove("sandbox_permission_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_permission_level"); else _explicitNullProperties?.Remove("sandbox_permission_level"); } }
+        private string? _explicitNullValueSandboxPermissionLevel = default!;
+#nullable restore
+#else
+        public string SandboxPermissionLevel { get => _explicitNullValueSandboxPermissionLevel; set { _explicitNullValueSandboxPermissionLevel = value; AdditionalData?.Remove("sandbox_permission_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_permission_level"); else _explicitNullProperties?.Remove("sandbox_permission_level"); } }
+        private string _explicitNullValueSandboxPermissionLevel = default!;
 #endif
         /// <summary>The sandbox_spec_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -151,6 +170,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string SessionApiKey { get => _explicitNullValueSessionApiKey; set { _explicitNullValueSessionApiKey = value; AdditionalData?.Remove("session_api_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("session_api_key"); else _explicitNullProperties?.Remove("session_api_key"); } }
         private string _explicitNullValueSessionApiKey = default!;
 #endif
+        /// <summary>Other conversations may use this sandbox, now or later: the request allowed a shared sandbox and the profile asks for one.</summary>
+        public bool? Shared { get => _explicitNullValueShared; set { _explicitNullValueShared = value; AdditionalData?.Remove("shared"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shared"); else _explicitNullProperties?.Remove("shared"); } }
+        private bool? _explicitNullValueShared = default!;
         /// <summary>What started the sandbox: the app server for a conversation, or a client through the sandbox API. None for a sandbox that predates this record.</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Models.SandboxStartedBy? StartedBy { get => _explicitNullValueStartedBy; set { _explicitNullValueStartedBy = value; AdditionalData?.Remove("started_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("started_by"); else _explicitNullProperties?.Remove("started_by"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.SandboxStartedBy? _explicitNullValueStartedBy = default!;
@@ -173,6 +195,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public StartedSandboxInfo()
         {
             AdditionalData = new Dictionary<string, object>();
+            Reused = false;
+            Shared = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -190,7 +214,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "agent_profile_id", n => { AgentProfileId = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -201,9 +225,12 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "from_warm_pool", n => { FromWarmPool = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "last_termination", n => { LastTermination = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination>(global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination.CreateFromDiscriminatorValue); } },
+                { "reused", n => { Reused = n.GetBoolValue(); } },
                 { "sandbox_image", n => { SandboxImage = n.GetStringValue(); } },
+                { "sandbox_permission_level", n => { SandboxPermissionLevel = n.GetStringValue(); } },
                 { "sandbox_spec_id", n => { SandboxSpecId = n.GetStringValue(); } },
                 { "session_api_key", n => { SessionApiKey = n.GetStringValue(); } },
+                { "shared", n => { Shared = n.GetBoolValue(); } },
                 { "started_by", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxStartedBy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStartedBy = default; _explicitNullProperties?.Remove("started_by"); AdditionalData["started_by"] = unknown; } else { StartedBy = parsed; AdditionalData.Remove("started_by"); } } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "status_detail", n => { StatusDetail = n.GetStringValue(); } },
@@ -225,9 +252,12 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("from_warm_pool", FromWarmPool);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination>("last_termination", LastTermination);
+            writer.WriteBoolValue("reused", Reused);
             writer.WriteStringValue("sandbox_image", SandboxImage);
+            writer.WriteStringValue("sandbox_permission_level", SandboxPermissionLevel);
             writer.WriteStringValue("sandbox_spec_id", SandboxSpecId);
             writer.WriteStringValue("session_api_key", SessionApiKey);
+            writer.WriteBoolValue("shared", Shared);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxStartedBy>("started_by", StartedBy);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxStatus>("status", Status);
             writer.WriteStringValue("status_detail", StatusDetail);

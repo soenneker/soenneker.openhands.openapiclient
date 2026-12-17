@@ -20,6 +20,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             base.CaptureExplicitNulls(parseNode);
             if (parseNode.GetChildNode("api_key") is null) { _explicitNullValueApiKey = default!; _explicitNullProperties?.Remove("api_key"); }
             else if (parseNode.GetChildNode("api_key") is { } nullNodeApiKey && nullNodeApiKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiKey = null;
+            if (parseNode.GetChildNode("auth_scheme") is null) { _explicitNullValueAuthScheme = default!; _explicitNullProperties?.Remove("auth_scheme"); }
+            else if (parseNode.GetChildNode("auth_scheme") is { } nullNodeAuthScheme && nullNodeAuthScheme.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuthScheme = null;
             if (parseNode.GetChildNode("host") is null) { _explicitNullValueHost = default!; _explicitNullProperties?.Remove("host"); }
             else if (parseNode.GetChildNode("host") is { } nullNodeHost && nullNodeHost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Host = null;
             if (parseNode.GetChildNode("max_connections") is null) { _explicitNullValueMaxConnections = default!; _explicitNullProperties?.Remove("max_connections"); }
@@ -42,6 +44,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string ApiKey { get => _explicitNullValueApiKey; set { _explicitNullValueApiKey = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key"); else _explicitNullProperties?.Remove("api_key"); } }
         private string _explicitNullValueApiKey = default!;
 #endif
+        /// <summary>How the credential is sent: &apos;session_api_key&apos; sends X-Session-API-Key, &apos;bearer&apos; sends Authorization: Bearer.</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Models.RemoteWorkspaceAuthScheme? AuthScheme { get => _explicitNullValueAuthScheme; set { _explicitNullValueAuthScheme = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auth_scheme"); else _explicitNullProperties?.Remove("auth_scheme"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.RemoteWorkspaceAuthScheme? _explicitNullValueAuthScheme = default!;
         /// <summary>The remote host URL for the workspace.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -97,6 +102,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
                 { "api_key", n => { ApiKey = n.GetStringValue(); } },
+                { "auth_scheme", n => { AuthScheme = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.RemoteWorkspaceAuthScheme>(); } },
                 { "host", n => { Host = n.GetStringValue(); } },
                 { "max_connections", n => { MaxConnections = n.GetIntValue(); } },
                 { "read_timeout", n => { ReadTimeout = n.GetDoubleValue(); } },
@@ -113,6 +119,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
             writer.WriteStringValue("api_key", ApiKey);
+            writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.RemoteWorkspaceAuthScheme>("auth_scheme", AuthScheme);
             writer.WriteStringValue("host", Host);
             writer.WriteIntValue("max_connections", MaxConnections);
             writer.WriteDoubleValue("read_timeout", ReadTimeout);

@@ -72,8 +72,6 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("input_cost_per_token") is { } nullNodeInputCostPerToken && nullNodeInputCostPerToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputCostPerToken = null;
             if (parseNode.GetChildNode("litellm_extra_body") is null) { _explicitNullValueLitellmExtraBody = default!; _explicitNullProperties?.Remove("litellm_extra_body"); }
             else if (parseNode.GetChildNode("litellm_extra_body") is { } nullNodeLitellmExtraBody && nullNodeLitellmExtraBody.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LitellmExtraBody = null;
-            if (parseNode.GetChildNode("log_completions") is null) { _explicitNullValueLogCompletions = default!; _explicitNullProperties?.Remove("log_completions"); }
-            else if (parseNode.GetChildNode("log_completions") is { } nullNodeLogCompletions && nullNodeLogCompletions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogCompletions = null;
             if (parseNode.GetChildNode("log_completions_folder") is null) { _explicitNullValueLogCompletionsFolder = default!; _explicitNullProperties?.Remove("log_completions_folder"); }
             else if (parseNode.GetChildNode("log_completions_folder") is { } nullNodeLogCompletionsFolder && nullNodeLogCompletionsFolder.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogCompletionsFolder = null;
             if (parseNode.GetChildNode("log_completions_to_file") is null) { _explicitNullValueLogCompletionsToFile = default!; _explicitNullProperties?.Remove("log_completions_to_file"); }
@@ -369,10 +367,6 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public global::Soenneker.OpenHands.OpenApiClient.Models.StrictLlmLitellmExtraBodyProperty LitellmExtraBody { get => _explicitNullValueLitellmExtraBody; set { _explicitNullValueLitellmExtraBody = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("litellm_extra_body"); else _explicitNullProperties?.Remove("litellm_extra_body"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.StrictLlmLitellmExtraBodyProperty _explicitNullValueLitellmExtraBody = default!;
 #endif
-        /// <summary>Deprecated alias for log_completions_to_file. Deprecated since v1.63.0 and scheduled for removal in v1.68.0.</summary>
-        [Obsolete("")]
-        public bool? LogCompletions { get => _explicitNullValueLogCompletions; set { _explicitNullValueLogCompletions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("log_completions"); else _explicitNullProperties?.Remove("log_completions"); } }
-        private bool? _explicitNullValueLogCompletions = default!;
         /// <summary>The folder to log LLM completions to. Required if log_completions_to_file is True.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -594,7 +588,6 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             CachingPrompt = true;
             DropParams = true;
             EnableEncryptedReasoning = true;
-            LogCompletions = false;
             LogCompletionsFolder = "logs/completions";
             LogCompletionsToFile = false;
             MaxMessageChars = 30000;
@@ -627,7 +620,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(57)
+            return new Dictionary<string, Action<IParseNode>>(56)
             {
                 { "api_key", n => { ApiKey = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputApiKey>(global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputApiKey.CreateFromDiscriminatorValue); } },
                 { "api_mode", n => { ApiMode = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.StrictLlmApiMode>(); } },
@@ -656,7 +649,6 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "inline_image_urls", n => { InlineImageUrls = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputInlineImageUrls>(global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputInlineImageUrls.CreateFromDiscriminatorValue); } },
                 { "input_cost_per_token", n => { InputCostPerToken = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputInputCostPerToken>(global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputInputCostPerToken.CreateFromDiscriminatorValue); } },
                 { "litellm_extra_body", n => { LitellmExtraBody = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.StrictLlmLitellmExtraBodyProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.StrictLlmLitellmExtraBodyProperty.CreateFromDiscriminatorValue); } },
-                { "log_completions", n => { LogCompletions = n.GetBoolValue(); } },
                 { "log_completions_folder", n => { LogCompletionsFolder = n.GetStringValue(); } },
                 { "log_completions_to_file", n => { LogCompletionsToFile = n.GetBoolValue(); } },
                 { "max_input_tokens", n => { MaxInputTokens = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputMaxInputTokens>(global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputMaxInputTokens.CreateFromDiscriminatorValue); } },
@@ -722,7 +714,6 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputInlineImageUrls>("inline_image_urls", InlineImageUrls);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputInputCostPerToken>("input_cost_per_token", InputCostPerToken);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.StrictLlmLitellmExtraBodyProperty>("litellm_extra_body", LitellmExtraBody);
-            writer.WriteBoolValue("log_completions", LogCompletions);
             writer.WriteStringValue("log_completions_folder", LogCompletionsFolder);
             writer.WriteBoolValue("log_completions_to_file", LogCompletionsToFile);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmInputMaxInputTokens>("max_input_tokens", MaxInputTokens);

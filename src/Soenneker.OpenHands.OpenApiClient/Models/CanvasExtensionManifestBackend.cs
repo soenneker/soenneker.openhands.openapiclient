@@ -18,6 +18,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("additional_artifacts") is null) { _explicitNullValueAdditionalArtifacts = default!; _explicitNullProperties?.Remove("additional_artifacts"); }
+            else if (parseNode.GetChildNode("additional_artifacts") is { } nullNodeAdditionalArtifacts && nullNodeAdditionalArtifacts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdditionalArtifacts = null;
             if (parseNode.GetChildNode("argv") is null) { _explicitNullValueArgv = default!; _explicitNullProperties?.Remove("argv"); }
             else if (parseNode.GetChildNode("argv") is { } nullNodeArgv && nullNodeArgv.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Argv = null;
             if (parseNode.GetChildNode("artifacts") is null) { _explicitNullValueArtifacts = default!; _explicitNullProperties?.Remove("artifacts"); }
@@ -32,6 +34,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("secret_refs") is { } nullNodeSecretRefs && nullNodeSecretRefs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecretRefs = null;
         }
 
+        /// <summary>Additional platform artifacts; unknown platforms are ignored.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendAdditionalArtifactsProperty? AdditionalArtifacts { get => _explicitNullValueAdditionalArtifacts; set { _explicitNullValueAdditionalArtifacts = value; AdditionalData?.Remove("additional_artifacts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additional_artifacts"); else _explicitNullProperties?.Remove("additional_artifacts"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendAdditionalArtifactsProperty? _explicitNullValueAdditionalArtifacts = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendAdditionalArtifactsProperty AdditionalArtifacts { get => _explicitNullValueAdditionalArtifacts; set { _explicitNullValueAdditionalArtifacts = value; AdditionalData?.Remove("additional_artifacts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additional_artifacts"); else _explicitNullProperties?.Remove("additional_artifacts"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendAdditionalArtifactsProperty _explicitNullValueAdditionalArtifacts = default!;
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The argv property</summary>
@@ -113,8 +125,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "additional_artifacts", n => { AdditionalArtifacts = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendAdditionalArtifactsProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendAdditionalArtifactsProperty.CreateFromDiscriminatorValue); } },
                 { "argv", n => { Argv = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "artifacts", n => { Artifacts = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendArtifactsProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendArtifactsProperty.CreateFromDiscriminatorValue); } },
                 { "health", n => { Health = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendHealth>(global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendHealth.CreateFromDiscriminatorValue); } },
@@ -130,6 +143,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendAdditionalArtifactsProperty>("additional_artifacts", AdditionalArtifacts);
             writer.WriteCollectionOfPrimitiveValues<string>("argv", Argv);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendArtifactsProperty>("artifacts", Artifacts);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CanvasExtensionBackendHealth>("health", Health);

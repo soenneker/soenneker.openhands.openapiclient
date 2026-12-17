@@ -15,7 +15,7 @@ using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Members;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.MetaProfiles;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Profiles;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ProviderConnections;
-using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs;
+using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxAccess;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ServiceAccounts;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Settings;
@@ -95,10 +95,10 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.ProviderConnections.ProviderConnectionsRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The sandboxSpecs property</summary>
-        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.SandboxSpecsRequestBuilder SandboxSpecs
+        /// <summary>The sandboxAccess property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxAccess.SandboxAccessRequestBuilder SandboxAccess
         {
-            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.SandboxSpecsRequestBuilder(PathParameters, RequestAdapter);
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxAccess.SandboxAccessRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The secrets property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.Secrets.SecretsRequestBuilder Secrets
@@ -142,7 +142,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item
         {
         }
         /// <summary>
-        /// Delete an organization.This endpoint permanently deletes an organization and all associated data includingorganization members, conversations, billing data, and external LiteLLM team resources.Access requires the DELETE_ORGANIZATION permission, which is granted only to owners.Args:    org_id: Organization ID to delete (UUID)    user_id: Authenticated user ID (injected by require_permission dependency)Returns:    dict: Confirmation message with deleted organization detailsRaises:    HTTPException: 401 if user is not authenticated    HTTPException: 403 if user lacks DELETE_ORGANIZATION permission    HTTPException: 404 if organization not found    HTTPException: 500 if deletion fails
+        /// Delete an organization.This endpoint permanently deletes an organization and all associated data includingorganization members, conversations, billing data, and external LiteLLM team resources.Access requires the DELETE_ORGANIZATION permission, which is granted only to owners.Args:    request: The incoming request (recorded in the audit log)    org_id: Organization ID to delete (UUID)    user_id: Authenticated user ID (injected by require_permission dependency)Returns:    dict: Confirmation message with deleted organization detailsRaises:    HTTPException: 401 if user is not authenticated    HTTPException: 403 if user lacks DELETE_ORGANIZATION permission    HTTPException: 404 if organization not found    HTTPException: 500 if deletion fails
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.ResponseDeleteOrgApiOrganizationsOrgIdDeleteSchema"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -193,7 +193,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.OrgResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.OrgResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an existing organization.This endpoint updates organization settings. Access requires the EDIT_ORG_SETTINGSpermission, which is granted to admin and owner roles.Args:    org_id: Organization ID to update (UUID)    update_data: Organization update data    user_id: Authenticated user ID (injected by require_permission dependency)Returns:    OrgResponse: The updated organization detailsRaises:    HTTPException: 401 if user is not authenticated    HTTPException: 403 if user lacks EDIT_ORG_SETTINGS permission    HTTPException: 404 if organization not found    HTTPException: 409 if organization name already exists    HTTPException: 422 if validation errors occur (handled by FastAPI)    HTTPException: 500 if update fails
+        /// Update an existing organization.This endpoint updates organization settings. Access requires the EDIT_ORG_SETTINGSpermission, which is granted to admin and owner roles.Args:    request: The incoming request (recorded in the audit log)    org_id: Organization ID to update (UUID)    update_data: Organization update data    user_id: Authenticated user ID (injected by require_permission dependency)Returns:    OrgResponse: The updated organization detailsRaises:    HTTPException: 401 if user is not authenticated    HTTPException: 403 if user lacks EDIT_ORG_SETTINGS permission    HTTPException: 404 if organization not found    HTTPException: 409 if organization name already exists    HTTPException: 422 if validation errors occur (handled by FastAPI)    HTTPException: 500 if update fails
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.OrgResponse"/></returns>
         /// <param name="body">Request model for updating an organization.``agent_settings_diff`` and ``conversation_settings_diff`` are sparse diffsthat are deep-merged into the org row and then validated as full settingsbefore persistence.</param>
@@ -220,7 +220,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.OrgResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.OrgResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete an organization.This endpoint permanently deletes an organization and all associated data includingorganization members, conversations, billing data, and external LiteLLM team resources.Access requires the DELETE_ORGANIZATION permission, which is granted only to owners.Args:    org_id: Organization ID to delete (UUID)    user_id: Authenticated user ID (injected by require_permission dependency)Returns:    dict: Confirmation message with deleted organization detailsRaises:    HTTPException: 401 if user is not authenticated    HTTPException: 403 if user lacks DELETE_ORGANIZATION permission    HTTPException: 404 if organization not found    HTTPException: 500 if deletion fails
+        /// Delete an organization.This endpoint permanently deletes an organization and all associated data includingorganization members, conversations, billing data, and external LiteLLM team resources.Access requires the DELETE_ORGANIZATION permission, which is granted only to owners.Args:    request: The incoming request (recorded in the audit log)    org_id: Organization ID to delete (UUID)    user_id: Authenticated user ID (injected by require_permission dependency)Returns:    dict: Confirmation message with deleted organization detailsRaises:    HTTPException: 401 if user is not authenticated    HTTPException: 403 if user lacks DELETE_ORGANIZATION permission    HTTPException: 404 if organization not found    HTTPException: 500 if deletion fails
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -259,7 +259,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an existing organization.This endpoint updates organization settings. Access requires the EDIT_ORG_SETTINGSpermission, which is granted to admin and owner roles.Args:    org_id: Organization ID to update (UUID)    update_data: Organization update data    user_id: Authenticated user ID (injected by require_permission dependency)Returns:    OrgResponse: The updated organization detailsRaises:    HTTPException: 401 if user is not authenticated    HTTPException: 403 if user lacks EDIT_ORG_SETTINGS permission    HTTPException: 404 if organization not found    HTTPException: 409 if organization name already exists    HTTPException: 422 if validation errors occur (handled by FastAPI)    HTTPException: 500 if update fails
+        /// Update an existing organization.This endpoint updates organization settings. Access requires the EDIT_ORG_SETTINGSpermission, which is granted to admin and owner roles.Args:    request: The incoming request (recorded in the audit log)    org_id: Organization ID to update (UUID)    update_data: Organization update data    user_id: Authenticated user ID (injected by require_permission dependency)Returns:    OrgResponse: The updated organization detailsRaises:    HTTPException: 401 if user is not authenticated    HTTPException: 403 if user lacks EDIT_ORG_SETTINGS permission    HTTPException: 404 if organization not found    HTTPException: 409 if organization name already exists    HTTPException: 422 if validation errors occur (handled by FastAPI)    HTTPException: 500 if update fails
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request model for updating an organization.``agent_settings_diff`` and ``conversation_settings_diff`` are sparse diffsthat are deep-merged into the org row and then validated as full settingsbefore persistence.</param>

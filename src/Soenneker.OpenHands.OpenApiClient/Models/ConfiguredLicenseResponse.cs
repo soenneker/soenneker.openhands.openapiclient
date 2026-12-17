@@ -18,16 +18,40 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("features") is null) { _explicitNullValueFeatures = default!; _explicitNullProperties?.Remove("features"); }
+            else if (parseNode.GetChildNode("features") is { } nullNodeFeatures && nullNodeFeatures.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Features = null;
             if (parseNode.GetChildNode("key_hint") is null) { _explicitNullValueKeyHint = default!; _explicitNullProperties?.Remove("key_hint"); }
             else if (parseNode.GetChildNode("key_hint") is { } nullNodeKeyHint && nullNodeKeyHint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyHint = null;
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
+            if (parseNode.GetChildNode("last_checked_at") is null) { _explicitNullValueLastCheckedAt = default!; _explicitNullProperties?.Remove("last_checked_at"); }
+            else if (parseNode.GetChildNode("last_checked_at") is { } nullNodeLastCheckedAt && nullNodeLastCheckedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastCheckedAt = null;
+            if (parseNode.GetChildNode("last_check_recorded") is null) { _explicitNullValueLastCheckRecorded = default!; _explicitNullProperties?.Remove("last_check_recorded"); }
+            else if (parseNode.GetChildNode("last_check_recorded") is { } nullNodeLastCheckRecorded && nullNodeLastCheckRecorded.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastCheckRecorded = null;
+            if (parseNode.GetChildNode("last_check_succeeded") is null) { _explicitNullValueLastCheckSucceeded = default!; _explicitNullProperties?.Remove("last_check_succeeded"); }
+            else if (parseNode.GetChildNode("last_check_succeeded") is { } nullNodeLastCheckSucceeded && nullNodeLastCheckSucceeded.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastCheckSucceeded = null;
+            if (parseNode.GetChildNode("license_ends_at") is null) { _explicitNullValueLicenseEndsAt = default!; _explicitNullProperties?.Remove("license_ends_at"); }
+            else if (parseNode.GetChildNode("license_ends_at") is { } nullNodeLicenseEndsAt && nullNodeLicenseEndsAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LicenseEndsAt = null;
+            if (parseNode.GetChildNode("limits") is null) { _explicitNullValueLimits = default!; _explicitNullProperties?.Remove("limits"); }
+            else if (parseNode.GetChildNode("limits") is { } nullNodeLimits && nullNodeLimits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Limits = null;
             if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
             else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
+            if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
+            else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The features property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseFeatures? Features { get => _explicitNullValueFeatures; set { _explicitNullValueFeatures = value; AdditionalData?.Remove("features"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("features"); else _explicitNullProperties?.Remove("features"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseFeatures? _explicitNullValueFeatures = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseFeatures Features { get => _explicitNullValueFeatures; set { _explicitNullValueFeatures = value; AdditionalData?.Remove("features"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("features"); else _explicitNullProperties?.Remove("features"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseFeatures _explicitNullValueFeatures = default!;
+#endif
         /// <summary>The key_hint property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -48,6 +72,28 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseKind Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseKind _explicitNullValueKind = default!;
 #endif
+        /// <summary>The last_checked_at property</summary>
+        public DateTimeOffset? LastCheckedAt { get => _explicitNullValueLastCheckedAt; set { _explicitNullValueLastCheckedAt = value; AdditionalData?.Remove("last_checked_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_checked_at"); else _explicitNullProperties?.Remove("last_checked_at"); } }
+        private DateTimeOffset? _explicitNullValueLastCheckedAt = default!;
+        /// <summary>The last_check_recorded property</summary>
+        public bool? LastCheckRecorded { get => _explicitNullValueLastCheckRecorded; set { _explicitNullValueLastCheckRecorded = value; AdditionalData?.Remove("last_check_recorded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_check_recorded"); else _explicitNullProperties?.Remove("last_check_recorded"); } }
+        private bool? _explicitNullValueLastCheckRecorded = default!;
+        /// <summary>The last_check_succeeded property</summary>
+        public bool? LastCheckSucceeded { get => _explicitNullValueLastCheckSucceeded; set { _explicitNullValueLastCheckSucceeded = value; AdditionalData?.Remove("last_check_succeeded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_check_succeeded"); else _explicitNullProperties?.Remove("last_check_succeeded"); } }
+        private bool? _explicitNullValueLastCheckSucceeded = default!;
+        /// <summary>The license_ends_at property</summary>
+        public DateTimeOffset? LicenseEndsAt { get => _explicitNullValueLicenseEndsAt; set { _explicitNullValueLicenseEndsAt = value; AdditionalData?.Remove("license_ends_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("license_ends_at"); else _explicitNullProperties?.Remove("license_ends_at"); } }
+        private DateTimeOffset? _explicitNullValueLicenseEndsAt = default!;
+        /// <summary>The limits property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseLimits? Limits { get => _explicitNullValueLimits; set { _explicitNullValueLimits = value; AdditionalData?.Remove("limits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limits"); else _explicitNullProperties?.Remove("limits"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseLimits? _explicitNullValueLimits = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseLimits Limits { get => _explicitNullValueLimits; set { _explicitNullValueLimits = value; AdditionalData?.Remove("limits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limits"); else _explicitNullProperties?.Remove("limits"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseLimits _explicitNullValueLimits = default!;
+#endif
         /// <summary>The source property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,6 +103,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseSource Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseSource _explicitNullValueSource = default!;
+#endif
+        /// <summary>The type property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private string? _explicitNullValueType = default!;
+#nullable restore
+#else
+        public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private string _explicitNullValueType = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponse"/> and sets the default values.
@@ -81,11 +137,18 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
+                { "features", n => { Features = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseFeatures>(global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseFeatures.CreateFromDiscriminatorValue); } },
                 { "key_hint", n => { KeyHint = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseKind>(global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseKind.CreateFromDiscriminatorValue); } },
+                { "last_check_recorded", n => { LastCheckRecorded = n.GetBoolValue(); } },
+                { "last_check_succeeded", n => { LastCheckSucceeded = n.GetBoolValue(); } },
+                { "last_checked_at", n => { LastCheckedAt = n.GetDateTimeOffsetValue(); } },
+                { "license_ends_at", n => { LicenseEndsAt = n.GetDateTimeOffsetValue(); } },
+                { "limits", n => { Limits = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseLimits>(global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseLimits.CreateFromDiscriminatorValue); } },
                 { "source", n => { Source = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseSource>(global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseSource.CreateFromDiscriminatorValue); } },
+                { "type", n => { Type = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -95,9 +158,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseFeatures>("features", Features);
             writer.WriteStringValue("key_hint", KeyHint);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseKind>("kind", Kind);
+            writer.WriteDateTimeOffsetValue("last_checked_at", LastCheckedAt);
+            writer.WriteBoolValue("last_check_recorded", LastCheckRecorded);
+            writer.WriteBoolValue("last_check_succeeded", LastCheckSucceeded);
+            writer.WriteDateTimeOffsetValue("license_ends_at", LicenseEndsAt);
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseLimits>("limits", Limits);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConfiguredLicenseResponseSource>("source", Source);
+            writer.WriteStringValue("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

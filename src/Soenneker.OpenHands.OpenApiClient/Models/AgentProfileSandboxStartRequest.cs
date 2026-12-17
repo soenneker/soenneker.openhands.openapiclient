@@ -19,6 +19,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("agent_profile_id") is null) { _explicitNullValueAgentProfileId = default!; _explicitNullProperties?.Remove("agent_profile_id"); }
             else if (parseNode.GetChildNode("agent_profile_id") is { } nullNodeAgentProfileId && nullNodeAgentProfileId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentProfileId = null;
+            if (parseNode.GetChildNode("allow_shared_sandbox") is null) { _explicitNullValueAllowSharedSandbox = default!; _explicitNullProperties?.Remove("allow_shared_sandbox"); }
+            else if (parseNode.GetChildNode("allow_shared_sandbox") is { } nullNodeAllowSharedSandbox && nullNodeAllowSharedSandbox.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowSharedSandbox = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -33,12 +35,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string AgentProfileId { get => _explicitNullValueAgentProfileId; set { _explicitNullValueAgentProfileId = value; AdditionalData?.Remove("agent_profile_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_profile_id"); else _explicitNullProperties?.Remove("agent_profile_id"); } }
         private string _explicitNullValueAgentProfileId = default!;
 #endif
+        /// <summary>Follow the profile&apos;s sandbox option as a conversation launch does. When the profile says &quot;New workspace in an existing sandbox&quot;, the answer may be a sandbox that is already running and that other conversations use. The caller must then never pause it, and may delete it only if this call started it and it never became ready. False always starts a sandbox of its own.</summary>
+        public bool? AllowSharedSandbox { get => _explicitNullValueAllowSharedSandbox; set { _explicitNullValueAllowSharedSandbox = value; AdditionalData?.Remove("allow_shared_sandbox"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_shared_sandbox"); else _explicitNullProperties?.Remove("allow_shared_sandbox"); } }
+        private bool? _explicitNullValueAllowSharedSandbox = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.AgentProfileSandboxStartRequest"/> and sets the default values.
         /// </summary>
         public AgentProfileSandboxStartRequest()
         {
             AdditionalData = new Dictionary<string, object>();
+            AllowSharedSandbox = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -59,6 +65,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "agent_profile_id", n => { AgentProfileId = n.GetStringValue(); } },
+                { "allow_shared_sandbox", n => { AllowSharedSandbox = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -69,6 +76,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("agent_profile_id", AgentProfileId);
+            writer.WriteBoolValue("allow_shared_sandbox", AllowSharedSandbox);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

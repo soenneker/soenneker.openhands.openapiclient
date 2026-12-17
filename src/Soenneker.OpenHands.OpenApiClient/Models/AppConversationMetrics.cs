@@ -22,6 +22,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("accumulated_cost") is { } nullNodeAccumulatedCost && nullNodeAccumulatedCost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccumulatedCost = null;
             if (parseNode.GetChildNode("accumulated_token_usage") is null) { _explicitNullValueAccumulatedTokenUsage = default!; _explicitNullProperties?.Remove("accumulated_token_usage"); }
             else if (parseNode.GetChildNode("accumulated_token_usage") is { } nullNodeAccumulatedTokenUsage && nullNodeAccumulatedTokenUsage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccumulatedTokenUsage = null;
+            if (parseNode.GetChildNode("cost_by_currency") is null) { _explicitNullValueCostByCurrency = default!; _explicitNullProperties?.Remove("cost_by_currency"); }
+            else if (parseNode.GetChildNode("cost_by_currency") is { } nullNodeCostByCurrency && nullNodeCostByCurrency.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CostByCurrency = null;
             if (parseNode.GetChildNode("max_budget_per_task") is null) { _explicitNullValueMaxBudgetPerTask = default!; _explicitNullProperties?.Remove("max_budget_per_task"); }
             else if (parseNode.GetChildNode("max_budget_per_task") is { } nullNodeMaxBudgetPerTask && nullNodeMaxBudgetPerTask.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxBudgetPerTask = null;
             if (parseNode.GetChildNode("model_name") is null) { _explicitNullValueModelName = default!; _explicitNullProperties?.Remove("model_name"); }
@@ -43,6 +45,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>`accumulated_cost` split by ISO 4217 currency code. Costs priced by the SDK are US dollars; an ACP agent reports its own currency. With more than one entry, `accumulated_cost` adds up amounts in different currencies and has no unit: read this instead.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.MetricsSnapshotCostByCurrencyProperty? CostByCurrency { get => _explicitNullValueCostByCurrency; set { _explicitNullValueCostByCurrency = value; AdditionalData?.Remove("cost_by_currency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_by_currency"); else _explicitNullProperties?.Remove("cost_by_currency"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.MetricsSnapshotCostByCurrencyProperty? _explicitNullValueCostByCurrency = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.MetricsSnapshotCostByCurrencyProperty CostByCurrency { get => _explicitNullValueCostByCurrency; set { _explicitNullValueCostByCurrency = value; AdditionalData?.Remove("cost_by_currency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cost_by_currency"); else _explicitNullProperties?.Remove("cost_by_currency"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.MetricsSnapshotCostByCurrencyProperty _explicitNullValueCostByCurrency = default!;
+#endif
         /// <summary>Maximum budget per task</summary>
         public double? MaxBudgetPerTask { get => _explicitNullValueMaxBudgetPerTask; set { _explicitNullValueMaxBudgetPerTask = value; AdditionalData?.Remove("max_budget_per_task"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_budget_per_task"); else _explicitNullProperties?.Remove("max_budget_per_task"); } }
         private double? _explicitNullValueMaxBudgetPerTask = default!;
@@ -83,10 +95,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "accumulated_cost", n => { AccumulatedCost = n.GetDoubleValue(); } },
                 { "accumulated_token_usage", n => { AccumulatedTokenUsage = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.MetricsAccumulatedTokenUsage>(global::Soenneker.OpenHands.OpenApiClient.Models.MetricsAccumulatedTokenUsage.CreateFromDiscriminatorValue); } },
+                { "cost_by_currency", n => { CostByCurrency = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.MetricsSnapshotCostByCurrencyProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.MetricsSnapshotCostByCurrencyProperty.CreateFromDiscriminatorValue); } },
                 { "max_budget_per_task", n => { MaxBudgetPerTask = n.GetDoubleValue(); } },
                 { "model_name", n => { ModelName = n.GetStringValue(); } },
             };
@@ -100,6 +113,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("accumulated_cost", AccumulatedCost);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.MetricsAccumulatedTokenUsage>("accumulated_token_usage", AccumulatedTokenUsage);
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.MetricsSnapshotCostByCurrencyProperty>("cost_by_currency", CostByCurrency);
             writer.WriteDoubleValue("max_budget_per_task", MaxBudgetPerTask);
             writer.WriteStringValue("model_name", ModelName);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

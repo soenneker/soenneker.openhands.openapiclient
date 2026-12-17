@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenHands.OpenApiClient.Api.License.Refresh;
 using Soenneker.OpenHands.OpenApiClient.Api.License.Status;
 using Soenneker.OpenHands.OpenApiClient.Api.License.Usage;
 using Soenneker.OpenHands.OpenApiClient.Models;
@@ -19,6 +20,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.License
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LicenseRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The refresh property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.License.Refresh.RefreshRequestBuilder Refresh
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.License.Refresh.RefreshRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The status property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.License.Status.StatusRequestBuilder Status
         {

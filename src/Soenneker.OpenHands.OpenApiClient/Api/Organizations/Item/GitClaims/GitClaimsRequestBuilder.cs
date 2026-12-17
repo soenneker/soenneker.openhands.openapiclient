@@ -73,7 +73,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.GitClaims
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Claim a Git organization for an OpenHands organization.Only admin and owner roles can claim Git organizations.A Git organization can only be claimed by one OpenHands organization at a time.Args:    org_id: OpenHands organization UUID    request: Claim request with provider and git_organization    user_id: Authenticated user ID (injected by permission check)Returns:    GitOrgClaimResponse with the created claim detailsRaises:    HTTPException 409: If the Git organization is already claimed    HTTPException 403: If user lacks permission
+        /// Claim a Git organization for an OpenHands organization.Only admin and owner roles can claim Git organizations.A Git organization can only be claimed by one OpenHands organization at a time.Args:    http_request: The incoming request (recorded in the audit log)    org_id: OpenHands organization UUID    request: Claim request with provider and git_organization    user_id: Authenticated user ID (injected by permission check)Returns:    GitOrgClaimResponse with the created claim detailsRaises:    HTTPException 409: If the Git organization is already claimed    HTTPException 403: If user lacks permission
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.GitOrgClaimResponse"/></returns>
         /// <param name="body">Request model for claiming a Git organization.</param>
@@ -119,7 +119,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.GitClaims
             return requestInfo;
         }
         /// <summary>
-        /// Claim a Git organization for an OpenHands organization.Only admin and owner roles can claim Git organizations.A Git organization can only be claimed by one OpenHands organization at a time.Args:    org_id: OpenHands organization UUID    request: Claim request with provider and git_organization    user_id: Authenticated user ID (injected by permission check)Returns:    GitOrgClaimResponse with the created claim detailsRaises:    HTTPException 409: If the Git organization is already claimed    HTTPException 403: If user lacks permission
+        /// Claim a Git organization for an OpenHands organization.Only admin and owner roles can claim Git organizations.A Git organization can only be claimed by one OpenHands organization at a time.Args:    http_request: The incoming request (recorded in the audit log)    org_id: OpenHands organization UUID    request: Claim request with provider and git_organization    user_id: Authenticated user ID (injected by permission check)Returns:    GitOrgClaimResponse with the created claim detailsRaises:    HTTPException 409: If the Git organization is already claimed    HTTPException 403: If user lacks permission
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request model for claiming a Git organization.</param>

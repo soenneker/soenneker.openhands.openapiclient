@@ -18,6 +18,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("agent_profile_id") is null) { _explicitNullValueAgentProfileId = default!; _explicitNullProperties?.Remove("agent_profile_id"); }
+            else if (parseNode.GetChildNode("agent_profile_id") is { } nullNodeAgentProfileId && nullNodeAgentProfileId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentProfileId = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("created_by_user_id") is null) { _explicitNullValueCreatedByUserId = default!; _explicitNullProperties?.Remove("created_by_user_id"); }
@@ -36,6 +38,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("last_termination") is { } nullNodeLastTermination && nullNodeLastTermination.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastTermination = null;
             if (parseNode.GetChildNode("sandbox_image") is null) { _explicitNullValueSandboxImage = default!; _explicitNullProperties?.Remove("sandbox_image"); }
             else if (parseNode.GetChildNode("sandbox_image") is { } nullNodeSandboxImage && nullNodeSandboxImage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxImage = null;
+            if (parseNode.GetChildNode("sandbox_permission_level") is null) { _explicitNullValueSandboxPermissionLevel = default!; _explicitNullProperties?.Remove("sandbox_permission_level"); }
+            else if (parseNode.GetChildNode("sandbox_permission_level") is { } nullNodeSandboxPermissionLevel && nullNodeSandboxPermissionLevel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxPermissionLevel = null;
             if (parseNode.GetChildNode("sandbox_spec_id") is null) { _explicitNullValueSandboxSpecId = default!; _explicitNullProperties?.Remove("sandbox_spec_id"); }
             else if (parseNode.GetChildNode("sandbox_spec_id") is { } nullNodeSandboxSpecId && nullNodeSandboxSpecId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SandboxSpecId = null;
             if (parseNode.GetChildNode("session_api_key") is null) { _explicitNullValueSessionApiKey = default!; _explicitNullProperties?.Remove("session_api_key"); }
@@ -50,6 +54,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The Agent Profile the sandbox was started with. None when the start resolved no profile, or for a sandbox that predates this record.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AgentProfileId { get => _explicitNullValueAgentProfileId; set { _explicitNullValueAgentProfileId = value; AdditionalData?.Remove("agent_profile_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_profile_id"); else _explicitNullProperties?.Remove("agent_profile_id"); } }
+        private string? _explicitNullValueAgentProfileId = default!;
+#nullable restore
+#else
+        public string AgentProfileId { get => _explicitNullValueAgentProfileId; set { _explicitNullValueAgentProfileId = value; AdditionalData?.Remove("agent_profile_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_profile_id"); else _explicitNullProperties?.Remove("agent_profile_id"); } }
+        private string _explicitNullValueAgentProfileId = default!;
+#endif
         /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
@@ -119,6 +133,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string SandboxImage { get => _explicitNullValueSandboxImage; set { _explicitNullValueSandboxImage = value; AdditionalData?.Remove("sandbox_image"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_image"); else _explicitNullProperties?.Remove("sandbox_image"); } }
         private string _explicitNullValueSandboxImage = default!;
 #endif
+        /// <summary>The access level of the credentials the sandbox holds, fixed when it was started. None means full access.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SandboxPermissionLevel { get => _explicitNullValueSandboxPermissionLevel; set { _explicitNullValueSandboxPermissionLevel = value; AdditionalData?.Remove("sandbox_permission_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_permission_level"); else _explicitNullProperties?.Remove("sandbox_permission_level"); } }
+        private string? _explicitNullValueSandboxPermissionLevel = default!;
+#nullable restore
+#else
+        public string SandboxPermissionLevel { get => _explicitNullValueSandboxPermissionLevel; set { _explicitNullValueSandboxPermissionLevel = value; AdditionalData?.Remove("sandbox_permission_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandbox_permission_level"); else _explicitNullProperties?.Remove("sandbox_permission_level"); } }
+        private string _explicitNullValueSandboxPermissionLevel = default!;
+#endif
         /// <summary>The sandbox_spec_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -178,8 +202,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
+                { "agent_profile_id", n => { AgentProfileId = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_by_user_id", n => { CreatedByUserId = n.GetStringValue(); } },
                 { "credential_org_id", n => { CredentialOrgId = n.GetGuidValue(); } },
@@ -189,6 +214,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "last_termination", n => { LastTermination = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination>(global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination.CreateFromDiscriminatorValue); } },
                 { "sandbox_image", n => { SandboxImage = n.GetStringValue(); } },
+                { "sandbox_permission_level", n => { SandboxPermissionLevel = n.GetStringValue(); } },
                 { "sandbox_spec_id", n => { SandboxSpecId = n.GetStringValue(); } },
                 { "session_api_key", n => { SessionApiKey = n.GetStringValue(); } },
                 { "started_by", n => { var parsed = n.GetEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxStartedBy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStartedBy = default; _explicitNullProperties?.Remove("started_by"); AdditionalData["started_by"] = unknown; } else { StartedBy = parsed; AdditionalData.Remove("started_by"); } } },
@@ -203,6 +229,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("agent_profile_id", AgentProfileId);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("created_by_user_id", CreatedByUserId);
             writer.WriteGuidValue("credential_org_id", CredentialOrgId);
@@ -212,6 +239,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxInfoLastTermination>("last_termination", LastTermination);
             writer.WriteStringValue("sandbox_image", SandboxImage);
+            writer.WriteStringValue("sandbox_permission_level", SandboxPermissionLevel);
             writer.WriteStringValue("sandbox_spec_id", SandboxSpecId);
             writer.WriteStringValue("session_api_key", SessionApiKey);
             writer.WriteEnumValue<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxStartedBy>("started_by", StartedBy);

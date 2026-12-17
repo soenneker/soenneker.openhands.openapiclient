@@ -34,7 +34,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes.Item.Resume
         {
         }
         /// <summary>
-        /// Resume a paused sandbox.Idempotent: a sandbox that is already STARTING or RUNNING returns 200without calling the runtime resume endpoint and without returning orrotating its session key.
+        /// Resume a paused sandbox.Idempotent: a sandbox that is already STARTING or RUNNING returns 200without calling the runtime resume endpoint and without returning orrotating its session key, and without waiting for anything.A request that replaced a Remote Runtime API pod answers once the newpod&apos;s credentials and LLM profiles are restored, or after ``_RESUME_RESTORE_WAIT_SECONDS``,whichever is first; the restoration goes on either way.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.Success"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.Sandboxes.Item.Resume
             return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.Success>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.Success.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Resume a paused sandbox.Idempotent: a sandbox that is already STARTING or RUNNING returns 200without calling the runtime resume endpoint and without returning orrotating its session key.
+        /// Resume a paused sandbox.Idempotent: a sandbox that is already STARTING or RUNNING returns 200without calling the runtime resume endpoint and without returning orrotating its session key, and without waiting for anything.A request that replaced a Remote Runtime API pod answers once the newpod&apos;s credentials and LLM profiles are restored, or after ``_RESUME_RESTORE_WAIT_SECONDS``,whichever is first; the restoration goes on either way.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item;
+using Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.LaunchOptions;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -18,6 +19,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AgentProfilesRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The launchOptions property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.LaunchOptions.LaunchOptionsRequestBuilder LaunchOptions
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.LaunchOptions.LaunchOptionsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.OpenHands.OpenApiClient.api.agentProfiles.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.AgentProfiles.Item.WithNameItemRequestBuilder"/></returns>

@@ -3,63 +3,50 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
-using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.Item;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
-namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs
+namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxAccess
 {
     /// <summary>
-    /// Builds and executes requests for operations under \api\organizations\{orgId}\sandbox-specs
+    /// Builds and executes requests for operations under \api\organizations\{orgId}\sandbox-access
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class SandboxSpecsRequestBuilder : BaseRequestBuilder
+    public partial class SandboxAccessRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>Gets an item from the Soenneker.OpenHands.OpenApiClient.api.organizations.item.sandboxSpecs.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
-        /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.Item.WithNameItemRequestBuilder"/></returns>
-        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.Item.WithNameItemRequestBuilder this[string position]
-        {
-            get
-            {
-                var urlTplParams = new Dictionary<string, object>(PathParameters);
-                urlTplParams.Add("name", position);
-                return new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.Item.WithNameItemRequestBuilder(urlTplParams, RequestAdapter);
-            }
-        }
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.SandboxSpecsRequestBuilder"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxAccess.SandboxAccessRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SandboxSpecsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/organizations/{orgId}/sandbox-specs", pathParameters)
+        public SandboxAccessRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/organizations/{orgId}/sandbox-access", pathParameters)
         {
         }
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.SandboxSpecsRequestBuilder"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxAccess.SandboxAccessRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SandboxSpecsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/organizations/{orgId}/sandbox-specs", rawUrl)
+        public SandboxAccessRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/organizations/{orgId}/sandbox-access", rawUrl)
         {
         }
         /// <summary>
-        /// List Org Sandbox Specs
+        /// Get Org Sandbox Access
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.OrgSandboxSpecListResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenHands.OpenApiClient.Models.HttpValidationError">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.OrgSandboxSpecListResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.OrgSandboxSpecListResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -69,37 +56,37 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.OrgSandboxSpecListResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.OrgSandboxSpecListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create Org Sandbox Spec
+        /// Save the allowed specs and the default together, or neither.422 for a spec the deployment does not offer or the org is not granted(a private spec of another org included), an empty allowlist, or adefault outside the allowlist.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.WarmRuntimeResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.OpenHands.OpenApiClient.Models.HttpValidationError">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.WarmRuntimeResponse?> PostAsync(global::Soenneker.OpenHands.OpenApiClient.Models.CreateOrgSandboxSpecRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse?> PutAsync(global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessUpdate body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.WarmRuntimeResponse> PostAsync(global::Soenneker.OpenHands.OpenApiClient.Models.CreateOrgSandboxSpecRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse> PutAsync(global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessUpdate body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
-            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "422", global::Soenneker.OpenHands.OpenApiClient.Models.HttpValidationError.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.WarmRuntimeResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.WarmRuntimeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse>(requestInfo, global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List Org Sandbox Specs
+        /// Get Org Sandbox Access
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -118,22 +105,22 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs
             return requestInfo;
         }
         /// <summary>
-        /// Create Org Sandbox Spec
+        /// Save the allowed specs and the default together, or neither.422 for a spec the deployment does not offer or the org is not granted(a private spec of another org included), an empty allowlist, or adefault outside the allowlist.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.OpenHands.OpenApiClient.Models.CreateOrgSandboxSpecRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessUpdate body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.OpenHands.OpenApiClient.Models.CreateOrgSandboxSpecRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.OpenHands.OpenApiClient.Models.SandboxAccessUpdate body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
-            var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
+            var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
@@ -142,11 +129,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs
         /// <summary>
         /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.SandboxSpecsRequestBuilder"/></returns>
+        /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxAccess.SandboxAccessRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
-        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.SandboxSpecsRequestBuilder WithUrl(string rawUrl)
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxAccess.SandboxAccessRequestBuilder WithUrl(string rawUrl)
         {
-            return new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxSpecs.SandboxSpecsRequestBuilder(rawUrl, RequestAdapter);
+            return new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.SandboxAccess.SandboxAccessRequestBuilder(rawUrl, RequestAdapter);
         }
     }
 }

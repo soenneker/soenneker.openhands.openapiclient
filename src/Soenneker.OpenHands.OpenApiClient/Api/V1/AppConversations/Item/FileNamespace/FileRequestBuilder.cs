@@ -34,7 +34,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.FileNam
         {
         }
         /// <summary>
-        /// Read a file from a specific conversation&apos;s sandbox workspace.Returns the content of the file at the specified path if it exists, otherwise returns an empty string.Args:    conversation_id: The UUID of the conversation    file_path: Path to the file to read within the sandbox workspace    repository: Folder name of the repository the path is relative to;        the primary repository by defaultReturns:    The content of the file or an empty string if the file doesn&apos;t exist
+        /// Read a file from a specific conversation&apos;s sandbox workspace.Returns the content of the file at the specified path if it exists,otherwise returns an empty string. A path outside the conversationworkspace is a 404 rather than an empty string.Args:    conversation_id: The UUID of the conversation    file_path: Path to the file to read within the sandbox workspace; an        empty value defaults to the resolved plan artifact (see        ``get_conversation_plan``)    repository: Folder name of the repository the path is relative to;        the primary repository by default. Ignored when ``file_path`` is        empty, since the planner is only ever given the default root&apos;s        plan path.Returns:    The content of the file, or an empty string if the file doesn&apos;t exist.
         /// </summary>
         /// <returns>A <see cref="string"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.FileNam
             return await RequestAdapter.SendPrimitiveAsync<string>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Read a file from a specific conversation&apos;s sandbox workspace.Returns the content of the file at the specified path if it exists, otherwise returns an empty string.Args:    conversation_id: The UUID of the conversation    file_path: Path to the file to read within the sandbox workspace    repository: Folder name of the repository the path is relative to;        the primary repository by defaultReturns:    The content of the file or an empty string if the file doesn&apos;t exist
+        /// Read a file from a specific conversation&apos;s sandbox workspace.Returns the content of the file at the specified path if it exists,otherwise returns an empty string. A path outside the conversationworkspace is a 404 rather than an empty string.Args:    conversation_id: The UUID of the conversation    file_path: Path to the file to read within the sandbox workspace; an        empty value defaults to the resolved plan artifact (see        ``get_conversation_plan``)    repository: Folder name of the repository the path is relative to;        the primary repository by default. Ignored when ``file_path`` is        empty, since the planner is only ever given the default root&apos;s        plan path.Returns:    The content of the file, or an empty string if the file doesn&apos;t exist.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.FileNam
             return new global::Soenneker.OpenHands.OpenApiClient.Api.V1.AppConversations.Item.FileNamespace.FileRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Read a file from a specific conversation&apos;s sandbox workspace.Returns the content of the file at the specified path if it exists, otherwise returns an empty string.Args:    conversation_id: The UUID of the conversation    file_path: Path to the file to read within the sandbox workspace    repository: Folder name of the repository the path is relative to;        the primary repository by defaultReturns:    The content of the file or an empty string if the file doesn&apos;t exist
+        /// Read a file from a specific conversation&apos;s sandbox workspace.Returns the content of the file at the specified path if it exists,otherwise returns an empty string. A path outside the conversationworkspace is a 404 rather than an empty string.Args:    conversation_id: The UUID of the conversation    file_path: Path to the file to read within the sandbox workspace; an        empty value defaults to the resolved plan artifact (see        ``get_conversation_plan``)    repository: Folder name of the repository the path is relative to;        the primary repository by default. Ignored when ``file_path`` is        empty, since the planner is only ever given the default root&apos;s        plan path.Returns:    The content of the file, or an empty string if the file doesn&apos;t exist.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FileRequestBuilderGetQueryParameters 

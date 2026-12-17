@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "0B5EF8840FD195A6E2F17DB8D1501EF3A01118102095D5F5B4EA17E5F2EAD2F26D6DE6C500D9D6C884048D46949D5DD1E59CA80CEB01297D1F8FBD32A0560C10",
+  "descriptionHash": "D6E89433AE07F4F979BA6BA0746CD8238F7ACC19BB85F7AC72CDC3A06B98F364EEDBDC9ED9884DA2D2DA932B61F2320C0A3B20BB1FB6E34D75F40422196A89AC",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "OpenHandsOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.OpenHands.OpenApiClient",

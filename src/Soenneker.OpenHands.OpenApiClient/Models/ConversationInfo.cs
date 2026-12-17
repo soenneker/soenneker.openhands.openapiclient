@@ -24,6 +24,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("agent") is { } nullNodeAgent && nullNodeAgent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Agent = null;
             if (parseNode.GetChildNode("agent_state") is null) { _explicitNullValueAgentState = default!; _explicitNullProperties?.Remove("agent_state"); }
             else if (parseNode.GetChildNode("agent_state") is { } nullNodeAgentState && nullNodeAgentState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentState = null;
+            if (parseNode.GetChildNode("archived_at") is null) { _explicitNullValueArchivedAt = default!; _explicitNullProperties?.Remove("archived_at"); }
+            else if (parseNode.GetChildNode("archived_at") is { } nullNodeArchivedAt && nullNodeArchivedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ArchivedAt = null;
             if (parseNode.GetChildNode("available_efforts") is null) { _explicitNullValueAvailableEfforts = default!; _explicitNullProperties?.Remove("available_efforts"); }
             else if (parseNode.GetChildNode("available_efforts") is { } nullNodeAvailableEfforts && nullNodeAvailableEfforts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AvailableEfforts = null;
             if (parseNode.GetChildNode("available_models") is null) { _explicitNullValueAvailableModels = default!; _explicitNullProperties?.Remove("available_models"); }
@@ -128,7 +130,10 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public global::Soenneker.OpenHands.OpenApiClient.Models.ConversationInfoAgentStateProperty AgentState { get => _explicitNullValueAgentState; set { _explicitNullValueAgentState = value; AdditionalData?.Remove("agent_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_state"); else _explicitNullProperties?.Remove("agent_state"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.ConversationInfoAgentStateProperty _explicitNullValueAgentState = default!;
 #endif
-        /// <summary>Reasoning-effort levels the ACP session offers for its current model, verbatim from the server. Pass a ``value`` to ``switch_acp_effort``. Empty when the model offers none.</summary>
+        /// <summary>UTC datetime the conversation was archived, if applicable.</summary>
+        public DateTimeOffset? ArchivedAt { get => _explicitNullValueArchivedAt; set { _explicitNullValueArchivedAt = value; AdditionalData?.Remove("archived_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("archived_at"); else _explicitNullProperties?.Remove("archived_at"); } }
+        private DateTimeOffset? _explicitNullValueArchivedAt = default!;
+        /// <summary>Reasoning-effort levels the current conversation model offers. For ACP agents these come from the ACP server; for native OpenHands agents the SDK reports them. Pass a ``value`` to ``switch_reasoning_effort``. Empty when the model offers none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.OpenHands.OpenApiClient.Models.AcpEffortOption>? AvailableEfforts { get => _explicitNullValueAvailableEfforts; set { _explicitNullValueAvailableEfforts = value; AdditionalData?.Remove("available_efforts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("available_efforts"); else _explicitNullProperties?.Remove("available_efforts"); } }
@@ -191,7 +196,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
-        /// <summary>Reasoning effort the ACP session reports for its current model (the server&apos;s own default when none was requested). ``None`` when the model offers no effort setting, the server doesn&apos;t report one, or the agent is not ACP.</summary>
+        /// <summary>Reasoning effort currently applied to the conversation. For ACP agents this is reported by the ACP session. For native OpenHands agents this is the conversation LLM&apos;s ``reasoning_effort`` when the SDK reports that the active model supports configurable effort. ``None`` when the current model offers no effort setting or the server does not report one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CurrentEffort { get => _explicitNullValueCurrentEffort; set { _explicitNullValueCurrentEffort = value; AdditionalData?.Remove("current_effort"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_effort"); else _explicitNullProperties?.Remove("current_effort"); } }
@@ -436,11 +441,12 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(38)
+            return new Dictionary<string, Action<IParseNode>>(39)
             {
                 { "activated_knowledge_skills", n => { ActivatedKnowledgeSkills = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "agent", n => { Agent = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentBase>(global::Soenneker.OpenHands.OpenApiClient.Models.AgentBase.CreateFromDiscriminatorValue); } },
                 { "agent_state", n => { AgentState = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationInfoAgentStateProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.ConversationInfoAgentStateProperty.CreateFromDiscriminatorValue); } },
+                { "archived_at", n => { ArchivedAt = n.GetDateTimeOffsetValue(); } },
                 { "available_efforts", n => { AvailableEfforts = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.AcpEffortOption>(global::Soenneker.OpenHands.OpenApiClient.Models.AcpEffortOption.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "available_models", n => { AvailableModels = n.GetCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.AcpModelInfo>(global::Soenneker.OpenHands.OpenApiClient.Models.AcpModelInfo.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "blocked_actions", n => { BlockedActions = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationInfoBlockedActionsProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.ConversationInfoBlockedActionsProperty.CreateFromDiscriminatorValue); } },
@@ -488,6 +494,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("activated_knowledge_skills", ActivatedKnowledgeSkills);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentBase>("agent", Agent);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationInfoAgentStateProperty>("agent_state", AgentState);
+            writer.WriteDateTimeOffsetValue("archived_at", ArchivedAt);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.AcpEffortOption>("available_efforts", AvailableEfforts);
             writer.WriteCollectionOfObjectValues<global::Soenneker.OpenHands.OpenApiClient.Models.AcpModelInfo>("available_models", AvailableModels);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ConversationInfoBlockedActionsProperty>("blocked_actions", BlockedActions);

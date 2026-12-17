@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions.Installed.Item.Bundle;
+using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions.Installed.Item.Storage;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -22,6 +23,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensi
         public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions.Installed.Item.Bundle.BundleRequestBuilder Bundle
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions.Installed.Item.Bundle.BundleRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The storage property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions.Installed.Item.Storage.StorageRequestBuilder Storage
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions.Installed.Item.Storage.StorageRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensions.Installed.Item.WithNameItemRequestBuilder"/> and sets the default values.

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.OpenHands.OpenApiClient.Models
 {
-    /// <summary>What started a sandbox, recorded on it when it starts.Later conversations are grouped only into sandboxes the app serverstarted for a conversation. A sandbox started through the sandbox APIbelongs to the client that started it (an automation run, the SDK),which may delete it at any time.</summary>
+    /// <summary>What started a sandbox, recorded on it when it starts.Later conversations are grouped only into sandboxes the app serverstarted for a conversation. A sandbox started through the sandbox APIbelongs to the client that started it (an automation run, the SDK),which may delete it at any time.A client that starts a sandbox to share(``AgentProfileSandboxStartRequest.allow_shared_sandbox``) gives that up:the sandbox is recorded as ``APP_CONVERSATION``, so later launches canjoin it.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SandboxStartedBy
     {

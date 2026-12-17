@@ -169,7 +169,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             AcpIsolateDataDir = false;
             AcpPromptTimeout = 1800.0;
             AcpStartupTimeout = 90.0;
-            SchemaVersion = 10;
+            SchemaVersion = 11;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

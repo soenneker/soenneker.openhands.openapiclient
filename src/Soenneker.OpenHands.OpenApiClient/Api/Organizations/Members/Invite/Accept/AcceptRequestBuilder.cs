@@ -59,7 +59,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Members.Invite.Acc
             return await RequestAdapter.SendAsync<UntypedNode>(requestInfo, UntypedNode.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Accept an organization invitation via authenticated POST request.This endpoint is called by the frontend after displaying the acceptance modal.Requires authentication - cookies are sent because this is a same-origin request.Args:    request_data: Contains the invitation token    user_id: Authenticated user ID (from dependency)Returns:    AcceptInvitationResponse: Success response with organization detailsRaises:    HTTPException 400: Invalid or expired token    HTTPException 403: Email mismatch    HTTPException 409: User already a member
+        /// Accept an organization invitation via authenticated POST request.This endpoint is called by the frontend after displaying the acceptance modal.Requires authentication - cookies are sent because this is a same-origin request.Args:    request: FastAPI request    request_data: Contains the invitation token    user_id: Authenticated user ID (from dependency)Returns:    AcceptInvitationResponse: Success response with organization detailsRaises:    HTTPException 400: Invalid or expired token    HTTPException 403: Email mismatch    HTTPException 409: User already a member
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.OpenHands.OpenApiClient.Models.AcceptInvitationResponse"/></returns>
         /// <param name="body">Request model for accepting an invitation via POST.</param>
@@ -105,7 +105,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Members.Invite.Acc
             return requestInfo;
         }
         /// <summary>
-        /// Accept an organization invitation via authenticated POST request.This endpoint is called by the frontend after displaying the acceptance modal.Requires authentication - cookies are sent because this is a same-origin request.Args:    request_data: Contains the invitation token    user_id: Authenticated user ID (from dependency)Returns:    AcceptInvitationResponse: Success response with organization detailsRaises:    HTTPException 400: Invalid or expired token    HTTPException 403: Email mismatch    HTTPException 409: User already a member
+        /// Accept an organization invitation via authenticated POST request.This endpoint is called by the frontend after displaying the acceptance modal.Requires authentication - cookies are sent because this is a same-origin request.Args:    request: FastAPI request    request_data: Contains the invitation token    user_id: Authenticated user ID (from dependency)Returns:    AcceptInvitationResponse: Success response with organization detailsRaises:    HTTPException 400: Invalid or expired token    HTTPException 403: Email mismatch    HTTPException 409: User already a member
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request model for accepting an invitation via POST.</param>

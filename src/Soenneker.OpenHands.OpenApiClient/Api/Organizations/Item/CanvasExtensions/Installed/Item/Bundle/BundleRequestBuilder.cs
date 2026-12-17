@@ -34,7 +34,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensi
         {
         }
         /// <summary>
-        /// Serve an approved app&apos;s stored entrypoint. Available to all org members.
+        /// Serve an approved app&apos;s stored entrypoint. Available to all org members.The URL names no revision, so it is revalidated by ETag, never ``immutable``.An app approved before its source left the allowlist is not served.
         /// </summary>
         /// <returns>A <see cref="UntypedNode"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.CanvasExtensi
             return await RequestAdapter.SendAsync<UntypedNode>(requestInfo, UntypedNode.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Serve an approved app&apos;s stored entrypoint. Available to all org members.
+        /// Serve an approved app&apos;s stored entrypoint. Available to all org members.The URL names no revision, so it is revalidated by ETag, never ``immutable``.An app approved before its source left the allowlist is not served.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
