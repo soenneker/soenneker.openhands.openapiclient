@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenHands.OpenApiClient.Api.Service.AuditEvents;
 using Soenneker.OpenHands.OpenApiClient.Api.Service.Automation;
 using Soenneker.OpenHands.OpenApiClient.Api.Service.Health;
 using Soenneker.OpenHands.OpenApiClient.Api.Service.Orgs;
@@ -19,6 +20,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Service
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ServiceRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The auditEvents property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Service.AuditEvents.AuditEventsRequestBuilder AuditEvents
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Service.AuditEvents.AuditEventsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The automation property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Service.Automation.AutomationRequestBuilder Automation
         {

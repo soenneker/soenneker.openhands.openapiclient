@@ -17,6 +17,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("factory_dashboards") is null) { _explicitNullValueFactoryDashboards = default!; _explicitNullProperties?.Remove("factory_dashboards"); }
+            else if (parseNode.GetChildNode("factory_dashboards") is { } nullNodeFactoryDashboards && nullNodeFactoryDashboards.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FactoryDashboards = null;
             if (parseNode.GetChildNode("sso") is null) { _explicitNullValueSso = default!; _explicitNullProperties?.Remove("sso"); }
             else if (parseNode.GetChildNode("sso") is { } nullNodeSso && nullNodeSso.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sso = null;
             if (parseNode.GetChildNode("worklogs") is null) { _explicitNullValueWorklogs = default!; _explicitNullProperties?.Remove("worklogs"); }
@@ -25,6 +27,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The factory_dashboards property</summary>
+        public bool? FactoryDashboards { get => _explicitNullValueFactoryDashboards; set { _explicitNullValueFactoryDashboards = value; AdditionalData?.Remove("factory_dashboards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("factory_dashboards"); else _explicitNullProperties?.Remove("factory_dashboards"); } }
+        private bool? _explicitNullValueFactoryDashboards = default!;
         /// <summary>The sso property</summary>
         public bool? Sso { get => _explicitNullValueSso; set { _explicitNullValueSso = value; AdditionalData?.Remove("sso"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sso"); else _explicitNullProperties?.Remove("sso"); } }
         private bool? _explicitNullValueSso = default!;
@@ -56,6 +61,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "factory_dashboards", n => { FactoryDashboards = n.GetBoolValue(); } },
                 { "sso", n => { Sso = n.GetBoolValue(); } },
                 { "worklogs", n => { Worklogs = n.GetBoolValue(); } },
             };
@@ -67,6 +73,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("factory_dashboards", FactoryDashboards);
             writer.WriteBoolValue("sso", Sso);
             writer.WriteBoolValue("worklogs", Worklogs);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

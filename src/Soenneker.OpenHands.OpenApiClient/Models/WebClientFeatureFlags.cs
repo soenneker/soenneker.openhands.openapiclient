@@ -41,6 +41,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_canvas_apps") is { } nullNodeEnableCanvasApps && nullNodeEnableCanvasApps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableCanvasApps = null;
             if (parseNode.GetChildNode("enable_factories") is null) { _explicitNullValueEnableFactories = default!; _explicitNullProperties?.Remove("enable_factories"); }
             else if (parseNode.GetChildNode("enable_factories") is { } nullNodeEnableFactories && nullNodeEnableFactories.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableFactories = null;
+            if (parseNode.GetChildNode("enable_factory_dashboards") is null) { _explicitNullValueEnableFactoryDashboards = default!; _explicitNullProperties?.Remove("enable_factory_dashboards"); }
+            else if (parseNode.GetChildNode("enable_factory_dashboards") is { } nullNodeEnableFactoryDashboards && nullNodeEnableFactoryDashboards.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableFactoryDashboards = null;
             if (parseNode.GetChildNode("enable_integrated_idp") is null) { _explicitNullValueEnableIntegratedIdp = default!; _explicitNullProperties?.Remove("enable_integrated_idp"); }
             else if (parseNode.GetChildNode("enable_integrated_idp") is { } nullNodeEnableIntegratedIdp && nullNodeEnableIntegratedIdp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableIntegratedIdp = null;
             if (parseNode.GetChildNode("enable_jira") is null) { _explicitNullValueEnableJira = default!; _explicitNullProperties?.Remove("enable_jira"); }
@@ -132,6 +134,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <summary>The enable_factories property</summary>
         public bool? EnableFactories { get => _explicitNullValueEnableFactories; set { _explicitNullValueEnableFactories = value; AdditionalData?.Remove("enable_factories"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_factories"); else _explicitNullProperties?.Remove("enable_factories"); } }
         private bool? _explicitNullValueEnableFactories = default!;
+        /// <summary>The enable_factory_dashboards property</summary>
+        public bool? EnableFactoryDashboards { get => _explicitNullValueEnableFactoryDashboards; set { _explicitNullValueEnableFactoryDashboards = value; AdditionalData?.Remove("enable_factory_dashboards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_factory_dashboards"); else _explicitNullProperties?.Remove("enable_factory_dashboards"); } }
+        private bool? _explicitNullValueEnableFactoryDashboards = default!;
         /// <summary>The enable_integrated_idp property</summary>
         public bool? EnableIntegratedIdp { get => _explicitNullValueEnableIntegratedIdp; set { _explicitNullValueEnableIntegratedIdp = value; AdditionalData?.Remove("enable_integrated_idp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_integrated_idp"); else _explicitNullProperties?.Remove("enable_integrated_idp"); } }
         private bool? _explicitNullValueEnableIntegratedIdp = default!;
@@ -215,6 +220,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             EnableByorExport = false;
             EnableCanvasApps = false;
             EnableFactories = false;
+            EnableFactoryDashboards = false;
             EnableIntegratedIdp = false;
             EnableJira = false;
             EnableJiraDc = false;
@@ -254,7 +260,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(34)
+            return new Dictionary<string, Action<IParseNode>>(35)
             {
                 { "allow_user_llm_configuration", n => { AllowUserLlmConfiguration = n.GetBoolValue(); } },
                 { "deployment_mode", n => { DeploymentMode = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.WebClientFeatureFlagsDeploymentMode>(global::Soenneker.OpenHands.OpenApiClient.Models.WebClientFeatureFlagsDeploymentMode.CreateFromDiscriminatorValue); } },
@@ -268,6 +274,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "enable_byor_export", n => { EnableByorExport = n.GetBoolValue(); } },
                 { "enable_canvas_apps", n => { EnableCanvasApps = n.GetBoolValue(); } },
                 { "enable_factories", n => { EnableFactories = n.GetBoolValue(); } },
+                { "enable_factory_dashboards", n => { EnableFactoryDashboards = n.GetBoolValue(); } },
                 { "enable_integrated_idp", n => { EnableIntegratedIdp = n.GetBoolValue(); } },
                 { "enable_jira", n => { EnableJira = n.GetBoolValue(); } },
                 { "enable_jira_dc", n => { EnableJiraDc = n.GetBoolValue(); } },
@@ -311,6 +318,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteBoolValue("enable_byor_export", EnableByorExport);
             writer.WriteBoolValue("enable_canvas_apps", EnableCanvasApps);
             writer.WriteBoolValue("enable_factories", EnableFactories);
+            writer.WriteBoolValue("enable_factory_dashboards", EnableFactoryDashboards);
             writer.WriteBoolValue("enable_integrated_idp", EnableIntegratedIdp);
             writer.WriteBoolValue("enable_jira", EnableJira);
             writer.WriteBoolValue("enable_jira_dc", EnableJiraDc);

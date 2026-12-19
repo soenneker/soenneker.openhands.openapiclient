@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditEvents;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditLogRetention;
+using Soenneker.OpenHands.OpenApiClient.Api.Admin.AutomationDeploymentTimeouts;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.DirectoryNamespace;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.FeatureFlags;
 using Soenneker.OpenHands.OpenApiClient.Api.Admin.GitlabRelay;
@@ -40,6 +41,11 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Admin
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditLogRetention.AuditLogRetentionRequestBuilder AuditLogRetention
         {
             get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.AuditLogRetention.AuditLogRetentionRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The automationDeploymentTimeouts property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.AutomationDeploymentTimeouts.AutomationDeploymentTimeoutsRequestBuilder AutomationDeploymentTimeouts
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Admin.AutomationDeploymentTimeouts.AutomationDeploymentTimeoutsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The directory property</summary>
         public global::Soenneker.OpenHands.OpenApiClient.Api.Admin.DirectoryNamespace.DirectoryRequestBuilder Directory

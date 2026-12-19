@@ -20,6 +20,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             base.CaptureExplicitNulls(parseNode);
             if (parseNode.GetChildNode("action") is null) { _explicitNullValueAction = default!; _explicitNullProperties?.Remove("action"); }
             else if (parseNode.GetChildNode("action") is { } nullNodeAction && nullNodeAction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Action = null;
+            if (parseNode.GetChildNode("chat_replay") is null) { _explicitNullValueChatReplay = default!; _explicitNullProperties?.Remove("chat_replay"); }
+            else if (parseNode.GetChildNode("chat_replay") is { } nullNodeChatReplay && nullNodeChatReplay.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChatReplay = null;
             if (parseNode.GetChildNode("critic_result") is null) { _explicitNullValueCriticResult = default!; _explicitNullProperties?.Remove("critic_result"); }
             else if (parseNode.GetChildNode("critic_result") is { } nullNodeCriticResult && nullNodeCriticResult.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CriticResult = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
@@ -61,6 +63,16 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
 #else
         public global::Soenneker.OpenHands.OpenApiClient.Models.ActionObject Action { get => _explicitNullValueAction; set { _explicitNullValueAction = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("action"); else _explicitNullProperties?.Remove("action"); } }
         private global::Soenneker.OpenHands.OpenApiClient.Models.ActionObject _explicitNullValueAction = default!;
+#endif
+        /// <summary>The chat_replay property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventChatReplay? ChatReplay { get => _explicitNullValueChatReplay; set { _explicitNullValueChatReplay = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chat_replay"); else _explicitNullProperties?.Remove("chat_replay"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventChatReplay? _explicitNullValueChatReplay = default!;
+#nullable restore
+#else
+        public global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventChatReplay ChatReplay { get => _explicitNullValueChatReplay; set { _explicitNullValueChatReplay = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chat_replay"); else _explicitNullProperties?.Remove("chat_replay"); } }
+        private global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventChatReplay _explicitNullValueChatReplay = default!;
 #endif
         /// <summary>Optional critic evaluation of this action and preceding history.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -224,6 +236,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
                 { "action", n => { Action = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ActionObject>(global::Soenneker.OpenHands.OpenApiClient.Models.ActionObject.CreateFromDiscriminatorValue); } },
+                { "chat_replay", n => { ChatReplay = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventChatReplay>(global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventChatReplay.CreateFromDiscriminatorValue); } },
                 { "critic_result", n => { CriticResult = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventCriticResult>(global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventCriticResult.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "llm_response_id", n => { LlmResponseId = n.GetStringValue(); } },
@@ -250,6 +263,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ActionObject>("action", Action);
+            writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventChatReplay>("chat_replay", ChatReplay);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.ActionEventCriticResult>("critic_result", CriticResult);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("llm_response_id", LlmResponseId);

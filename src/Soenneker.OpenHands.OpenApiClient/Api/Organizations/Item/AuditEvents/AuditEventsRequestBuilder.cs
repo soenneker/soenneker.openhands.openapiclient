@@ -3,6 +3,8 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents.Export;
+using Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents.Secrets;
 using Soenneker.OpenHands.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,12 +19,22 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AuditEventsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The export property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents.Export.ExportRequestBuilder Export
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents.Export.ExportRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The secrets property</summary>
+        public global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents.Secrets.SecretsRequestBuilder Secrets
+        {
+            get => new global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents.Secrets.SecretsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents.AuditEventsRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AuditEventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/organizations/{orgId}/audit-events{?action*,actor_email*,category*,limit*,occurred_at__gte*,occurred_at__lt*,outcome*,page_id*,search*,target_id*,target_type*}", pathParameters)
+        public AuditEventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/organizations/{orgId}/audit-events{?action*,actor_email*,category*,limit*,occurred_at__gte*,occurred_at__lt*,outcome*,page_id*,search*,secret_history*,target_id*,target_type*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +42,7 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AuditEventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/organizations/{orgId}/audit-events{?action*,actor_email*,category*,limit*,occurred_at__gte*,occurred_at__lt*,outcome*,page_id*,search*,target_id*,target_type*}", rawUrl)
+        public AuditEventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/organizations/{orgId}/audit-events{?action*,actor_email*,category*,limit*,occurred_at__gte*,occurred_at__lt*,outcome*,page_id*,search*,secret_history*,target_id*,target_type*}", rawUrl)
         {
         }
         /// <summary>
@@ -180,6 +192,19 @@ namespace Soenneker.OpenHands.OpenApiClient.Api.Organizations.Item.AuditEvents
             #pragma warning disable CS1591
             [QueryParameter("search")]
             public string Search { get; set; }
+            #pragma warning restore CS1591
+#endif
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            #pragma warning disable CS1591
+            [QueryParameter("secret_history")]
+            public string? SecretHistory { get; set; }
+            #pragma warning restore CS1591
+#nullable restore
+#else
+            #pragma warning disable CS1591
+            [QueryParameter("secret_history")]
+            public string SecretHistory { get; set; }
             #pragma warning restore CS1591
 #endif
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

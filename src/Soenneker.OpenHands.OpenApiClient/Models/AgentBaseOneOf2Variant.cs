@@ -26,8 +26,12 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             else if (parseNode.GetChildNode("critic") is { } nullNodeCritic && nullNodeCritic.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Critic = null;
             if (parseNode.GetChildNode("filter_tools_regex") is null) { _explicitNullValueFilterToolsRegex = default!; _explicitNullProperties?.Remove("filter_tools_regex"); }
             else if (parseNode.GetChildNode("filter_tools_regex") is { } nullNodeFilterToolsRegex && nullNodeFilterToolsRegex.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FilterToolsRegex = null;
+            if (parseNode.GetChildNode("include_action_summary") is null) { _explicitNullValueIncludeActionSummary = default!; _explicitNullProperties?.Remove("include_action_summary"); }
+            else if (parseNode.GetChildNode("include_action_summary") is { } nullNodeIncludeActionSummary && nullNodeIncludeActionSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeActionSummary = null;
             if (parseNode.GetChildNode("include_default_tools") is null) { _explicitNullValueIncludeDefaultTools = default!; _explicitNullProperties?.Remove("include_default_tools"); }
             else if (parseNode.GetChildNode("include_default_tools") is { } nullNodeIncludeDefaultTools && nullNodeIncludeDefaultTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeDefaultTools = null;
+            if (parseNode.GetChildNode("include_security_risk_prediction") is null) { _explicitNullValueIncludeSecurityRiskPrediction = default!; _explicitNullProperties?.Remove("include_security_risk_prediction"); }
+            else if (parseNode.GetChildNode("include_security_risk_prediction") is { } nullNodeIncludeSecurityRiskPrediction && nullNodeIncludeSecurityRiskPrediction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeSecurityRiskPrediction = null;
             if (parseNode.GetChildNode("llm") is null) { _explicitNullValueLlm = default!; _explicitNullProperties?.Remove("llm"); }
             else if (parseNode.GetChildNode("llm") is { } nullNodeLlm && nullNodeLlm.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Llm = null;
             if (parseNode.GetChildNode("mcp_config") is null) { _explicitNullValueMcpConfig = default!; _explicitNullProperties?.Remove("mcp_config"); }
@@ -88,6 +92,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public string FilterToolsRegex { get => _explicitNullValueFilterToolsRegex; set { _explicitNullValueFilterToolsRegex = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter_tools_regex"); else _explicitNullProperties?.Remove("filter_tools_regex"); } }
         private string _explicitNullValueFilterToolsRegex = default!;
 #endif
+        /// <summary>Whether to inject the SDK `summary` metadata field into tool schemas.</summary>
+        public bool? IncludeActionSummary { get => _explicitNullValueIncludeActionSummary; set { _explicitNullValueIncludeActionSummary = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_action_summary"); else _explicitNullProperties?.Remove("include_action_summary"); } }
+        private bool? _explicitNullValueIncludeActionSummary = default!;
         /// <summary>List of default tool class names to include. By default, the agent includes &apos;FinishTool&apos;. Set to an empty list to disable all default tools, or provide a subset to include specific ones. Add &apos;ThinkTool&apos; explicitly to enable the think tool. Example: include_default_tools=[&apos;FinishTool&apos;, &apos;ThinkTool&apos;] to enable the think tool, or include_default_tools=[] to disable all default tools.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,6 +105,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         public List<string> IncludeDefaultTools { get => _explicitNullValueIncludeDefaultTools; set { _explicitNullValueIncludeDefaultTools = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_default_tools"); else _explicitNullProperties?.Remove("include_default_tools"); } }
         private List<string> _explicitNullValueIncludeDefaultTools = default!;
 #endif
+        /// <summary>Whether to inject the `security_risk` field into non-read-only tool schemas and include security risk assessment prompt guidance.</summary>
+        public bool? IncludeSecurityRiskPrediction { get => _explicitNullValueIncludeSecurityRiskPrediction; set { _explicitNullValueIncludeSecurityRiskPrediction = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_security_risk_prediction"); else _explicitNullProperties?.Remove("include_security_risk_prediction"); } }
+        private bool? _explicitNullValueIncludeSecurityRiskPrediction = default!;
         /// <summary>Language model interface for OpenHands agents.The LLM class provides a unified interface for interacting with variouslanguage models through the litellm library. It handles model configuration,API authentication, retry logic, and tool calling capabilities.Attributes:    model: Model name (e.g., &quot;gpt-5.6&quot;).    api_key: API key for authentication.    base_url: Custom API base URL.    num_retries: Number of retry attempts for failed requests.    timeout: Request timeout in seconds.Example:    ```python    from openhands.sdk import LLM    from pydantic import SecretStr    llm = LLM(        model=&quot;gpt-5.6&quot;,        api_key=SecretStr(&quot;your-api-key&quot;),        usage_id=&quot;my-agent&quot;    )    # Use with agent or conversation    ```</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -186,6 +196,8 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
         /// </summary>
         public AgentBaseOneOf2Variant() : base()
         {
+            IncludeActionSummary = true;
+            IncludeSecurityRiskPrediction = true;
             SecurityPolicyFilename = "security_policy.j2";
             SystemPromptFilename = "system_prompt.j2";
             ToolConcurrencyLimit = 1;
@@ -212,7 +224,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
                 { "condenser", n => { Condenser = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CondenserBaseInput>(global::Soenneker.OpenHands.OpenApiClient.Models.CondenserBaseInput.CreateFromDiscriminatorValue); } },
                 { "critic", n => { Critic = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CriticBase>(global::Soenneker.OpenHands.OpenApiClient.Models.CriticBase.CreateFromDiscriminatorValue); } },
                 { "filter_tools_regex", n => { FilterToolsRegex = n.GetStringValue(); } },
+                { "include_action_summary", n => { IncludeActionSummary = n.GetBoolValue(); } },
                 { "include_default_tools", n => { IncludeDefaultTools = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "include_security_risk_prediction", n => { IncludeSecurityRiskPrediction = n.GetBoolValue(); } },
                 { "llm", n => { Llm = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmInput>(global::Soenneker.OpenHands.OpenApiClient.Models.LlmInput.CreateFromDiscriminatorValue); } },
                 { "mcp_config", n => { McpConfig = n.GetObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentMcpConfigProperty>(global::Soenneker.OpenHands.OpenApiClient.Models.AgentMcpConfigProperty.CreateFromDiscriminatorValue); } },
                 { "persona", n => { Persona = n.GetStringValue(); } },
@@ -236,7 +250,9 @@ namespace Soenneker.OpenHands.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CondenserBaseInput>("condenser", Condenser);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.CriticBase>("critic", Critic);
             writer.WriteStringValue("filter_tools_regex", FilterToolsRegex);
+            writer.WriteBoolValue("include_action_summary", IncludeActionSummary);
             writer.WriteCollectionOfPrimitiveValues<string>("include_default_tools", IncludeDefaultTools);
+            writer.WriteBoolValue("include_security_risk_prediction", IncludeSecurityRiskPrediction);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.LlmInput>("llm", Llm);
             writer.WriteObjectValue<global::Soenneker.OpenHands.OpenApiClient.Models.AgentMcpConfigProperty>("mcp_config", McpConfig);
             writer.WriteStringValue("persona", Persona);

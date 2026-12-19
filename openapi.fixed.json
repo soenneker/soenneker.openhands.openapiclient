@@ -3,7 +3,7 @@
   "info": {
     "title": "OpenHands",
     "description": "OpenHands: Code Less, Make More",
-    "version": "1.115.0"
+    "version": "1.116.2"
   },
   "paths": {
     "/api/v1/conversation/{conversationId}/events/search": {
@@ -8346,6 +8346,54 @@
         }
       }
     },
+    "/api/service/audit-events": {
+      "post": {
+        "tags": [
+          "Service"
+        ],
+        "summary": "Record Audit Event For Service",
+        "description": "Record a change the calling service made, in the organization\u0027s Audit Log.\n\nThe automations service calls this for every change to an automation. The\nevent\u0027s \u0060\u0060source\u0060\u0060 is the calling service. Its actor is read from\n\u0060\u0060actor_user_id\u0060\u0060: the email address, the role in the organization and\nwhether it is a service account. The event has no IP address.\n\nThe rule of every audit event holds: \u0060\u0060old\u0060\u0060 and \u0060\u0060new\u0060\u0060 are stored only\nfor a field that may show its values, and any other field by name.\n\nIdempotent on \u0060\u0060event_id\u0060\u0060, so the caller sends an event again until it\ngets 204.\n\nErrors:\n    401: the service key is missing or wrong.\n    422: the event is not valid. Sending it again does not help.\n    503: service authentication is not configured.",
+        "operationId": "RecordAuditEventForServiceApiServiceAuditEventsPost",
+        "parameters": [
+          {
+            "name": "X-Service-API-Key",
+            "in": "header",
+            "schema": {
+              "title": "X-Service-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceAuditEventRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/service/worklog": {
       "get": {
         "tags": [
@@ -13048,6 +13096,17 @@
             }
           },
           {
+            "name": "secret_history",
+            "in": "query",
+            "schema": {
+              "title": "Only the events of the organization secret that has this name now, under every name it has had",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
             "name": "occurred_at__gte",
             "in": "query",
             "schema": {
@@ -13170,6 +13229,245 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/audit-events/secrets": {
+      "get": {
+        "tags": [
+          "Audit Log"
+        ],
+        "summary": "List Org Secret Audit Summaries",
+        "description": "List who created each of the organization\u0027s secrets and who changed it\nlast, from the audit log. Admin/Owner only.\n\nA secret that is older than audit logging has no creation, and one with no\nevent at all is not listed.",
+        "operationId": "ListOrgSecretAuditSummariesApiOrganizationsOrgIdAuditEventsSecretsGet",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgSecretAuditSummaryList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/organizations/{orgId}/audit-events/export": {
+      "get": {
+        "tags": [
+          "Audit Log"
+        ],
+        "summary": "Export Audit Events",
+        "description": "Download the organization\u0027s audit events that match the filters, newest\nfirst, as CSV or NDJSON. Admin/Owner only.\n\nThe file holds at most \u0060\u0060EXPORT_MAX_EVENTS\u0060\u0060 events. The export is\nrecorded in the organization\u0027s audit log.",
+        "operationId": "ExportAuditEventsApiOrganizationsOrgIdAuditEventsExportGet",
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ExportAuditEventsApiOrganizationsOrgIdAuditEventsExportGetFormatParameter"
+            }
+          },
+          {
+            "name": "secret_history",
+            "in": "query",
+            "schema": {
+              "title": "Only the events of the organization secret that has this name now, under every name it has had",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "occurred_at__gte",
+            "in": "query",
+            "schema": {
+              "title": "Only the events at or after this time",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "occurred_at__lt",
+            "in": "query",
+            "schema": {
+              "title": "Only the events before this time",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "title": "Only the events in this category",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this action",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this outcome",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "actor_email",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor has this email address",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor email or target name contains this text",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "target_type",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this target type",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this target ID",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": {
+              "title": "X-Org-Id",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
           },
           "422": {
             "description": "Validation Error",
@@ -13364,6 +13662,179 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/audit-events/export": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Export Instance Audit Events",
+        "description": "Download the audit events of every organization and of the instance\nthat match the filters, newest first, as CSV or NDJSON. Requires\n\u0060\u0060MANAGE_SUPER_ADMINS\u0060\u0060, like the list.\n\nThe file holds at most \u0060\u0060EXPORT_MAX_EVENTS\u0060\u0060 events. The export is\nrecorded as an instance-wide event, whichever organization it is\nnarrowed to.",
+        "operationId": "ExportInstanceAuditEventsApiAdminAuditEventsExportGet",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ExportInstanceAuditEventsApiAdminAuditEventsExportGetFormatParameter"
+            }
+          },
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_only",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with no organization",
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "actor_role",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor had this role",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "occurred_at__gte",
+            "in": "query",
+            "schema": {
+              "title": "Only the events at or after this time",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "occurred_at__lt",
+            "in": "query",
+            "schema": {
+              "title": "Only the events before this time",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "title": "Only the events in this category",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this action",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this outcome",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "actor_email",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor has this email address",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "title": "Only the events whose actor email or target name contains this text",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "target_type",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this target type",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "query",
+            "schema": {
+              "title": "Only the events with this target ID",
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
           },
           "422": {
             "description": "Validation Error",
@@ -16575,6 +17046,56 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/InstanceSettingsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/admin/automation-deployment-timeouts": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get Automation Deployment Timeouts",
+        "operationId": "GetAutomationDeploymentTimeoutsApiAdminAutomationDeploymentTimeoutsGet",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "title": "Org Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseGetAutomationDeploymentTimeoutsApiAdminAutomationDeploymentTimeoutsGet"
                 }
               }
             }
@@ -33518,7 +34039,8 @@
         "title": "LicenseFeaturesResponse",
         "required": [
           "sso",
-          "worklogs"
+          "worklogs",
+          "factory_dashboards"
         ],
         "type": "object",
         "properties": {
@@ -33528,6 +34050,10 @@
           },
           "worklogs": {
             "title": "Worklogs",
+            "type": "boolean"
+          },
+          "factory_dashboards": {
+            "title": "Factory Dashboards",
             "type": "boolean"
           }
         }
@@ -34416,6 +34942,9 @@
         ],
         "type": "object",
         "properties": {
+          "chat_replay": {
+            "$ref": "#/components/schemas/ActionEventChatReplay"
+          },
           "role": {
             "$ref": "#/components/schemas/MessageRole"
           },
@@ -37143,6 +37672,45 @@
         },
         "description": "Response model for organization."
       },
+      "OrgSecretAuditSummary": {
+        "title": "OrgSecretAuditSummary",
+        "required": [
+          "name",
+          "created",
+          "last_changed"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "created": {
+            "$ref": "#/components/schemas/OrgSecretAuditSummaryCreated"
+          },
+          "last_changed": {
+            "$ref": "#/components/schemas/AuditEventItem"
+          }
+        },
+        "description": "Who created an organization secret and who changed it last."
+      },
+      "OrgSecretAuditSummaryList": {
+        "title": "OrgSecretAuditSummaryList",
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "title": "Items",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrgSecretAuditSummary"
+            }
+          }
+        },
+        "description": "The organization secrets that the audit log shows to exist."
+      },
       "OrgSecretCreate": {
         "title": "OrgSecretCreate",
         "required": [
@@ -38438,6 +39006,31 @@
             "type": "string"
           }
         }
+      },
+      "ReplayValue": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplayValue"
+            }
+          },
+          {
+            "$ref": "#/components/schemas/ReplayValueAnyOf5"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "Repository": {
         "title": "Repository",
@@ -39943,6 +40536,104 @@
           }
         },
         "description": "Request model for renaming a service account."
+      },
+      "ServiceAuditEventChange": {
+        "title": "ServiceAuditEventChange",
+        "required": [
+          "field"
+        ],
+        "type": "object",
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "old": {
+            "title": "Old"
+          },
+          "new": {
+            "title": "New"
+          }
+        },
+        "description": "One changed field of the target, by name."
+      },
+      "ServiceAuditEventRequest": {
+        "title": "ServiceAuditEventRequest",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "org_id",
+          "action",
+          "category",
+          "target_type",
+          "target_id"
+        ],
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "title": "Event Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurred_at": {
+            "title": "Occurred At",
+            "type": "string",
+            "format": "date-time"
+          },
+          "org_id": {
+            "title": "Org Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "title": "Action",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "maxLength": 32,
+            "minLength": 1,
+            "type": "string"
+          },
+          "actor_user_id": {
+            "title": "Actor User Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "actor_type": {
+            "$ref": "#/components/schemas/ServiceAuditEventRequestActorType"
+          },
+          "target_type": {
+            "title": "Target Type",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_name": {
+            "title": "Target Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "changes": {
+            "title": "Changes",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceAuditEventChange"
+            }
+          }
+        },
+        "description": "Request body for \u0060\u0060POST /audit-events\u0060\u0060: one change the caller made."
       },
       "SetPasswordRequest": {
         "title": "SetPasswordRequest",
@@ -43217,6 +43908,11 @@
             "type": "boolean",
             "default": false
           },
+          "enable_factory_dashboards": {
+            "title": "Enable Factory Dashboards",
+            "type": "boolean",
+            "default": false
+          },
           "enable_canvas_apps": {
             "title": "Enable Canvas Apps",
             "type": "boolean",
@@ -44322,6 +45018,39 @@
       "AcpToolCallEventRawOutput": {
         "title": "Raw Output"
       },
+      "ActionEventChatReplay": {
+        "title": "ChatReplay",
+        "required": [
+          "route"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "route": {
+            "title": "Route",
+            "type": "string"
+          },
+          "reasoning_details": {
+            "title": "Reasoning Details",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatReplayReasoningDetailsItemProperty"
+            }
+          }
+        },
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ChatReplay"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
       "ActionEventThinkingBlocksItem": {
         "anyOf": [
           {
@@ -45252,7 +45981,8 @@
         "title": "LicenseFeaturesResponse",
         "required": [
           "sso",
-          "worklogs"
+          "worklogs",
+          "factory_dashboards"
         ],
         "type": [
           "object",
@@ -45265,6 +45995,10 @@
           },
           "worklogs": {
             "title": "Worklogs",
+            "type": "boolean"
+          },
+          "factory_dashboards": {
+            "title": "Factory Dashboards",
             "type": "boolean"
           }
         },
@@ -47371,6 +48105,157 @@
           }
         }
       },
+      "OrgSecretAuditSummaryCreated": {
+        "title": "AuditEventItem",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "action",
+          "category",
+          "outcome",
+          "actor_type",
+          "actor_user_id",
+          "actor_email",
+          "actor_role",
+          "auth_method",
+          "target_type",
+          "target_id",
+          "target_name",
+          "changes",
+          "metadata",
+          "ip",
+          "user_agent",
+          "request_id",
+          "source"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "event_id": {
+            "title": "Event Id",
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurred_at": {
+            "title": "Occurred At",
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "actor_type": {
+            "title": "Actor Type",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "title": "Actor User Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "actor_email": {
+            "title": "Actor Email",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "actor_role": {
+            "title": "Actor Role",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "auth_method": {
+            "title": "Auth Method",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target_type": {
+            "title": "Target Type",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target_name": {
+            "title": "Target Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "changes": {
+            "title": "Changes",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEventItemChangesItemProperty"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/AuditEventItemMetadataProperty"
+          },
+          "ip": {
+            "title": "Ip",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "user_agent": {
+            "title": "User Agent",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/AuditEventItem"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
       "PostProviderModelMcpConfig": {
         "title": "MCPConfig",
         "type": [
@@ -48570,6 +49455,40 @@
         "required": [
           "provider"
         ]
+      },
+      "ResponseGetAutomationDeploymentTimeoutsApiAdminAutomationDeploymentTimeoutsGet": {
+        "title": "Response Get Automation Deployment Timeouts Api Admin Automation Deployment Timeouts Get",
+        "required": [
+          "default_run_duration",
+          "max_run_duration"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "default_run_duration": {
+            "title": "Default Run Duration",
+            "exclusiveMinimum": 0.0,
+            "type": "integer"
+          },
+          "max_run_duration": {
+            "title": "Max Run Duration",
+            "exclusiveMinimum": 0.0,
+            "type": "integer"
+          }
+        },
+        "x-client-original-nullable-union": {
+          "title": "Response Get Automation Deployment Timeouts Api Admin Automation Deployment Timeouts Get",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/AutomationDeploymentTimeouts"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
       },
       "ResendEmailVerificationApiEmailResendPutRequest": {
         "title": "Body",
@@ -50001,6 +50920,12 @@
         },
         "description": "Additional platform artifacts; unknown platforms are ignored."
       },
+      "ChatReplayReasoningDetailsItemProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/ReplayValue"
+        }
+      },
       "ClassifyAndSwitchLlmToolMetaProperty": {
         "title": "Meta",
         "type": [
@@ -50212,7 +51137,7 @@
         "additionalProperties": {
           "$ref": "#/components/schemas/LlmInputCapabilityOverridesAdditionalProperties"
         },
-        "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
+        "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, send_reasoning_content (False also disables OpenRouter details), and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
         "openhands_settings": {
           "depends_on": [],
           "prominence": "minor"
@@ -50233,7 +51158,7 @@
         "additionalProperties": {
           "$ref": "#/components/schemas/LlmInputCapabilityOverridesAdditionalProperties"
         },
-        "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
+        "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, send_reasoning_content (False also disables OpenRouter details), and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
         "openhands_settings": {
           "depends_on": [],
           "prominence": "minor"
@@ -50807,7 +51732,7 @@
         "additionalProperties": {
           "$ref": "#/components/schemas/LlmInputCapabilityOverridesAdditionalProperties"
         },
-        "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
+        "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, send_reasoning_content (False also disables OpenRouter details), and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
         "openhands_settings": {
           "depends_on": [],
           "prominence": "minor"
@@ -56037,6 +56962,36 @@
         "type": "string",
         "x-client-original-const": "ServerErrorEvent"
       },
+      "ServiceAuditEventRequestActorType": {
+        "title": "Actor Type",
+        "anyOf": [
+          {
+            "title": "Actor Type",
+            "enum": [
+              "system",
+              "git_sync"
+            ],
+            "type": "string",
+            "x-ms-enum": {
+              "name": "ServiceAuditEventRequestActorType",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "system",
+                  "name": "System"
+                },
+                {
+                  "value": "git_sync",
+                  "name": "GitSync"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "SetTitleCallbackProcessorOutputKind": {
         "title": "Kind",
         "enum": [
@@ -57917,6 +58872,50 @@
           ]
         }
       },
+      "ExportAuditEventsApiOrganizationsOrgIdAuditEventsExportGetFormatParameter": {
+        "title": "The format of the file",
+        "enum": [
+          "csv",
+          "ndjson"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ExportAuditEventsApiOrganizationsOrgIdAuditEventsExportGetFormatParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "csv",
+              "name": "Csv"
+            },
+            {
+              "value": "ndjson",
+              "name": "Ndjson"
+            }
+          ]
+        }
+      },
+      "ExportInstanceAuditEventsApiAdminAuditEventsExportGetFormatParameter": {
+        "title": "The format of the file",
+        "enum": [
+          "csv",
+          "ndjson"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ExportInstanceAuditEventsApiAdminAuditEventsExportGetFormatParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "csv",
+              "name": "Csv"
+            },
+            {
+              "value": "ndjson",
+              "name": "Ndjson"
+            }
+          ]
+        }
+      },
       "ListOrgCanvasAppStorageApiOrganizationsOrgIdCanvasExtensionsInstalledNameStorageGetScopeParameter": {
         "title": "Scope",
         "enum": [
@@ -58450,6 +59449,12 @@
           "error_kind",
           "ok"
         ]
+      },
+      "ReplayValueAnyOf5": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/ReplayValue"
+        }
       },
       "AgentContextInputSecretsAnyOf1": {
         "type": "object",
@@ -60621,7 +61626,7 @@
               "acp_startup_timeout": {
                 "title": "Acp Startup Timeout",
                 "type": "number",
-                "description": "Timeout in seconds for ACP server startup: spawning the subprocess, the initialize/authenticate handshake, and new_session()/load_session(). Unlike acp_prompt_timeout, this is a hard deadline rather than an idle deadline, since startup has no intermediate progress signal to reset it against. Prevents an indefinite hang when the ACP server blocks on authentication (e.g. an expired token) without ever raising.",
+                "description": "Timeout in seconds for ACP server startup: spawning the subprocess, the initialize/authenticate handshake, and new_session()/load_session(). Unlike acp_prompt_timeout, this is a hard deadline rather than an idle deadline, since startup has no intermediate progress signal to reset it against. A stall or dropped connection before the server answers initialize is retried once with a fresh subprocess, so startup can take up to twice this value before failing. Prevents an indefinite hang when the ACP server blocks on authentication (e.g. an expired token) without ever raising.",
                 "default": 90.0
               },
               "acp_model": {
@@ -60799,6 +61804,18 @@
                   "string"
                 ],
                 "description": "Persona text that replaces OpenHands\u0027 built-in persona and coding-workflow sections of the system prompt. Capability and policy sections (memory, security policy, risk assessment, browser, external services, process management, model-specific guidance) and the dynamic context still apply. Ignored when \u0060system_prompt\u0060 is set; a custom template receives it as the \u0060persona\u0060 kwarg."
+              },
+              "include_security_risk_prediction": {
+                "title": "Include Security Risk Prediction",
+                "type": "boolean",
+                "description": "Whether to inject the \u0060security_risk\u0060 field into non-read-only tool schemas and include security risk assessment prompt guidance.",
+                "default": true
+              },
+              "include_action_summary": {
+                "title": "Include Action Summary",
+                "type": "boolean",
+                "description": "Whether to inject the SDK \u0060summary\u0060 metadata field into tool schemas.",
+                "default": true
               },
               "kind": {
                 "title": "Kind",
@@ -62590,6 +63607,9 @@
                   "$ref": "#/components/schemas/TextContent"
                 },
                 "description": "The thought process of the agent before taking this action"
+              },
+              "chat_replay": {
+                "$ref": "#/components/schemas/ActionEventChatReplay"
               },
               "reasoning_content": {
                 "title": "Reasoning Content",
@@ -70121,7 +71141,7 @@
         "acp_startup_timeout": {
           "title": "Acp Startup Timeout",
           "type": "number",
-          "description": "Timeout in seconds for ACP server startup: spawning the subprocess, the initialize/authenticate handshake, and new_session()/load_session(). Unlike acp_prompt_timeout, this is a hard deadline rather than an idle deadline, since startup has no intermediate progress signal to reset it against. Prevents an indefinite hang when the ACP server blocks on authentication (e.g. an expired token) without ever raising.",
+          "description": "Timeout in seconds for ACP server startup: spawning the subprocess, the initialize/authenticate handshake, and new_session()/load_session(). Unlike acp_prompt_timeout, this is a hard deadline rather than an idle deadline, since startup has no intermediate progress signal to reset it against. A stall or dropped connection before the server answers initialize is retried once with a fresh subprocess, so startup can take up to twice this value before failing. Prevents an indefinite hang when the ACP server blocks on authentication (e.g. an expired token) without ever raising.",
           "default": 90.0
         },
         "acp_model": {
@@ -70420,6 +71440,9 @@
           },
           "description": "The thought process of the agent before taking this action"
         },
+        "chat_replay": {
+          "$ref": "#/components/schemas/ActionEventChatReplay"
+        },
         "reasoning_content": {
           "title": "Reasoning Content",
           "type": [
@@ -70593,6 +71616,18 @@
             "string"
           ],
           "description": "Persona text that replaces OpenHands\u0027 built-in persona and coding-workflow sections of the system prompt. Capability and policy sections (memory, security policy, risk assessment, browser, external services, process management, model-specific guidance) and the dynamic context still apply. Ignored when \u0060system_prompt\u0060 is set; a custom template receives it as the \u0060persona\u0060 kwarg."
+        },
+        "include_security_risk_prediction": {
+          "title": "Include Security Risk Prediction",
+          "type": "boolean",
+          "description": "Whether to inject the \u0060security_risk\u0060 field into non-read-only tool schemas and include security risk assessment prompt guidance.",
+          "default": true
+        },
+        "include_action_summary": {
+          "title": "Include Action Summary",
+          "type": "boolean",
+          "description": "Whether to inject the SDK \u0060summary\u0060 metadata field into tool schemas.",
+          "default": true
         },
         "kind": {
           "$ref": "#/components/schemas/AgentKind"
@@ -71347,6 +72382,26 @@
         }
       },
       "description": "Tool that asks the user a question with options and ends the turn."
+    },
+    "AutomationDeploymentTimeouts": {
+      "title": "AutomationDeploymentTimeouts",
+      "required": [
+        "default_run_duration",
+        "max_run_duration"
+      ],
+      "type": "object",
+      "properties": {
+        "default_run_duration": {
+          "title": "Default Run Duration",
+          "exclusiveMinimum": 0.0,
+          "type": "integer"
+        },
+        "max_run_duration": {
+          "title": "Max Run Duration",
+          "exclusiveMinimum": 0.0,
+          "type": "integer"
+        }
+      }
     },
     "AzureDevOpsV1CallbackProcessorInput": {
       "title": "AzureDevOpsV1CallbackProcessor",
@@ -72580,6 +73635,26 @@
         }
       },
       "description": "Canvas extension manifest (\u0060\u0060canvas-extension.json\u0060\u0060)."
+    },
+    "ChatReplay": {
+      "title": "ChatReplay",
+      "required": [
+        "route"
+      ],
+      "type": "object",
+      "properties": {
+        "route": {
+          "title": "Route",
+          "type": "string"
+        },
+        "reasoning_details": {
+          "title": "Reasoning Details",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ChatReplayReasoningDetailsItemProperty"
+          }
+        }
+      }
     },
     "ClassifyAndSwitchLlmAction": {
       "title": "ClassifyAndSwitchLLMAction",
@@ -84440,6 +85515,39 @@
         }
       ]
     },
+    "MessageChatReplay": {
+      "title": "ChatReplay",
+      "required": [
+        "route"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "route": {
+          "title": "Route",
+          "type": "string"
+        },
+        "reasoning_details": {
+          "title": "Reasoning Details",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ChatReplayReasoningDetailsItemProperty"
+          }
+        }
+      },
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/ChatReplay"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "MessageContentItem": {
       "anyOf": [
         {
@@ -87888,6 +88996,12 @@
       },
       "description": "Additional platform artifacts; unknown platforms are ignored."
     },
+    "ChatReplayReasoningDetailsItem": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/ReplayValue"
+      }
+    },
     "ClassifyAndSwitchLlmToolMeta": {
       "title": "Meta",
       "type": [
@@ -88096,7 +89210,7 @@
       "additionalProperties": {
         "$ref": "#/components/schemas/LlmInputCapabilityOverridesAdditionalProperties"
       },
-      "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
+      "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, send_reasoning_content (False also disables OpenRouter details), and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
       "openhands_settings": {
         "depends_on": [],
         "prominence": "minor"
@@ -88117,7 +89231,7 @@
       "additionalProperties": {
         "$ref": "#/components/schemas/LlmInputCapabilityOverridesAdditionalProperties"
       },
-      "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
+      "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, send_reasoning_content (False also disables OpenRouter details), and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
       "openhands_settings": {
         "depends_on": [],
         "prominence": "minor"
@@ -88698,7 +89812,7 @@
       "additionalProperties": {
         "$ref": "#/components/schemas/LlmInputCapabilityOverridesAdditionalProperties"
       },
-      "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
+      "description": "Explicit model capability overrides. Supported keys include supports_reasoning_effort, thinking_mode (adaptive, manual, none, or unknown), supports_sampling_params, supports_prompt_cache, supports_stop_words, supports_responses_api, supports_vision, send_reasoning_content (False also disables OpenRouter details), and supports_prompt_cache_retention. Overrides take precedence over LiteLLM metadata and SDK fallbacks.",
       "openhands_settings": {
         "depends_on": [],
         "prominence": "minor"
@@ -90681,7 +91795,7 @@
         "acp_startup_timeout": {
           "title": "Acp Startup Timeout",
           "type": "number",
-          "description": "Timeout in seconds for ACP server startup: spawning the subprocess, the initialize/authenticate handshake, and new_session()/load_session(). Unlike acp_prompt_timeout, this is a hard deadline rather than an idle deadline, since startup has no intermediate progress signal to reset it against. Prevents an indefinite hang when the ACP server blocks on authentication (e.g. an expired token) without ever raising.",
+          "description": "Timeout in seconds for ACP server startup: spawning the subprocess, the initialize/authenticate handshake, and new_session()/load_session(). Unlike acp_prompt_timeout, this is a hard deadline rather than an idle deadline, since startup has no intermediate progress signal to reset it against. A stall or dropped connection before the server answers initialize is retried once with a fresh subprocess, so startup can take up to twice this value before failing. Prevents an indefinite hang when the ACP server blocks on authentication (e.g. an expired token) without ever raising.",
           "default": 90.0
         },
         "acp_model": {
@@ -90852,6 +91966,18 @@
             "string"
           ],
           "description": "Persona text that replaces OpenHands\u0027 built-in persona and coding-workflow sections of the system prompt. Capability and policy sections (memory, security policy, risk assessment, browser, external services, process management, model-specific guidance) and the dynamic context still apply. Ignored when \u0060system_prompt\u0060 is set; a custom template receives it as the \u0060persona\u0060 kwarg."
+        },
+        "include_security_risk_prediction": {
+          "title": "Include Security Risk Prediction",
+          "type": "boolean",
+          "description": "Whether to inject the \u0060security_risk\u0060 field into non-read-only tool schemas and include security risk assessment prompt guidance.",
+          "default": true
+        },
+        "include_action_summary": {
+          "title": "Include Action Summary",
+          "type": "boolean",
+          "description": "Whether to inject the SDK \u0060summary\u0060 metadata field into tool schemas.",
+          "default": true
         },
         "kind": {
           "title": "Kind",
